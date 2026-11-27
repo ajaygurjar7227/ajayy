@@ -1,133 +1,48 @@
 /**
- * AJAY GURJAR - REAL-WORLD PROBLEM SOLVER DEVELOPER PORTFOLIO
- * High-performance interactive engine & real-world simulators
+ * AJAY GURJAR — PREMIUM AI/ML DEVELOPER PORTFOLIO
+ * Core Interactive Engine: Neural Canvas, 3D Tilt, Typewriter, Filters & Form Handling
  */
-
-// Sound state
-let soundEnabled = false;
-let audioCtx = null;
 
 document.addEventListener('DOMContentLoaded', () => {
   initThemeToggle();
-  initSoundToggle();
   initNavigation();
   initTypewriter();
-  initWorkstationDeck();
-  initMiniGame();
-  initCampusRouteSolver();
-  initDebtSimplifier();
-  initInteractiveTerminal();
-  init3DWorkstationTilt();
-  initAmbientCanvas();
+  init3DCardTilt();
+  initSynapseCanvas();
+  initBackgroundNeuralCanvas();
   initSkillFilters();
-  initTimeSplitDonut();
   initContactForm();
   initScrollSpy();
   initCurrentYear();
 
-  // Welcome Toast
+  // Welcome Toast Notification
   setTimeout(() => {
-    showToast('💡 Explore the Live Real-World Problem Solvers on the right!', 4000);
+    showToast('✨ Welcome to Ajay Gurjar\'s AI/ML Engineering Portfolio', 3500);
   }, 1200);
 });
 
 /* ===================================================================
-   1. SOUND EFFECTS SYNTHESIZER (Web Audio API - Zero External Assets)
-   =================================================================== */
-function initSoundToggle() {
-  const soundBtn = document.getElementById('sound-toggle-btn');
-  if (!soundBtn) return;
-
-  const onIcon = soundBtn.querySelector('.sound-on-icon');
-  const offIcon = soundBtn.querySelector('.sound-off-icon');
-
-  const savedSound = localStorage.getItem('selected-sound');
-  if (savedSound === 'enabled') {
-    soundEnabled = true;
-    if (onIcon && offIcon) {
-      onIcon.style.display = 'block';
-      offIcon.style.display = 'none';
-    }
-  } else {
-    soundEnabled = false;
-    if (onIcon && offIcon) {
-      onIcon.style.display = 'none';
-      offIcon.style.display = 'block';
-    }
-  }
-
-  soundBtn.addEventListener('click', () => {
-    soundEnabled = !soundEnabled;
-    localStorage.setItem('selected-sound', soundEnabled ? 'enabled' : 'disabled');
-
-    if (soundEnabled) {
-      if (onIcon && offIcon) {
-        onIcon.style.display = 'block';
-        offIcon.style.display = 'none';
-      }
-      playSynthBeep(650, 'sine', 0.1);
-      showToast('🔊 UI Sound Enabled', 2000);
-    } else {
-      if (onIcon && offIcon) {
-        onIcon.style.display = 'none';
-        offIcon.style.display = 'block';
-      }
-      showToast('🔇 UI Sound Muted', 2000);
-    }
-  });
-}
-
-function playSynthBeep(freq = 520, type = 'sine', duration = 0.08) {
-  if (!soundEnabled) return;
-  try {
-    if (!audioCtx) {
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    }
-    if (audioCtx.state === 'suspended') {
-      audioCtx.resume();
-    }
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-
-    gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-
-    osc.start();
-    osc.stop(audioCtx.currentTime + duration);
-  } catch (err) {
-    // Audio context fallback
-  }
-}
-
-/* ===================================================================
-   2. THEME SWITCHER (Dark & Light Mode)
+   1. THEME SWITCHER (Dark & Light Mode)
    =================================================================== */
 function initThemeToggle() {
   const themeButton = document.getElementById('theme-button');
   if (!themeButton) return;
 
-  const savedTheme = localStorage.getItem('selected-theme');
+  const savedTheme = localStorage.getItem('ajay-portfolio-theme');
   if (savedTheme === 'light') {
     document.body.classList.add('light-theme');
   }
 
   themeButton.addEventListener('click', () => {
     document.body.classList.toggle('light-theme');
-    const currentTheme = document.body.classList.contains('light-theme') ? 'light' : 'dark';
-    localStorage.setItem('selected-theme', currentTheme);
-    playSynthBeep(740, 'triangle', 0.12);
-    showToast(`Switched to ${currentTheme} mode`, 2000);
+    const isLight = document.body.classList.contains('light-theme');
+    localStorage.setItem('ajay-portfolio-theme', isLight ? 'light' : 'dark');
+    showToast(`Switched to ${isLight ? 'Light' : 'Dark'} Mode`, 2000);
   });
 }
 
 /* ===================================================================
-   3. MOBILE NAVIGATION & HEADER SCROLL
+   2. MOBILE NAVIGATION & HEADER SCROLL SHADOW
    =================================================================== */
 function initNavigation() {
   const navMenu = document.getElementById('nav-menu');
@@ -139,7 +54,6 @@ function initNavigation() {
   if (navToggle && navMenu) {
     navToggle.addEventListener('click', () => {
       navMenu.classList.add('show-menu');
-      playSynthBeep(440, 'sine', 0.05);
     });
   }
 
@@ -152,13 +66,12 @@ function initNavigation() {
   navLinks.forEach(link => {
     link.addEventListener('click', () => {
       if (navMenu) navMenu.classList.remove('show-menu');
-      playSynthBeep(520, 'sine', 0.05);
     });
   });
 
   window.addEventListener('scroll', () => {
     if (header) {
-      if (window.scrollY >= 50) {
+      if (window.scrollY >= 40) {
         header.classList.add('scrolled');
       } else {
         header.classList.remove('scrolled');
@@ -168,18 +81,18 @@ function initNavigation() {
 }
 
 /* ===================================================================
-   4. ROBUST TYPEWRITER WITH INSTANT FALLBACK
+   3. TYPEWRITER EFFECT WITH PRELOADED TEXT
    =================================================================== */
 function initTypewriter() {
   const target = document.getElementById('typewriter');
   if (!target) return;
 
   const phrases = [
-    'C++ Algorithms & System Logic',
-    'Interactive Game Loops & 60 FPS Physics',
-    'Campus Route & Graph Traversal Optimizers',
-    'Peer Financial & Expense Minimizers',
-    'Python Scripts & Open Source Tooling'
+    'Neural Network Foundations',
+    'Mathematical Modeling & Calculus',
+    'Predictive ML Algorithms in Python',
+    'High-Performance C++ Computing',
+    'Computer Vision & NLP Architectures'
   ];
 
   let phraseIndex = 0;
@@ -203,7 +116,7 @@ function initTypewriter() {
     }
 
     if (!isDeleting && charIndex === currentPhrase.length) {
-      typingSpeed = 2200; // Pause when complete
+      typingSpeed = 2200; // Pause when full
       isDeleting = true;
     } else if (isDeleting && charIndex === 0) {
       isDeleting = false;
@@ -214,521 +127,18 @@ function initTypewriter() {
     setTimeout(type, typingSpeed);
   }
 
-  setTimeout(type, 2000);
+  setTimeout(type, 2200);
 }
 
 /* ===================================================================
-   5. WORKSTATION DECK TABS (Real-World Simulators Switcher)
+   4. 3D PERSPECTIVE TILT ON HERO CARD
    =================================================================== */
-function initWorkstationDeck() {
-  const tabs = document.querySelectorAll('.deck-tab');
-  const panels = document.querySelectorAll('.deck-panel');
-
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      const targetDeck = tab.getAttribute('data-deck');
-      switchDeckTab(targetDeck);
-    });
-  });
-}
-
-function switchDeckTab(deckName) {
-  const tabs = document.querySelectorAll('.deck-tab');
-  const panels = document.querySelectorAll('.deck-panel');
-
-  tabs.forEach(t => {
-    if (t.getAttribute('data-deck') === deckName) {
-      t.classList.add('active');
-    } else {
-      t.classList.remove('active');
-    }
-  });
-
-  panels.forEach(p => {
-    if (p.id === `panel-${deckName}`) {
-      p.classList.add('active');
-    } else {
-      p.classList.remove('active');
-    }
-  });
-
-  playSynthBeep(580, 'sine', 0.08);
-
-  // If switched to terminal, focus input
-  if (deckName === 'terminal') {
-    const input = document.getElementById('cli-input');
-    if (input) setTimeout(() => input.focus(), 100);
-  }
-}
-
-// Expose switchDeckTab to window for inline onclick handlers
-window.switchDeckTab = switchDeckTab;
-
-/* ===================================================================
-   6. REAL-WORLD MINI-GAME ENGINE (Scratch 2D Collision Loop Prototype)
-   =================================================================== */
-function initMiniGame() {
-  const canvas = document.getElementById('mini-game-canvas');
-  if (!canvas) return;
-
-  const ctx = canvas.getContext('2d');
-  const scoreDisplay = document.getElementById('game-score-display');
-  const fpsDisplay = document.getElementById('game-fps-display');
-  const statusDisplay = document.getElementById('game-status-display');
-  const jumpBtn = document.getElementById('game-jump-btn');
-  const restartBtn = document.getElementById('game-restart-btn');
-
-  // Game state
-  let isRunning = false;
-  let isGameOver = false;
-  let score = 0;
-  let lastTime = performance.now();
-  let frameCount = 0;
-  let fps = 60;
-  let fpsTimer = 0;
-
-  // Player physics
-  const player = {
-    x: 40,
-    y: 150,
-    w: 24,
-    h: 28,
-    vy: 0,
-    gravity: 0.65,
-    jumpPower: -11,
-    groundY: 150,
-    isJumping: false
-  };
-
-  // Obstacles & Collectibles
-  let obstacles = [];
-  let gems = [];
-  let spawnTimer = 0;
-
-  function resetGame() {
-    score = 0;
-    obstacles = [];
-    gems = [];
-    player.y = player.groundY;
-    player.vy = 0;
-    player.isJumping = false;
-    isGameOver = false;
-    isRunning = true;
-    spawnTimer = 0;
-
-    if (scoreDisplay) scoreDisplay.textContent = '0';
-    if (statusDisplay) {
-      statusDisplay.style.opacity = '0';
-    }
-    playSynthBeep(440, 'triangle', 0.1);
-  }
-
-  function doJump() {
-    if (!isRunning) {
-      resetGame();
-      return;
-    }
-    if (isGameOver) {
-      resetGame();
-      return;
-    }
-    if (!player.isJumping) {
-      player.vy = player.jumpPower;
-      player.isJumping = true;
-      playSynthBeep(620, 'square', 0.08);
-    }
-  }
-
-  // Keyboard & click controls
-  window.addEventListener('keydown', (e) => {
-    if (e.code === 'Space' || e.code === 'ArrowUp') {
-      const gamePanel = document.getElementById('panel-game');
-      if (gamePanel && gamePanel.classList.contains('active')) {
-        e.preventDefault();
-        doJump();
-      }
-    }
-  });
-
-  if (jumpBtn) {
-    jumpBtn.addEventListener('click', doJump);
-  }
-
-  if (restartBtn) {
-    restartBtn.addEventListener('click', resetGame);
-  }
-
-  canvas.addEventListener('click', doJump);
-
-  // Main Game Loop (60 FPS)
-  function gameLoop(now) {
-    const dt = (now - lastTime) / 1000;
-    lastTime = now;
-
-    // Calculate FPS
-    frameCount++;
-    fpsTimer += dt;
-    if (fpsTimer >= 1.0) {
-      fps = Math.round(frameCount / fpsTimer);
-      frameCount = 0;
-      fpsTimer = 0;
-      if (fpsDisplay) fpsDisplay.textContent = fps;
-    }
-
-    if (isRunning && !isGameOver) {
-      updateGame();
-    }
-
-    drawGame();
-    requestAnimationFrame(gameLoop);
-  }
-
-  function updateGame() {
-    // Player gravity
-    player.vy += player.gravity;
-    player.y += player.vy;
-
-    if (player.y >= player.groundY) {
-      player.y = player.groundY;
-      player.vy = 0;
-      player.isJumping = false;
-    }
-
-    // Spawn obstacles
-    spawnTimer++;
-    if (spawnTimer % 90 === 0) {
-      const isGem = Math.random() > 0.65;
-      if (isGem) {
-        gems.push({ x: canvas.width + 20, y: 110, r: 8, collected: false });
-      } else {
-        obstacles.push({ x: canvas.width + 20, y: 154, w: 18, h: 24 });
-      }
-    }
-
-    // Move obstacles
-    for (let i = obstacles.length - 1; i >= 0; i--) {
-      const obs = obstacles[i];
-      obs.x -= 4.2;
-
-      // Collision Detection AABB
-      if (
-        player.x < obs.x + obs.w &&
-        player.x + player.w > obs.x &&
-        player.y < obs.y + obs.h &&
-        player.y + player.h > obs.y
-      ) {
-        // Game Over!
-        isGameOver = true;
-        if (statusDisplay) {
-          statusDisplay.textContent = 'COLLISION! CLICK RESTART';
-          statusDisplay.style.opacity = '1';
-        }
-        playSynthBeep(220, 'sawtooth', 0.35);
-      }
-
-      if (obs.x + obs.w < 0) {
-        obstacles.splice(i, 1);
-        score += 10;
-        if (scoreDisplay) scoreDisplay.textContent = score;
-      }
-    }
-
-    // Move Gems
-    for (let i = gems.length - 1; i >= 0; i--) {
-      const gem = gems[i];
-      gem.x -= 4.2;
-
-      // Distance collision with player
-      const cx = player.x + player.w / 2;
-      const cy = player.y + player.h / 2;
-      const dist = Math.hypot(cx - gem.x, cy - gem.y);
-
-      if (dist < 22 && !gem.collected) {
-        gem.collected = true;
-        score += 50;
-        if (scoreDisplay) scoreDisplay.textContent = score;
-        playSynthBeep(880, 'sine', 0.12);
-      }
-
-      if (gem.x < -20 || gem.collected) {
-        gems.splice(i, 1);
-      }
-    }
-  }
-
-  function drawGame() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    // Draw grid background
-    ctx.strokeStyle = 'rgba(0, 240, 255, 0.08)';
-    ctx.lineWidth = 1;
-    for (let x = 0; x < canvas.width; x += 30) {
-      ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, canvas.height);
-      ctx.stroke();
-    }
-
-    // Ground plane
-    ctx.strokeStyle = '#00F0FF';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(0, 178);
-    ctx.lineTo(canvas.width, 178);
-    ctx.stroke();
-
-    // Ground accent dashes
-    ctx.strokeStyle = 'rgba(139, 92, 246, 0.4)';
-    ctx.setLineDash([8, 12]);
-    ctx.beginPath();
-    ctx.moveTo(0, 186);
-    ctx.lineTo(canvas.width, 186);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    // Draw Player
-    ctx.fillStyle = '#00F0FF';
-    ctx.shadowColor = '#00F0FF';
-    ctx.shadowBlur = 10;
-    ctx.fillRect(player.x, player.y, player.w, player.h);
-
-    // Player eyes
-    ctx.fillStyle = '#090A16';
-    ctx.shadowBlur = 0;
-    ctx.fillRect(player.x + 14, player.y + 6, 4, 6);
-
-    // Draw Obstacles
-    ctx.fillStyle = '#FF007A';
-    ctx.shadowColor = '#FF007A';
-    ctx.shadowBlur = 8;
-    for (const obs of obstacles) {
-      ctx.fillRect(obs.x, obs.y, obs.w, obs.h);
-      // Warning glow
-      ctx.strokeStyle = '#FFFFFF';
-      ctx.lineWidth = 1;
-      ctx.strokeRect(obs.x + 2, obs.y + 2, obs.w - 4, obs.h - 4);
-    }
-
-    // Draw Gems
-    ctx.fillStyle = '#00E599';
-    ctx.shadowColor = '#00E599';
-    ctx.shadowBlur = 10;
-    for (const gem of gems) {
-      ctx.beginPath();
-      ctx.arc(gem.x, gem.y, gem.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    ctx.shadowBlur = 0;
-  }
-
-  requestAnimationFrame(gameLoop);
-}
-
-/* ===================================================================
-   7. REAL-WORLD CAMPUS ROUTE SOLVER (Dijkstra Shortest Path Simulation)
-   =================================================================== */
-function initCampusRouteSolver() {
-  const btnAudi = document.getElementById('btn-route-dijkstra');
-  const btnLab = document.getElementById('btn-route-cslab');
-  const resultDisplay = document.getElementById('route-result-display');
-  const nodes = document.querySelectorAll('.graph-node');
-  const edges = document.querySelectorAll('.graph-edges line');
-
-  if (!btnAudi || !btnLab) return;
-
-  function resetGraphVisuals() {
-    edges.forEach(e => {
-      e.setAttribute('stroke', 'rgba(0, 240, 255, 0.25)');
-      e.setAttribute('stroke-width', '2');
-    });
-    nodes.forEach(n => {
-      const c = n.querySelector('circle');
-      if (c) c.setAttribute('fill', '#14142B');
-    });
-  }
-
-  function highlightEdge(id) {
-    const edge = document.getElementById(id);
-    if (edge) {
-      edge.setAttribute('stroke', '#00F0FF');
-      edge.setAttribute('stroke-width', '4');
-    }
-  }
-
-  function highlightNode(id) {
-    const node = document.querySelector(`.graph-node[data-node="${id}"]`);
-    if (node) {
-      const c = node.querySelector('circle');
-      if (c) c.setAttribute('fill', '#00F0FF');
-    }
-  }
-
-  btnAudi.addEventListener('click', () => {
-    resetGraphVisuals();
-    playSynthBeep(520, 'sine', 0.1);
-
-    // Shortest path: Hostel (A) -> CS Lab (B) -> Library (D) -> Audi (F)
-    setTimeout(() => {
-      highlightNode('A');
-      highlightEdge('edge-A-B');
-      highlightNode('B');
-      playSynthBeep(600, 'sine', 0.08);
-    }, 150);
-
-    setTimeout(() => {
-      highlightEdge('edge-B-D');
-      highlightNode('D');
-      playSynthBeep(720, 'sine', 0.08);
-    }, 450);
-
-    setTimeout(() => {
-      highlightEdge('edge-D-F');
-      highlightNode('F');
-      playSynthBeep(880, 'sine', 0.15);
-
-      if (resultDisplay) {
-        resultDisplay.innerHTML = `<strong>Dijkstra's Path Solved:</strong> Hostel &rarr; CS Lab &rarr; Library &rarr; Audi &bull; <strong>Time Saved: 4.8 mins (38%)</strong>`;
-      }
-      showToast('⚡ Dijkstra Shortest Path: 4.8 mins saved', 3500);
-    }, 750);
-  });
-
-  btnLab.addEventListener('click', () => {
-    resetGraphVisuals();
-    playSynthBeep(500, 'sine', 0.1);
-
-    // Direct path: Hostel (A) -> CS Lab (B)
-    setTimeout(() => {
-      highlightNode('A');
-      highlightEdge('edge-A-B');
-      highlightNode('B');
-      playSynthBeep(750, 'sine', 0.12);
-
-      if (resultDisplay) {
-        resultDisplay.innerHTML = `<strong>Direct Connection Solved:</strong> Hostel &rarr; CS Lab &bull; <strong>Latency: 2.1 mins (0 congestion)</strong>`;
-      }
-      showToast('⚡ Direct Connection: 2.1 mins', 2500);
-    }, 250);
-  });
-
-  // Clicking individual nodes
-  nodes.forEach(node => {
-    node.addEventListener('click', () => {
-      const nodeName = node.getAttribute('data-node');
-      playSynthBeep(640, 'triangle', 0.08);
-      if (resultDisplay) {
-        resultDisplay.innerHTML = `Selected node: <strong>${nodeName}</strong>. Calculating adjacent weights to campus blocks...`;
-      }
-    });
-  });
-}
-
-/* ===================================================================
-   8. REAL-WORLD DEBT SIMPLIFIER (Greedy Debt Reduction Calculation)
-   =================================================================== */
-function initDebtSimplifier() {
-  const slider = document.getElementById('debt-slider');
-  const amountLabel = document.getElementById('debt-amount-label');
-  const mathResult = document.getElementById('debt-math-result');
-
-  if (!slider || !amountLabel) return;
-
-  slider.addEventListener('input', () => {
-    const val = parseInt(slider.value, 10);
-    amountLabel.textContent = val;
-
-    // Simulate real-world calculation
-    const bankFeeSavings = Math.round((val * 0.02) + 40);
-    if (mathResult) {
-      mathResult.innerHTML = `For ₹${val} shared expenses: Eliminates <strong>1 bank transfer</strong> & saves approx <strong>₹${bankFeeSavings}</strong> in gateway overhead.`;
-    }
-  });
-
-  slider.addEventListener('change', () => {
-    playSynthBeep(680, 'sine', 0.08);
-  });
-}
-
-/* ===================================================================
-   9. INTERACTIVE COMMAND LINE TERMINAL
-   =================================================================== */
-function initInteractiveTerminal() {
-  const input = document.getElementById('cli-input');
-  const output = document.getElementById('cli-output');
-  const chips = document.querySelectorAll('.cli-chip');
-
-  if (!input || !output) return;
-
-  const commands = {
-    help: 'Available commands: solve, skills, projects, whoami, clear, contact, date',
-    whoami: 'Ajay Gurjar (@ajaygurjar) - Computer Science Student at Newton School of Technology (DY Patil University). Focus: C++, Python, Game Dev & Problem Solving.',
-    skills: 'Technical Skills: C++, Python, HTML5, CSS3, JavaScript (ES6+), Scratch 3.0, Git & GitHub, Problem Solving, Communication.',
-    projects: 'Featured: 1) Multi-Level 2D Arcade Game (Scratch)  2) Campus Route Dijkstra Optimizer  3) FairShare Debt Simplifier  4) OpenFirst Git Onboarding.',
-    solve: '⚡ Real-world challenges solved: 60 FPS Game Loop, Campus Transit Congestion Reduction, Peer Debt Graph Minimization.',
-    contact: 'Email: ajaygurjar7227@gmail.com | LinkedIn: linkedin.com/in/ajay-gurjar-a28b0031b | Pune / Jaipur, India',
-    date: () => `System Time: ${new Date().toLocaleString()}`,
-    clear: () => {
-      output.innerHTML = '';
-      return null;
-    }
-  };
-
-  function executeCmd(cmdText) {
-    const cleanCmd = cmdText.trim().toLowerCase();
-    if (!cleanCmd) return;
-
-    // Append user input line
-    const userLine = document.createElement('div');
-    userLine.className = 'cli-line';
-    userLine.innerHTML = `<span style="color: var(--neon-pink)">ajay@portfolio:~$</span> <strong>${cleanCmd}</strong>`;
-    output.appendChild(userLine);
-
-    // Process output
-    let response = commands[cleanCmd];
-    if (typeof response === 'function') {
-      response = response();
-    } else if (response === undefined) {
-      response = `Command not recognized: '${cleanCmd}'. Type <span class="cmd-highlight">help</span> for assistance.`;
-    }
-
-    if (response !== null) {
-      const respLine = document.createElement('div');
-      respLine.className = 'cli-line';
-      respLine.innerHTML = response;
-      output.appendChild(respLine);
-    }
-
-    output.scrollTop = output.scrollHeight;
-    playSynthBeep(520, 'sine', 0.05);
-  }
-
-  input.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      const val = input.value;
-      input.value = '';
-      executeCmd(val);
-    }
-  });
-
-  chips.forEach(chip => {
-    chip.addEventListener('click', () => {
-      const cmd = chip.getAttribute('data-cmd');
-      executeCmd(cmd);
-    });
-  });
-}
-
-/* ===================================================================
-   10. 3D WORKSTATION TILT & PARALLAX
-   =================================================================== */
-function init3DWorkstationTilt() {
-  const container = document.getElementById('interactive-hero-card');
+function init3DCardTilt() {
+  const container = document.getElementById('ai-hero-card');
   if (!container) return;
 
-  const inner = container.querySelector('.workstation-inner');
-  const cardShine = document.getElementById('card-shine');
-
+  const inner = container.querySelector('.ai-card-glass');
+  const specular = document.getElementById('card-specular');
   if (!inner) return;
 
   container.addEventListener('mousemove', (e) => {
@@ -739,37 +149,166 @@ function init3DWorkstationTilt() {
     const centerX = rect.width / 2;
     const centerY = rect.height / 2;
 
-    const rotateX = ((y - centerY) / centerY) * -8;
-    const rotateY = ((x - centerX) / centerX) * 10;
+    const rotateX = ((y - centerY) / centerY) * -10;
+    const rotateY = ((x - centerX) / centerX) * 12;
 
-    inner.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.01, 1.01, 1.01)`;
+    inner.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.015, 1.015, 1.015)`;
 
-    if (cardShine) {
-      cardShine.style.opacity = '1';
-      cardShine.style.background = `radial-gradient(circle at ${(x / rect.width) * 100}% ${(y / rect.height) * 100}%, rgba(255, 255, 255, 0.18) 0%, transparent 60%)`;
+    if (specular) {
+      specular.style.opacity = '1';
+      specular.style.background = `radial-gradient(circle at ${(x / rect.width) * 100}% ${(y / rect.height) * 100}%, rgba(255, 255, 255, 0.18) 0%, transparent 60%)`;
     }
   });
 
   container.addEventListener('mouseleave', () => {
     inner.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-    if (cardShine) {
-      cardShine.style.opacity = '0';
+    if (specular) {
+      specular.style.opacity = '0';
     }
   });
 }
 
 /* ===================================================================
-   11. AMBIENT BACKGROUND CANVAS (Floating Stars & Faint Constellations)
+   5. INTERACTIVE SYNAPSE CANVAS (Inside Hero Card)
    =================================================================== */
-function initAmbientCanvas() {
-  const canvas = document.getElementById('ambient-canvas');
+function initSynapseCanvas() {
+  const canvas = document.getElementById('synapse-canvas');
+  const triggerBtn = document.getElementById('trigger-feedforward');
+  if (!canvas) return;
+
+  const ctx = canvas.getContext('2d');
+  const width = (canvas.width = canvas.parentElement.clientWidth || 360);
+  const height = (canvas.height = 120);
+
+  // Neural Network Architecture: 3 Layers [Input: 3, Hidden: 4, Output: 2]
+  const layers = [
+    { count: 3, x: width * 0.15, nodes: [] },
+    { count: 4, x: width * 0.50, nodes: [] },
+    { count: 2, x: width * 0.85, nodes: [] }
+  ];
+
+  // Initialize node positions
+  layers.forEach((layer) => {
+    layer.nodes = [];
+    const spacing = height / (layer.count + 1);
+    for (let i = 0; i < layer.count; i++) {
+      layer.nodes.push({
+        x: layer.x,
+        y: spacing * (i + 1),
+        r: 6,
+        activation: 0.3 + Math.random() * 0.4,
+        targetActivation: 0.5
+      });
+    }
+  });
+
+  // Synapses / Connections
+  const synapses = [];
+  for (let l = 0; l < layers.length - 1; l++) {
+    const srcLayer = layers[l];
+    const dstLayer = layers[l + 1];
+
+    srcLayer.nodes.forEach(src => {
+      dstLayer.nodes.forEach(dst => {
+        synapses.push({
+          src,
+          dst,
+          weight: Math.random() * 0.8 + 0.2,
+          pulseProgress: -1
+        });
+      });
+    });
+  }
+
+  // Draw loop
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+
+    // Draw Synapses
+    synapses.forEach(syn => {
+      ctx.beginPath();
+      ctx.moveTo(syn.src.x, syn.src.y);
+      ctx.lineTo(syn.dst.x, syn.dst.y);
+      ctx.strokeStyle = `rgba(99, 102, 241, ${0.12 + syn.weight * 0.15})`;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Draw Forward Pulse
+      if (syn.pulseProgress >= 0) {
+        const px = syn.src.x + (syn.dst.x - syn.src.x) * syn.pulseProgress;
+        const py = syn.src.y + (syn.dst.y - syn.src.y) * syn.pulseProgress;
+
+        ctx.beginPath();
+        ctx.arc(px, py, 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#38bdf8';
+        ctx.shadowColor = '#38bdf8';
+        ctx.shadowBlur = 8;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        syn.pulseProgress += 0.045;
+        if (syn.pulseProgress > 1) {
+          syn.pulseProgress = -1;
+          syn.dst.activation = Math.min(1, syn.dst.activation + 0.35);
+        }
+      }
+    });
+
+    // Draw Nodes
+    layers.forEach(layer => {
+      layer.nodes.forEach(node => {
+        // Outer glow ring
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, node.r + 2, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(56, 189, 248, ${node.activation * 0.5})`;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // Node fill
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, node.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(56, 189, 248, ${0.3 + node.activation * 0.7})`;
+        ctx.fill();
+
+        // Decay activation slightly
+        if (node.activation > 0.3) {
+          node.activation -= 0.005;
+        }
+      });
+    });
+
+    requestAnimationFrame(draw);
+  }
+
+  draw();
+
+  // Trigger Feedforward Animation
+  function feedForward() {
+    synapses.forEach(syn => {
+      syn.pulseProgress = Math.random() * 0.2;
+    });
+    showToast('⚡ Feed-forward propagated through 3 neural layers', 2500);
+  }
+
+  if (triggerBtn) {
+    triggerBtn.addEventListener('click', feedForward);
+  }
+
+  canvas.addEventListener('click', feedForward);
+}
+
+/* ===================================================================
+   6. BACKGROUND NEURAL CONSTELLATION CANVAS
+   =================================================================== */
+function initBackgroundNeuralCanvas() {
+  const canvas = document.getElementById('neural-bg-canvas');
   if (!canvas) return;
 
   const ctx = canvas.getContext('2d');
   let width = (canvas.width = window.innerWidth);
   let height = (canvas.height = window.innerHeight);
 
-  let mouse = { x: null, y: null, radius: 140 };
+  let mouse = { x: null, y: null, radius: 130 };
 
   window.addEventListener('resize', () => {
     width = canvas.width = window.innerWidth;
@@ -786,17 +325,17 @@ function initAmbientCanvas() {
     mouse.y = null;
   });
 
-  const particleCount = Math.min(Math.floor((width * height) / 20000), 55);
+  const particleCount = Math.min(Math.floor((width * height) / 22000), 50);
   const particles = [];
 
   for (let i = 0; i < particleCount; i++) {
     particles.push({
       x: Math.random() * width,
       y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.45,
-      vy: (Math.random() - 0.5) * 0.45,
-      radius: Math.random() * 2 + 1,
-      color: Math.random() > 0.5 ? 'rgba(0, 240, 255, 0.5)' : 'rgba(139, 92, 246, 0.45)'
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: (Math.random() - 0.5) * 0.35,
+      radius: Math.random() * 1.8 + 0.8,
+      color: Math.random() > 0.5 ? 'rgba(56, 189, 248, 0.45)' : 'rgba(139, 92, 246, 0.4)'
     });
   }
 
@@ -813,14 +352,15 @@ function initAmbientCanvas() {
       if (p.y < 0) p.y = height;
       if (p.y > height) p.y = 0;
 
+      // Mouse influence
       if (mouse.x !== null && mouse.y !== null) {
         const dx = mouse.x - p.x;
         const dy = mouse.y - p.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
         if (dist < mouse.radius) {
           const force = (mouse.radius - dist) / mouse.radius;
-          p.x -= (dx / dist) * force * 1.5;
-          p.y -= (dy / dist) * force * 1.5;
+          p.x -= (dx / dist) * force * 1.2;
+          p.y -= (dy / dist) * force * 1.2;
         }
       }
 
@@ -829,6 +369,7 @@ function initAmbientCanvas() {
       ctx.fillStyle = p.color;
       ctx.fill();
 
+      // Connect nearby particles
       for (let j = i + 1; j < particles.length; j++) {
         const p2 = particles[j];
         const dx = p.x - p2.x;
@@ -837,8 +378,8 @@ function initAmbientCanvas() {
 
         if (dist < 110) {
           ctx.beginPath();
-          ctx.strokeStyle = `rgba(0, 240, 255, ${0.15 * (1 - dist / 110)})`;
-          ctx.lineWidth = 0.7;
+          ctx.strokeStyle = `rgba(99, 102, 241, ${0.12 * (1 - dist / 110)})`;
+          ctx.lineWidth = 0.65;
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(p2.x, p2.y);
           ctx.stroke();
@@ -853,10 +394,10 @@ function initAmbientCanvas() {
 }
 
 /* ===================================================================
-   12. SKILL CATEGORY FILTERS
+   7. SKILL CATEGORY FILTERS
    =================================================================== */
 function initSkillFilters() {
-  const tabs = document.querySelectorAll('.skill-tab');
+  const tabs = document.querySelectorAll('.filter-tab');
   const cards = document.querySelectorAll('.skill-card');
 
   if (!tabs.length || !cards.length) return;
@@ -867,7 +408,6 @@ function initSkillFilters() {
       tab.classList.add('active');
 
       const filter = tab.getAttribute('data-filter');
-      playSynthBeep(520, 'sine', 0.05);
 
       cards.forEach(card => {
         const categories = card.getAttribute('data-category') || '';
@@ -889,80 +429,19 @@ function initSkillFilters() {
 }
 
 /* ===================================================================
-   13. HOW I SPLIT MY TIME (Interactive Donut & Activity Cards)
-   =================================================================== */
-function initTimeSplitDonut() {
-  const segments = document.querySelectorAll('.donut-segment');
-  const activityCards = document.querySelectorAll('.activity-card');
-  const centerTitle = document.getElementById('donut-center-title');
-  const centerIcon = document.getElementById('donut-center-icon');
-
-  const segmentData = {
-    'seg-a': { label: 'Learning Coding (28%)', icon: '💻' },
-    'seg-b': { label: 'Continuous Education (20%)', icon: '🎓' },
-    'seg-c': { label: 'Open Source (16%)', icon: '🌱' },
-    'seg-d': { label: 'Building Network (14%)', icon: '🌐' },
-    'seg-e': { label: 'Playing Basketball (12%)', icon: '🏀' },
-    'seg-f': { label: 'Meeting People (10%)', icon: '🤝' }
-  };
-
-  segments.forEach(seg => {
-    const classList = Array.from(seg.classList);
-    const key = classList.find(c => c.startsWith('seg-'));
-
-    seg.addEventListener('mouseenter', () => {
-      highlightItem(key);
-      playSynthBeep(640, 'sine', 0.04);
-    });
-
-    seg.addEventListener('click', () => {
-      highlightItem(key);
-    });
-  });
-
-  activityCards.forEach(card => {
-    const key = card.getAttribute('data-segment');
-
-    card.addEventListener('mouseenter', () => {
-      highlightItem(key);
-      playSynthBeep(640, 'sine', 0.04);
-    });
-
-    card.addEventListener('click', () => {
-      highlightItem(key);
-    });
-  });
-
-  function highlightItem(key) {
-    if (!key || !segmentData[key]) return;
-
-    if (centerTitle) centerTitle.textContent = segmentData[key].label;
-    if (centerIcon) centerIcon.textContent = segmentData[key].icon;
-
-    activityCards.forEach(c => {
-      if (c.getAttribute('data-segment') === key) {
-        c.classList.add('highlighted');
-      } else {
-        c.classList.remove('highlighted');
-      }
-    });
-  }
-}
-
-/* ===================================================================
-   14. CONTACT FORM VALIDATION & DIRECT EMAIL LAUNCH
+   8. CONTACT FORM VALIDATION & INTERACTION
    =================================================================== */
 function initContactForm() {
   const form = document.getElementById('contact-form');
-  const submitBtn = document.getElementById('form-submit-btn');
-  const successBanner = document.getElementById('form-success-banner');
+  const submitBtn = document.getElementById('contact-submit-btn');
+  const successCard = document.getElementById('form-feedback-success');
 
   if (!form) return;
 
-  const nameInput = document.getElementById('user_name');
-  const emailInput = document.getElementById('user_email');
-  const subjectInput = document.getElementById('user_subject');
-  const messageInput = document.getElementById('user_message');
+  const nameInput = document.getElementById('contact-name');
+  const emailInput = document.getElementById('contact-email');
+  const subjectInput = document.getElementById('contact-subject');
+  const messageInput = document.getElementById('contact-message');
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -971,87 +450,85 @@ function initContactForm() {
 
     // Validate Name
     if (!nameInput.value.trim()) {
-      showError(nameInput, true);
+      showFieldError(nameInput, true);
       isValid = false;
     } else {
-      showError(nameInput, false);
+      showFieldError(nameInput, false);
     }
 
     // Validate Email
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(emailInput.value.trim())) {
-      showError(emailInput, true);
+      showFieldError(emailInput, true);
       isValid = false;
     } else {
-      showError(emailInput, false);
+      showFieldError(emailInput, false);
     }
 
     // Validate Message
     if (!messageInput.value.trim()) {
-      showError(messageInput, true);
+      showFieldError(messageInput, true);
       isValid = false;
     } else {
-      showError(messageInput, false);
+      showFieldError(messageInput, false);
     }
 
     if (!isValid) {
-      playSynthBeep(300, 'sawtooth', 0.2);
-      showToast('⚠️ Please fill in all required fields properly.', 3000);
+      showToast('⚠️ Please fill in all required fields.', 3000);
       return;
     }
 
-    const btnText = submitBtn.querySelector('.btn-text');
-    const btnLoader = submitBtn.querySelector('.btn-loader');
-    const sendIcon = submitBtn.querySelector('.btn-send-icon');
+    // Loading button state
+    const btnText = submitBtn.querySelector('.btn-text-content');
+    const btnSpinner = submitBtn.querySelector('.btn-spinner');
+    const btnArrow = submitBtn.querySelector('.btn-arrow-icon');
 
-    if (btnText && btnLoader && sendIcon) {
+    if (btnText && btnSpinner && btnArrow) {
       btnText.textContent = 'Preparing Message...';
-      btnLoader.style.display = 'inline-block';
-      sendIcon.style.display = 'none';
+      btnSpinner.style.display = 'inline-block';
+      btnArrow.style.display = 'none';
       submitBtn.disabled = true;
     }
 
-    playSynthBeep(650, 'sine', 0.15);
-
     setTimeout(() => {
-      const subject = encodeURIComponent(subjectInput.value.trim() || `Portfolio Collaboration with ${nameInput.value.trim()}`);
+      const subject = encodeURIComponent(subjectInput.value.trim() || `Inquiry from ${nameInput.value.trim()}`);
       const body = encodeURIComponent(
-        `Hi Ajay,\n\nName: ${nameInput.value.trim()}\nEmail: ${emailInput.value.trim()}\n\nChallenge / Message:\n${messageInput.value.trim()}`
+        `Hi Ajay,\n\nName: ${nameInput.value.trim()}\nEmail: ${emailInput.value.trim()}\n\nMessage:\n${messageInput.value.trim()}`
       );
 
-      window.location.href = `mailto:ajaygurjar7227@gmail.com?subject=${subject}&body=${body}`;
+      // Trigger client mailto as bridge
+      window.location.href = `mailto:?subject=${subject}&body=${body}`;
 
-      if (btnText && btnLoader && sendIcon) {
+      if (btnText && btnSpinner && btnArrow) {
         btnText.textContent = 'Message Prepared!';
-        btnLoader.style.display = 'none';
-        sendIcon.style.display = 'inline-block';
+        btnSpinner.style.display = 'none';
+        btnArrow.style.display = 'inline-block';
         submitBtn.disabled = false;
       }
 
-      if (successBanner) {
-        successBanner.style.display = 'flex';
+      if (successCard) {
+        successCard.style.display = 'flex';
       }
 
-      playSynthBeep(880, 'sine', 0.2);
-      showToast('🎉 Direct mail client launched to ajaygurjar7227@gmail.com', 4000);
+      showToast('🚀 Message drafted! Thank you for reaching out.', 4000);
       form.reset();
-    }, 700);
+    }, 800);
   });
 
-  function showError(inputElement, hasError) {
-    const parentGroup = inputElement.closest('.form-group');
-    if (parentGroup) {
+  function showFieldError(input, hasError) {
+    const parent = input.closest('.form-input-group');
+    if (parent) {
       if (hasError) {
-        parentGroup.classList.add('has-error');
+        parent.classList.add('has-error');
       } else {
-        parentGroup.classList.remove('has-error');
+        parent.classList.remove('has-error');
       }
     }
   }
 }
 
 /* ===================================================================
-   15. SCROLL SPY & ACTIVE NAV HIGHLIGHT
+   9. SCROLL SPY & SECTION HIGHLIGHTING
    =================================================================== */
 function initScrollSpy() {
   const sections = document.querySelectorAll('section[id]');
@@ -1062,7 +539,7 @@ function initScrollSpy() {
 
     sections.forEach(current => {
       const sectionHeight = current.offsetHeight;
-      const sectionTop = current.offsetTop - 130;
+      const sectionTop = current.offsetTop - 140;
       const sectionId = current.getAttribute('id');
 
       if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
@@ -1079,31 +556,31 @@ function initScrollSpy() {
 }
 
 /* ===================================================================
-   16. TOAST NOTIFICATION HELPER
+   10. TOAST NOTIFICATION UTILITY
    =================================================================== */
 function showToast(message, duration = 3000) {
-  const container = document.getElementById('toast-container');
-  if (!container) return;
+  const wrapper = document.getElementById('toast-wrapper');
+  if (!wrapper) return;
 
   const toast = document.createElement('div');
-  toast.className = 'toast';
+  toast.className = 'toast-item';
   toast.innerHTML = `<span>${message}</span>`;
 
-  container.appendChild(toast);
+  wrapper.appendChild(toast);
 
   setTimeout(() => {
-    toast.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+    toast.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
     toast.style.opacity = '0';
     toast.style.transform = 'translateX(100%)';
-    setTimeout(() => toast.remove(), 400);
+    setTimeout(() => toast.remove(), 350);
   }, duration);
 }
 
 /* ===================================================================
-   17. CURRENT YEAR IN FOOTER
+   11. FOOTER CURRENT YEAR
    =================================================================== */
 function initCurrentYear() {
-  const yearEl = document.getElementById('current-year');
+  const yearEl = document.getElementById('footer-year');
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
   }
