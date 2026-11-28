@@ -88,11 +88,11 @@ function initTypewriter() {
   if (!target) return;
 
   const phrases = [
-    'Neural Network Foundations',
-    'Mathematical Modeling & Calculus',
-    'Predictive ML Algorithms in Python',
-    'High-Performance C++ Computing',
-    'Computer Vision & NLP Architectures'
+    'Introductory AI Concepts',
+    'Python Problem-Solving',
+    'Computer Science Fundamentals',
+    'Foundational Programming Logic',
+    'Web Development Basics'
   ];
 
   let phraseIndex = 0;
@@ -496,11 +496,11 @@ function initContactForm() {
         `Hi Ajay,\n\nName: ${nameInput.value.trim()}\nEmail: ${emailInput.value.trim()}\n\nMessage:\n${messageInput.value.trim()}`
       );
 
-      // Trigger client mailto as bridge
-      window.location.href = `mailto:?subject=${subject}&body=${body}`;
+      // Trigger client mailto directly to Ajay's address
+      window.location.href = `mailto:ajaygurjar7227@gmail.com?subject=${subject}&body=${body}`;
 
       if (btnText && btnSpinner && btnArrow) {
-        btnText.textContent = 'Message Prepared!';
+        btnText.textContent = 'Email Drafted!';
         btnSpinner.style.display = 'none';
         btnArrow.style.display = 'inline-block';
         submitBtn.disabled = false;
@@ -510,7 +510,7 @@ function initContactForm() {
         successCard.style.display = 'flex';
       }
 
-      showToast('🚀 Message drafted! Thank you for reaching out.', 4000);
+      showToast('✉️ Message prepared in your email client for Ajay!', 4000);
       form.reset();
     }, 800);
   });
@@ -585,3 +585,4 @@ function initCurrentYear() {
     yearEl.textContent = new Date().getFullYear();
   }
 }
+Ajay02543414967
