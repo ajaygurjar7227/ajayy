@@ -11,17 +11,20 @@
   <meta name="author" content="Ajay Gurjar">
   <title>Ajay Gurjar | Aspiring AI/ML Engineer &amp; CS Student</title>
 
-  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet">
-
   <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body class="dark-theme">
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-fill" id="scroll-progress-fill"></div>
+  </div>
   <!-- Subtle Ambient Glow Orbs & Background Canvas -->
   <div class="ambient-glow orb-blue" aria-hidden="true"></div>
   <div class="ambient-glow orb-purple" aria-hidden="true"></div>
@@ -1139,11 +1142,18 @@
           </div>
         </div>
 
+        <!-- Filter Pills -->
+        <div class="contrib-filters" role="group" aria-label="Filter open source contributions">
+          <button type="button" class="contrib-filter-btn active" data-contrib-filter="all">All Contributions (10)</button>
+          <button type="button" class="contrib-filter-btn" data-contrib-filter="algo">Algorithms &amp; Data Structures (7)</button>
+          <button type="button" class="contrib-filter-btn" data-contrib-filter="lang">Languages &amp; Web (4)</button>
+        </div>
+
         <!-- 10 Contributions Grid -->
         <div class="contributions-grid">
 
           <!-- Card 1: R61-T021 – C# 9 Interface Example -->
-          <article class="contrib-card glass-card">
+          <article class="contrib-card glass-card" data-contrib-type="lang">
             <div class="contrib-card-header">
               <div class="task-badge-group">
                 <span class="task-id-badge">R61-T021</span>
@@ -1190,7 +1200,7 @@
           </article>
 
           <!-- Card 2: R61-T022 – C++ STL -->
-          <article class="contrib-card glass-card">
+          <article class="contrib-card glass-card" data-contrib-type="lang">
             <div class="contrib-card-header">
               <div class="task-badge-group">
                 <span class="task-id-badge">R61-T022</span>
@@ -1237,7 +1247,7 @@
           </article>
 
           <!-- Card 3: R61-T023 – PHP GET vs POST -->
-          <article class="contrib-card glass-card">
+          <article class="contrib-card glass-card" data-contrib-type="lang">
             <div class="contrib-card-header">
               <div class="task-badge-group">
                 <span class="task-id-badge">R61-T023</span>
@@ -1284,7 +1294,7 @@
           </article>
 
           <!-- Card 4: R61-T024 – Painters Partition Algorithm -->
-          <article class="contrib-card glass-card">
+          <article class="contrib-card glass-card" data-contrib-type="algo">
             <div class="contrib-card-header">
               <div class="task-badge-group">
                 <span class="task-id-badge">R61-T024</span>
@@ -1331,7 +1341,7 @@
           </article>
 
           <!-- Card 5: R61-T025 – Kadane's Algorithm -->
-          <article class="contrib-card glass-card">
+          <article class="contrib-card glass-card" data-contrib-type="algo">
             <div class="contrib-card-header">
               <div class="task-badge-group">
                 <span class="task-id-badge">R61-T025</span>
@@ -1378,7 +1388,7 @@
           </article>
 
           <!-- Card 6: R61-T026 – Fenwick Tree -->
-          <article class="contrib-card glass-card">
+          <article class="contrib-card glass-card" data-contrib-type="algo">
             <div class="contrib-card-header">
               <div class="task-badge-group">
                 <span class="task-id-badge">R61-T026</span>
@@ -1425,7 +1435,7 @@
           </article>
 
           <!-- Card 7: R61-T027 – Wiggle Sort -->
-          <article class="contrib-card glass-card">
+          <article class="contrib-card glass-card" data-contrib-type="algo">
             <div class="contrib-card-header">
               <div class="task-badge-group">
                 <span class="task-id-badge">R61-T027</span>
@@ -1472,7 +1482,7 @@
           </article>
 
           <!-- Card 8: R61-T028 – Maximum Number of Balloons -->
-          <article class="contrib-card glass-card">
+          <article class="contrib-card glass-card" data-contrib-type="algo">
             <div class="contrib-card-header">
               <div class="task-badge-group">
                 <span class="task-id-badge">R61-T028</span>
@@ -1519,7 +1529,7 @@
           </article>
 
           <!-- Card 9: R61-T029 – Reservoir Sampling -->
-          <article class="contrib-card glass-card">
+          <article class="contrib-card glass-card" data-contrib-type="algo">
             <div class="contrib-card-header">
               <div class="task-badge-group">
                 <span class="task-id-badge">R61-T029</span>
@@ -1566,7 +1576,7 @@
           </article>
 
           <!-- Card 10: R61-T030 – Depth First Search (DFS) in Java -->
-          <article class="contrib-card glass-card">
+          <article class="contrib-card glass-card" data-contrib-type="algo lang">
             <div class="contrib-card-header">
               <div class="task-badge-group">
                 <span class="task-id-badge">R61-T030</span>
@@ -1779,11 +1789,8 @@
             </form>
 
             <div class="form-feedback-card success" id="form-feedback-success" style="display: none;">
-              <span class="feedback-icon">🚀</span>
               <span class="feedback-icon">✉️</span>
               <div class="feedback-body">
-                <h4>Message Received!</h4>
-                <p>Thank you for reaching out, Ajay will review your message shortly.</p>
                 <h4>Email Client Opened!</h4>
                 <p>Your message has been drafted in your default email client for ajaygurjar7227@gmail.com. Please click
                   send to deliver.</p>

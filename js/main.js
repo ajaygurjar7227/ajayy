@@ -1,28 +1,33 @@
 /**
- * AJAY GURJAR — PREMIUM AI/ML DEVELOPER PORTFOLIO
- * Core Interactive Engine: Neural Canvas, 3D Tilt, Typewriter, Filters & Form Handling
+ * AJAY GURJAR — PREMIUM PORTFOLIO ENGINE (DEEP SPACE PURPLE)
+ * Core Interactive Engine: Cosmic Constellation Canvas, Synapse Visualizer,
+ * 3D Holo-Card Tilt, Cursor Spotlights, Scroll Reveal, Typewriter & Form Handling
  */
 
 document.addEventListener('DOMContentLoaded', () => {
   initThemeToggle();
   initNavigation();
+  initScrollProgress();
+  initScrollReveal();
+  initCardSpotlight();
   initTypewriter();
   init3DCardTilt();
   initSynapseCanvas();
   initBackgroundNeuralCanvas();
   initSkillFilters();
+  initContributionFilters();
   initContactForm();
   initScrollSpy();
   initCurrentYear();
 
   // Welcome Toast Notification
   setTimeout(() => {
-    showToast('✨ Welcome to Ajay Gurjar\'s AI/ML Engineering Portfolio', 3500);
+    showToast('✨ Welcome to Ajay Gurjar\'s Portfolio', 3500);
   }, 1200);
 });
 
 /* ===================================================================
-   1. THEME SWITCHER (Dark & Light Mode)
+   1. THEME SWITCHER (Deep Space Dark & Pearl Lavender Light Mode)
    =================================================================== */
 function initThemeToggle() {
   const themeButton = document.getElementById('theme-button');
@@ -37,7 +42,7 @@ function initThemeToggle() {
     document.body.classList.toggle('light-theme');
     const isLight = document.body.classList.contains('light-theme');
     localStorage.setItem('ajay-portfolio-theme', isLight ? 'light' : 'dark');
-    showToast(`Switched to ${isLight ? 'Light' : 'Dark'} Mode`, 2000);
+    showToast(`Switched to ${isLight ? 'Light' : 'Deep Space'} Mode`, 2000);
   });
 }
 
@@ -51,37 +56,108 @@ function initNavigation() {
   const navLinks = document.querySelectorAll('.nav-link');
   const header = document.getElementById('header');
 
+  function closeMenu() {
+    if (navMenu) navMenu.classList.remove('show-menu');
+  }
+
   if (navToggle && navMenu) {
     navToggle.addEventListener('click', () => {
       navMenu.classList.add('show-menu');
     });
   }
 
-  if (navClose && navMenu) {
-    navClose.addEventListener('click', () => {
-      navMenu.classList.remove('show-menu');
-    });
+  if (navClose) {
+    navClose.addEventListener('click', closeMenu);
   }
 
   navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-      if (navMenu) navMenu.classList.remove('show-menu');
-    });
+    link.addEventListener('click', closeMenu);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeMenu();
   });
 
   window.addEventListener('scroll', () => {
     if (header) {
-      if (window.scrollY >= 40) {
-        header.classList.add('scrolled');
-      } else {
-        header.classList.remove('scrolled');
-      }
+      header.classList.toggle('scrolled', window.scrollY >= 40);
     }
+  }, { passive: true });
+}
+
+/* ===================================================================
+   3. SCROLL PROGRESS HAIRLINE
+   =================================================================== */
+function initScrollProgress() {
+  const progressFill = document.getElementById('scroll-progress-fill');
+  if (!progressFill) return;
+
+  function updateProgress() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+    progressFill.style.width = `${progress.toFixed(2)}%`;
+  }
+
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+}
+
+/* ===================================================================
+   4. INTERSECTION OBSERVER SCROLL REVEALS
+   =================================================================== */
+function initScrollReveal() {
+  const targets = document.querySelectorAll(
+    '.section-heading, .bento-panel, .education-card, .skill-card, .exploring-card, .project-item, .contributions-meta-banner, .contrib-card, .contact-details-panel, .contact-form-panel'
+  );
+
+  if (!targets.length) return;
+
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    targets.forEach(el => el.classList.add('is-visible'));
+    return;
+  }
+
+  targets.forEach((el, idx) => {
+    el.classList.add('reveal-item');
+    el.style.transitionDelay = `${(idx % 3) * 65}ms`;
+  });
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.08,
+    rootMargin: '0px 0px -40px 0px'
+  });
+
+  targets.forEach(el => observer.observe(el));
+}
+
+/* ===================================================================
+   5. COSMIC CURSOR SPOTLIGHT ON GLASS CARDS
+   =================================================================== */
+function initCardSpotlight() {
+  const cards = document.querySelectorAll('.glass-card');
+  if (!cards.length) return;
+
+  cards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      card.style.setProperty('--mx', `${x.toFixed(1)}%`);
+      card.style.setProperty('--my', `${y.toFixed(1)}%`);
+    });
   });
 }
 
 /* ===================================================================
-   3. TYPEWRITER EFFECT WITH PRELOADED TEXT
+   6. TYPEWRITER EFFECT WITH PRELOADED TEXT
    =================================================================== */
 function initTypewriter() {
   const target = document.getElementById('typewriter');
@@ -116,7 +192,7 @@ function initTypewriter() {
     }
 
     if (!isDeleting && charIndex === currentPhrase.length) {
-      typingSpeed = 2200; // Pause when full
+      typingSpeed = 2200;
       isDeleting = true;
     } else if (isDeleting && charIndex === 0) {
       isDeleting = false;
@@ -131,7 +207,7 @@ function initTypewriter() {
 }
 
 /* ===================================================================
-   4. 3D PERSPECTIVE TILT ON HERO CARD
+   7. 3D PERSPECTIVE TILT ON HERO CARD
    =================================================================== */
 function init3DCardTilt() {
   const container = document.getElementById('ai-hero-card');
@@ -149,14 +225,14 @@ function init3DCardTilt() {
     const centerX = rect.width / 2;
     const centerY = rect.height / 2;
 
-    const rotateX = ((y - centerY) / centerY) * -10;
-    const rotateY = ((x - centerX) / centerX) * 12;
+    const rotateX = ((y - centerY) / centerY) * -9;
+    const rotateY = ((x - centerX) / centerX) * 11;
 
     inner.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.015, 1.015, 1.015)`;
 
     if (specular) {
       specular.style.opacity = '1';
-      specular.style.background = `radial-gradient(circle at ${(x / rect.width) * 100}% ${(y / rect.height) * 100}%, rgba(255, 255, 255, 0.18) 0%, transparent 60%)`;
+      specular.style.background = `radial-gradient(circle at ${(x / rect.width) * 100}% ${(y / rect.height) * 100}%, rgba(232, 121, 249, 0.2) 0%, transparent 60%)`;
     }
   });
 
@@ -169,7 +245,7 @@ function init3DCardTilt() {
 }
 
 /* ===================================================================
-   5. INTERACTIVE SYNAPSE CANVAS (Inside Hero Card)
+   8. INTERACTIVE SYNAPSE CANVAS (Inside Hero Card)
    =================================================================== */
 function initSynapseCanvas() {
   const canvas = document.getElementById('synapse-canvas');
@@ -177,72 +253,77 @@ function initSynapseCanvas() {
   if (!canvas) return;
 
   const ctx = canvas.getContext('2d');
-  const width = (canvas.width = canvas.parentElement.clientWidth || 360);
+  let width = (canvas.width = canvas.parentElement.clientWidth || 360);
   const height = (canvas.height = 120);
 
-  // Neural Network Architecture: 3 Layers [Input: 3, Hidden: 4, Output: 2]
   const layers = [
     { count: 3, x: width * 0.15, nodes: [] },
     { count: 4, x: width * 0.50, nodes: [] },
     { count: 2, x: width * 0.85, nodes: [] }
   ];
 
-  // Initialize node positions
-  layers.forEach((layer) => {
-    layer.nodes = [];
-    const spacing = height / (layer.count + 1);
-    for (let i = 0; i < layer.count; i++) {
-      layer.nodes.push({
-        x: layer.x,
-        y: spacing * (i + 1),
-        r: 6,
-        activation: 0.3 + Math.random() * 0.4,
-        targetActivation: 0.5
-      });
-    }
-  });
-
-  // Synapses / Connections
   const synapses = [];
-  for (let l = 0; l < layers.length - 1; l++) {
-    const srcLayer = layers[l];
-    const dstLayer = layers[l + 1];
 
-    srcLayer.nodes.forEach(src => {
-      dstLayer.nodes.forEach(dst => {
-        synapses.push({
-          src,
-          dst,
-          weight: Math.random() * 0.8 + 0.2,
-          pulseProgress: -1
+  function buildNetwork() {
+    width = canvas.width = canvas.parentElement.clientWidth || 360;
+    layers[0].x = width * 0.15;
+    layers[1].x = width * 0.50;
+    layers[2].x = width * 0.85;
+
+    layers.forEach((layer) => {
+      layer.nodes = [];
+      const spacing = height / (layer.count + 1);
+      for (let i = 0; i < layer.count; i++) {
+        layer.nodes.push({
+          x: layer.x,
+          y: spacing * (i + 1),
+          r: 6,
+          activation: 0.35 + Math.random() * 0.4
+        });
+      }
+    });
+
+    synapses.length = 0;
+    for (let l = 0; l < layers.length - 1; l++) {
+      const srcLayer = layers[l];
+      const dstLayer = layers[l + 1];
+
+      srcLayer.nodes.forEach(src => {
+        dstLayer.nodes.forEach(dst => {
+          synapses.push({
+            src,
+            dst,
+            weight: Math.random() * 0.8 + 0.2,
+            pulseProgress: -1
+          });
         });
       });
-    });
+    }
   }
 
-  // Draw loop
+  buildNetwork();
+  window.addEventListener('resize', buildNetwork);
+
   function draw() {
     ctx.clearRect(0, 0, width, height);
 
-    // Draw Synapses
     synapses.forEach(syn => {
       ctx.beginPath();
       ctx.moveTo(syn.src.x, syn.src.y);
       ctx.lineTo(syn.dst.x, syn.dst.y);
-      ctx.strokeStyle = `rgba(99, 102, 241, ${0.12 + syn.weight * 0.15})`;
+      ctx.strokeStyle = `rgba(168, 85, 247, ${0.14 + syn.weight * 0.18})`;
       ctx.lineWidth = 1;
       ctx.stroke();
 
-      // Draw Forward Pulse
       if (syn.pulseProgress >= 0) {
         const px = syn.src.x + (syn.dst.x - syn.src.x) * syn.pulseProgress;
         const py = syn.src.y + (syn.dst.y - syn.src.y) * syn.pulseProgress;
 
         ctx.beginPath();
-        ctx.arc(px, py, 2.5, 0, Math.PI * 2);
-        ctx.fillStyle = '#38bdf8';
-        ctx.shadowColor = '#38bdf8';
-        ctx.shadowBlur = 8;
+        ctx.arc(px, py, 2.7, 0, Math.PI * 2);
+        ctx.fillStyle = '#e879f9';
+        ctx.shadowColor = '#c084fc';
+        ctx.shadowBlur = 9;
         ctx.fill();
         ctx.shadowBlur = 0;
 
@@ -254,24 +335,20 @@ function initSynapseCanvas() {
       }
     });
 
-    // Draw Nodes
     layers.forEach(layer => {
       layer.nodes.forEach(node => {
-        // Outer glow ring
         ctx.beginPath();
-        ctx.arc(node.x, node.y, node.r + 2, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(56, 189, 248, ${node.activation * 0.5})`;
+        ctx.arc(node.x, node.y, node.r + 2.2, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(232, 121, 249, ${node.activation * 0.52})`;
         ctx.lineWidth = 1.5;
         ctx.stroke();
 
-        // Node fill
         ctx.beginPath();
         ctx.arc(node.x, node.y, node.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(56, 189, 248, ${0.3 + node.activation * 0.7})`;
+        ctx.fillStyle = `rgba(192, 132, 252, ${0.35 + node.activation * 0.65})`;
         ctx.fill();
 
-        // Decay activation slightly
-        if (node.activation > 0.3) {
+        if (node.activation > 0.35) {
           node.activation -= 0.005;
         }
       });
@@ -282,7 +359,6 @@ function initSynapseCanvas() {
 
   draw();
 
-  // Trigger Feedforward Animation
   function feedForward() {
     synapses.forEach(syn => {
       syn.pulseProgress = Math.random() * 0.2;
@@ -298,7 +374,7 @@ function initSynapseCanvas() {
 }
 
 /* ===================================================================
-   6. BACKGROUND NEURAL CONSTELLATION CANVAS
+   9. DEEP SPACE STARFIELD & CONSTELLATION CANVAS
    =================================================================== */
 function initBackgroundNeuralCanvas() {
   const canvas = document.getElementById('neural-bg-canvas');
@@ -308,7 +384,7 @@ function initBackgroundNeuralCanvas() {
   let width = (canvas.width = window.innerWidth);
   let height = (canvas.height = window.innerHeight);
 
-  let mouse = { x: null, y: null, radius: 130 };
+  const mouse = { x: null, y: null, radius: 135 };
 
   window.addEventListener('resize', () => {
     width = canvas.width = window.innerWidth;
@@ -325,17 +401,25 @@ function initBackgroundNeuralCanvas() {
     mouse.y = null;
   });
 
-  const particleCount = Math.min(Math.floor((width * height) / 22000), 50);
+  const particleCount = Math.min(Math.floor((width * height) / 19000), 62);
   const particles = [];
 
   for (let i = 0; i < particleCount; i++) {
+    const paletteRoll = Math.random();
+    let color = 'rgba(192, 132, 252, 0.52)';
+    if (paletteRoll > 0.72) {
+      color = 'rgba(232, 121, 249, 0.45)';
+    } else if (paletteRoll < 0.18) {
+      color = 'rgba(56, 189, 248, 0.35)';
+    }
+
     particles.push({
       x: Math.random() * width,
       y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: (Math.random() - 0.5) * 0.35,
-      radius: Math.random() * 1.8 + 0.8,
-      color: Math.random() > 0.5 ? 'rgba(56, 189, 248, 0.45)' : 'rgba(139, 92, 246, 0.4)'
+      vx: (Math.random() - 0.5) * 0.3,
+      vy: (Math.random() - 0.5) * 0.3,
+      radius: Math.random() * 1.7 + 0.65,
+      color
     });
   }
 
@@ -352,15 +436,14 @@ function initBackgroundNeuralCanvas() {
       if (p.y < 0) p.y = height;
       if (p.y > height) p.y = 0;
 
-      // Mouse influence
       if (mouse.x !== null && mouse.y !== null) {
         const dx = mouse.x - p.x;
         const dy = mouse.y - p.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < mouse.radius) {
+        if (dist < mouse.radius && dist > 0) {
           const force = (mouse.radius - dist) / mouse.radius;
-          p.x -= (dx / dist) * force * 1.2;
-          p.y -= (dy / dist) * force * 1.2;
+          p.x -= (dx / dist) * force * 1.1;
+          p.y -= (dy / dist) * force * 1.1;
         }
       }
 
@@ -369,16 +452,15 @@ function initBackgroundNeuralCanvas() {
       ctx.fillStyle = p.color;
       ctx.fill();
 
-      // Connect nearby particles
       for (let j = i + 1; j < particles.length; j++) {
         const p2 = particles[j];
         const dx = p.x - p2.x;
         const dy = p.y - p2.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
 
-        if (dist < 110) {
+        if (dist < 115) {
           ctx.beginPath();
-          ctx.strokeStyle = `rgba(99, 102, 241, ${0.12 * (1 - dist / 110)})`;
+          ctx.strokeStyle = `rgba(168, 85, 247, ${0.13 * (1 - dist / 115)})`;
           ctx.lineWidth = 0.65;
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(p2.x, p2.y);
@@ -394,7 +476,7 @@ function initBackgroundNeuralCanvas() {
 }
 
 /* ===================================================================
-   7. SKILL CATEGORY FILTERS
+   10. SKILL CATEGORY FILTERS
    =================================================================== */
 function initSkillFilters() {
   const tabs = document.querySelectorAll('.filter-tab');
@@ -429,7 +511,36 @@ function initSkillFilters() {
 }
 
 /* ===================================================================
-   8. CONTACT FORM VALIDATION & INTERACTION
+   11. OPEN SOURCE CONTRIBUTION FILTERS
+   =================================================================== */
+function initContributionFilters() {
+  const buttons = document.querySelectorAll('.contrib-filter-btn');
+  const cards = document.querySelectorAll('.contrib-card');
+
+  if (!buttons.length || !cards.length) return;
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const filter = btn.getAttribute('data-contrib-filter');
+
+      cards.forEach(card => {
+        const types = card.getAttribute('data-contrib-type') || '';
+        if (filter === 'all' || types.includes(filter)) {
+          card.classList.remove('is-hidden');
+          card.classList.add('is-visible');
+        } else {
+          card.classList.add('is-hidden');
+        }
+      });
+    });
+  });
+}
+
+/* ===================================================================
+   12. CONTACT FORM VALIDATION & INTERACTION
    =================================================================== */
 function initContactForm() {
   const form = document.getElementById('contact-form');
@@ -448,7 +559,6 @@ function initContactForm() {
 
     let isValid = true;
 
-    // Validate Name
     if (!nameInput.value.trim()) {
       showFieldError(nameInput, true);
       isValid = false;
@@ -456,7 +566,6 @@ function initContactForm() {
       showFieldError(nameInput, false);
     }
 
-    // Validate Email
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(emailInput.value.trim())) {
       showFieldError(emailInput, true);
@@ -465,7 +574,6 @@ function initContactForm() {
       showFieldError(emailInput, false);
     }
 
-    // Validate Message
     if (!messageInput.value.trim()) {
       showFieldError(messageInput, true);
       isValid = false;
@@ -478,7 +586,6 @@ function initContactForm() {
       return;
     }
 
-    // Loading button state
     const btnText = submitBtn.querySelector('.btn-text-content');
     const btnSpinner = submitBtn.querySelector('.btn-spinner');
     const btnArrow = submitBtn.querySelector('.btn-arrow-icon');
@@ -496,7 +603,6 @@ function initContactForm() {
         `Hi Ajay,\n\nName: ${nameInput.value.trim()}\nEmail: ${emailInput.value.trim()}\n\nMessage:\n${messageInput.value.trim()}`
       );
 
-      // Trigger client mailto directly to Ajay's address
       window.location.href = `mailto:ajaygurjar7227@gmail.com?subject=${subject}&body=${body}`;
 
       if (btnText && btnSpinner && btnArrow) {
@@ -518,45 +624,40 @@ function initContactForm() {
   function showFieldError(input, hasError) {
     const parent = input.closest('.form-input-group');
     if (parent) {
-      if (hasError) {
-        parent.classList.add('has-error');
-      } else {
-        parent.classList.remove('has-error');
-      }
+      parent.classList.toggle('has-error', hasError);
     }
   }
 }
 
 /* ===================================================================
-   9. SCROLL SPY & SECTION HIGHLIGHTING
+   13. SCROLL SPY & SECTION HIGHLIGHTING
    =================================================================== */
 function initScrollSpy() {
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav-link');
 
-  window.addEventListener('scroll', () => {
-    const scrollY = window.pageYOffset;
+  function updateActiveNav() {
+    const scrollY = window.scrollY;
 
     sections.forEach(current => {
       const sectionHeight = current.offsetHeight;
-      const sectionTop = current.offsetTop - 140;
+      const sectionTop = current.offsetTop - 160;
       const sectionId = current.getAttribute('id');
 
-      if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+      if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
         navLinks.forEach(link => {
-          if (link.getAttribute('href') === `#${sectionId}`) {
-            link.classList.add('active-link');
-          } else {
-            link.classList.remove('active-link');
-          }
+          link.classList.toggle('active-link', link.getAttribute('href') === `#${sectionId}`);
         });
       }
     });
-  });
+  }
+
+  window.addEventListener('scroll', updateActiveNav, { passive: true });
+  updateActiveNav();
 }
 
 /* ===================================================================
-   10. TOAST NOTIFICATION UTILITY
+   14. TOAST NOTIFICATION UTILITY
    =================================================================== */
 function showToast(message, duration = 3000) {
   const wrapper = document.getElementById('toast-wrapper');
@@ -577,7 +678,7 @@ function showToast(message, duration = 3000) {
 }
 
 /* ===================================================================
-   11. FOOTER CURRENT YEAR
+   15. FOOTER CURRENT YEAR
    =================================================================== */
 function initCurrentYear() {
   const yearEl = document.getElementById('footer-year');
@@ -585,4 +686,3 @@ function initCurrentYear() {
     yearEl.textContent = new Date().getFullYear();
   }
 }
-Ajay02543414967
