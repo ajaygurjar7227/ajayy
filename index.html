@@ -11,60 +11,57 @@
   <meta name="author" content="Ajay Gurjar">
   <title>Ajay Gurjar | Aspiring AI/ML Engineer &amp; CS Student</title>
 
-  <!-- Google Fonts: Space Grotesk, Instrument Serif, Plus Jakarta Sans & JetBrains Mono -->
+  <!-- Google Fonts: Syne, Instrument Serif, Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 
 <body class="dark-theme">
-  <!-- Cosmic Scroll Progress Line -->
+  <!-- Reading Progress Hairline -->
   <div class="scroll-progress-track" aria-hidden="true">
     <div class="scroll-progress-fill" id="scroll-progress-fill"></div>
   </div>
 
-  <!-- Deep Space Atmospheric Layer -->
+  <!-- Deep Space Atmospheric Backdrop -->
   <div class="cosmos-backdrop" aria-hidden="true">
-    <div class="nebula-veil nebula-north"></div>
-    <div class="nebula-veil nebula-south"></div>
-    <div class="orbital-arc-bg"></div>
-    <div class="cosmic-grain"></div>
+    <div class="nebula-wash nebula-top"></div>
+    <div class="nebula-wash nebula-bottom"></div>
+    <div class="cosmic-meridian"></div>
     <canvas id="neural-bg-canvas" class="neural-bg-canvas"></canvas>
   </div>
 
-  <!-- FLOATING ARCHITECTURAL NAVIGATION -->
+  <!-- ARCHITECTURAL TOP NAVIGATION BAR -->
   <header class="header" id="header">
     <nav class="nav container">
-      <a href="#home" class="nav-logo" aria-label="Ajay Gurjar Home">
-        <span class="logo-mark">
-          <span class="logo-bracket">&lt;</span>
-          <span class="logo-name">Ajay Gurjar</span>
-          <span class="logo-bracket">/&gt;</span>
+      <a href="#home" class="nav-brand" aria-label="Ajay Gurjar Home">
+        <span class="brand-monogram">AG</span>
+        <span class="brand-text">
+          <span class="brand-name">Ajay Gurjar</span>
+          <span class="brand-sub">AI/ML &bull; NST ADYPU</span>
         </span>
-        <span class="logo-badge">AI/ML</span>
-        <span class="status-pulse-dot" title="Active Student &amp; Developer"></span>
+        <span class="status-pulse-dot" title="Active First-Year Student"></span>
       </a>
 
-      <!-- Centered Floating Pill Nav Dock -->
       <div class="nav-menu" id="nav-menu">
         <ul class="nav-list">
-          <li class="nav-item"><a href="#home" class="nav-link active-link">Home</a></li>
-          <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
-          <li class="nav-item"><a href="#education" class="nav-link">Education</a></li>
-          <li class="nav-item"><a href="#skills" class="nav-link">Skills</a></li>
-          <li class="nav-item"><a href="#exploring" class="nav-link">Exploring</a></li>
-          <li class="nav-item"><a href="#projects" class="nav-link">Projects</a></li>
-          <li class="nav-item"><a href="#contributions" class="nav-link">Contributions</a></li>
-          <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+          <li class="nav-item"><a href="#home" class="nav-link active-link"><span class="nav-num">00</span>Home</a></li>
+          <li class="nav-item"><a href="#about" class="nav-link"><span class="nav-num">01</span>About</a></li>
+          <li class="nav-item"><a href="#education" class="nav-link"><span class="nav-num">02</span>Education</a></li>
+          <li class="nav-item"><a href="#skills" class="nav-link"><span class="nav-num">03</span>Skills</a></li>
+          <li class="nav-item"><a href="#exploring" class="nav-link"><span class="nav-num">04</span>Exploring</a></li>
+          <li class="nav-item"><a href="#projects" class="nav-link"><span class="nav-num">05</span>Projects</a></li>
+          <li class="nav-item"><a href="#contributions" class="nav-link"><span class="nav-num">06</span>PRs</a></li>
+          <li class="nav-item"><a href="#contact" class="nav-link"><span class="nav-num">07</span>Contact</a></li>
         </ul>
 
         <div class="nav-mobile-footer">
           <a href="https://github.com/ajaygurjar7227" target="_blank" rel="noopener noreferrer"
             class="btn btn-outline btn-sm">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
               <path
                 d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
             </svg>
@@ -81,8 +78,9 @@
       </div>
 
       <div class="nav-actions">
-        <button class="theme-toggle" id="theme-button" aria-label="Toggle color theme" title="Switch Dark / Light Theme">
-          <svg class="sun-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        <button class="theme-toggle-pill" id="theme-button" aria-label="Toggle color theme"
+          title="Switch Deep Space Dark / Soft Lavender Light">
+          <svg class="sun-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             stroke-width="2">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -94,24 +92,25 @@
             <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
             <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
           </svg>
-          <svg class="moon-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          <svg class="moon-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             stroke-width="2">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
+          <span class="theme-label" id="theme-label">Cosmos</span>
         </button>
 
         <a href="https://github.com/ajaygurjar7227" target="_blank" rel="noopener noreferrer" class="nav-icon-link"
           aria-label="GitHub Profile" title="GitHub: @ajaygurjar7227">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
             <path
               d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
           </svg>
         </a>
 
-        <a href="#contact" class="btn btn-primary btn-sm nav-cta-desktop">Get in Touch</a>
+        <a href="#contact" class="btn btn-primary btn-sm nav-cta-desktop">Connect</a>
 
         <button class="nav-toggle" id="nav-toggle" aria-label="Open menu">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -123,212 +122,187 @@
 
   <main class="main">
     <!-- =========================================================
-         HERO — MONUMENTAL EDITORIAL COMPOSITION + ORBITAL PORTRAIT
+         HERO — MONUMENTAL FULL-BLEED EDITORIAL MONOGRAPH + 3D FIELD
          ========================================================= -->
     <section class="hero" id="home">
-      <div class="container hero-shell">
-        <div class="hero-editorial-grid">
+      <div class="container hero-monograph">
 
-          <!-- Left: Monumental Typography & Identity -->
-          <div class="hero-editorial-left">
-            <div class="hero-eyebrow-row">
-              <span class="status-pill">
-                <span class="status-indicator"></span>
-                <span>First Year B.Tech CSE (AI &amp; ML) &bull; Cohort 2026–2030</span>
-              </span>
-              <span class="hero-terminal-inline">
-                <span class="terminal-prefix">&gt;</span> nst-adypu:~$ <span class="terminal-cmd">cat profile.json</span>
-              </span>
-            </div>
+        <!-- Top Metadata Coordinates Bar -->
+        <div class="hero-coordinates-bar">
+          <div class="coord-badge">
+            <span class="status-indicator"></span>
+            <span>First Year B.Tech CSE (AI &amp; ML) &bull; Cohort 2026–2030</span>
+          </div>
+          <div class="coord-meta-right">
+            <span class="terminal-inline"><code>&gt; nst-adypu:~$ cat profile.json</code></span>
+            <span class="coord-sep">/</span>
+            <span>PUNE &bull; DAUSA</span>
+          </div>
+        </div>
 
-            <h1 class="hero-monumental-title">
-              <span class="hero-greeting">Hi, I'm</span>
-              <span class="hero-name-display">Ajay <em class="serif-italic gradient-text">Gurjar</em></span>
-            </h1>
-
-            <div class="hero-role-strip">
-              <h2 class="hero-role">
-                Aspiring AI/ML Engineer <span class="role-divider">/</span> Computer Science Student
-              </h2>
-            </div>
-
-            <div class="typewriter-ticker">
-              <span class="ticker-dot"></span>
-              <span class="typewriter-label">Exploring &amp; Architecting:</span>
+        <!-- Giant Full-Width Editorial Display Title -->
+        <div class="hero-headline-stage">
+          <h1 class="hero-oversized-title">
+            <span class="title-line-top">
+              <span class="hero-first">Ajay</span>
+              <em class="hero-last serif-italic gradient-text">Gurjar</em>
+            </span>
+          </h1>
+          <div class="hero-subheadline-bar">
+            <h2 class="hero-role">
+              Aspiring AI/ML Engineer <span class="role-slash">/</span> Computer Science Student
+            </h2>
+            <div class="typewriter-pill">
+              <span class="ticker-label">Exploring:</span>
               <span class="typewriter-value" id="typewriter">Introductory AI Concepts</span>
               <span class="typewriter-cursor">|</span>
             </div>
+          </div>
+        </div>
 
-            <p class="hero-lead-copy">
+        <!-- Three-Column Asymmetric Editorial Composition -->
+        <div class="hero-trptych-grid">
+
+          <!-- Zone 1: Architectural Portrait Plate (3:4 Vertical Frame) -->
+          <div class="portrait-plate">
+            <span class="reg-mark tl" aria-hidden="true">+</span>
+            <span class="reg-mark tr" aria-hidden="true">+</span>
+            <span class="reg-mark bl" aria-hidden="true">+</span>
+            <span class="reg-mark br" aria-hidden="true">+</span>
+
+            <div class="portrait-canvas-frame" title="Profile Photo Placeholder — Ready for image upload">
+              <div class="portrait-mesh-glow"></div>
+              <div class="portrait-monogram-block">
+                <span class="portrait-initials">AG</span>
+                <span class="portrait-upload-hint">[Profile Photo]</span>
+              </div>
+              <div class="portrait-corner-tag">NST-CSE-AIML</div>
+            </div>
+
+            <div class="portrait-caption-strip">
+              <div>
+                <div class="portrait-caption-name">Ajay Gurjar</div>
+                <div class="portrait-caption-sub">B.Tech CSE (AI &amp; ML) &bull; NST, ADYPU</div>
+              </div>
+              <div class="portrait-chips-row">
+                <span class="micro-chip">🐍 Python</span>
+                <span class="micro-chip">⚡ AI &amp; ML</span>
+                <span class="micro-chip">💻 CS Foundations</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Zone 2: Editorial Biography & Action Controls -->
+          <div class="hero-editorial-brief">
+            <span class="brief-index-label">PROLOGUE // 00</span>
+            <p class="hero-description">
               First-year Computer Science and Engineering (AI &amp; ML) undergraduate at
               <strong>Newton School of Technology (NST), ADYPU, Pune</strong>. Originally from
               <strong>Dausa, Rajasthan</strong>. Deeply passionate about the mathematical foundations of intelligence,
               Python programming, algorithms, and engineering scalable intelligent software for real-world impact.
             </p>
 
-            <div class="hero-actions-row">
-              <a href="#projects" class="btn btn-primary hero-btn-main">
+            <div class="hero-cta-cluster">
+              <a href="#projects" class="btn btn-primary">
                 <span>View Projects</span>
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <line x1="7" y1="17" x2="17" y2="7"></line>
                   <polyline points="7 7 17 7 17 17"></polyline>
                 </svg>
               </a>
               <a href="https://github.com/ajaygurjar7227" target="_blank" rel="noopener noreferrer"
                 class="btn btn-secondary">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                   <path
                     d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
                 </svg>
                 <span>GitHub</span>
               </a>
-              <a href="#contact" class="btn btn-link-minimal">
+              <a href="#contact" class="btn btn-outline">
                 <span>Contact</span>
-                <span aria-hidden="true">&rarr;</span>
               </a>
             </div>
-          </div>
 
-          <!-- Right: Editorial Portrait Monolith & Abstract AI Visualizer -->
-          <div class="hero-monolith-col">
-            <div class="hero-monolith" id="ai-hero-card">
-              <div class="ai-card-glass monolith-surface">
-                <div class="card-specular" id="card-specular"></div>
-
-                <!-- Architectural Header Strip -->
-                <div class="monolith-top-meta">
-                  <span class="monolith-index">INDEX // NST-CSE-AIML</span>
-                  <span class="monolith-live-tag">
-                    <span class="pulse-spark">●</span>
-                    <span>Neural Net Simulator</span>
-                  </span>
-                </div>
-
-                <!-- Orbital Portrait Frame -->
-                <div class="monolith-portrait-zone">
-                  <svg class="orbital-ring-svg" viewBox="0 0 240 240" aria-hidden="true">
-                    <circle cx="120" cy="120" r="108" class="orbit-circle-outer" />
-                    <circle cx="120" cy="120" r="90" class="orbit-circle-inner" />
-                  </svg>
-
-                  <div class="avatar-placeholder-box" title="Profile Photo Placeholder — Ready for image upload">
-                    <div class="avatar-glow-ring"></div>
-                    <div class="avatar-inner-initials">AG</div>
-                    <span class="photo-placeholder-label">[Profile Photo]</span>
-                  </div>
-                </div>
-
-                <div class="monolith-identity">
-                  <h3 class="profile-name">Ajay Gurjar</h3>
-                  <p class="profile-sub">B.Tech CSE (AI &amp; ML) &bull; NST, ADYPU</p>
-                  <div class="monolith-chip-strip">
-                    <span class="monolith-chip" title="Learning Python">🐍 Python</span>
-                    <span class="monolith-chip" title="Exploring AI &amp; ML">⚡ AI &amp; ML</span>
-                    <span class="monolith-chip" title="Computer Science Foundations">💻 CS Foundations</span>
-                  </div>
-                </div>
-
-                <!-- Abstract Neural Synapse Visualizer -->
-                <div class="interactive-neural-box">
-                  <div class="neural-meta-bar">
-                    <span class="nm-title">Interactive Synapse Canvas</span>
-                    <button type="button" class="nm-action" id="trigger-feedforward">Feed-Forward &rarr;</button>
-                  </div>
-                  <canvas id="synapse-canvas" width="380" height="120" class="synapse-canvas"></canvas>
-                  <p class="neural-hint">Hover to interact in 3D &bull; Click "Feed-Forward" to propagate activations</p>
-                </div>
+            <!-- Compact Spec Grid Inside Brief -->
+            <div class="hero-spec-ledger">
+              <div class="spec-item">
+                <span class="spec-k">College</span>
+                <span class="spec-v">NST, ADYPU Pune</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-k">Location</span>
+                <span class="spec-v">Pune (Hometown: Dausa)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-k">Status</span>
+                <span class="spec-v">Sem 1 &bull; Grad 2030</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-k">Focus</span>
+                <span class="spec-v">AI/ML &amp; Python</span>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- Bottom Architectural Metadata Strip -->
-        <div class="hero-dossier-bar">
-          <div class="dossier-cell">
-            <span class="dossier-num">01</span>
-            <div class="dossier-copy">
-              <span class="dossier-label">College</span>
-              <span class="dossier-val">NST, ADYPU Pune</span>
+          <!-- Zone 3: Abstract 3D Geodesic Neural Sphere Canvas -->
+          <div class="hero-latent-sculpture" id="ai-hero-card">
+            <div class="sculpture-header">
+              <span class="sculpture-title">LATENT FIELD // 3D</span>
+              <button type="button" class="nm-action" id="trigger-feedforward">Propagate &rarr;</button>
             </div>
-          </div>
-          <div class="dossier-cell">
-            <span class="dossier-num">02</span>
-            <div class="dossier-copy">
-              <span class="dossier-label">Location</span>
-              <span class="dossier-val">Pune (Hometown: Dausa)</span>
+            <div class="sculpture-stage">
+              <canvas id="synapse-canvas" width="340" height="270" class="synapse-canvas"></canvas>
             </div>
+            <p class="sculpture-caption">Move cursor to orbit &bull; Click to pulse weights</p>
           </div>
-          <div class="dossier-cell">
-            <span class="dossier-num">03</span>
-            <div class="dossier-copy">
-              <span class="dossier-label">Status</span>
-              <span class="dossier-val">Sem 1 &bull; Grad 2030</span>
-            </div>
-          </div>
-          <div class="dossier-cell">
-            <span class="dossier-num">04</span>
-            <div class="dossier-copy">
-              <span class="dossier-label">Research Track</span>
-              <span class="dossier-val">AI/ML &amp; Python</span>
-            </div>
-          </div>
+
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         01 // ABOUT — STICKY MANIFESTO + ASYMMETRIC EDITORIAL DOSSIER
+         01 // ABOUT — FULL-WIDTH QUOTE MASTHEAD + EDITORIAL SPREAD
          ========================================================= -->
     <section class="about section" id="about">
       <div class="container">
-        <div class="about-editorial-layout">
 
-          <!-- Left Sticky Manifesto Column -->
-          <aside class="about-sticky-col">
-            <p class="editorial-kicker">01 &mdash; &lt;academic-profile /&gt;</p>
-            <h2 class="editorial-section-title">About <em class="serif-italic gradient-text">Ajay Gurjar</em></h2>
-            <p class="editorial-sublead">
-              A first-year engineering student on a relentless quest to decode the mathematical and computational engines
-              of Machine Learning.
+        <div class="section-index-header">
+          <span class="section-kicker">01 &mdash; &lt;academic-profile /&gt;</span>
+          <h2 class="section-display-title">About <em class="serif-italic gradient-text">Ajay Gurjar</em></h2>
+        </div>
+
+        <!-- Giant Editorial Manifesto Quote Banner -->
+        <blockquote class="manifesto-banner">
+          <span class="manifesto-label">Engineering Philosophy</span>
+          <p class="manifesto-headline">
+            “AI is Not Magic — It’s <em class="serif-italic gradient-text">Math, Code &amp; Intent</em>.”
+          </p>
+          <div class="manifesto-footer-row">
+            <p class="manifesto-subcopy">
+              Rather than merely consuming AI wrappers, I am focused on understanding neural network mathematics from
+              first principles: loss landscapes, gradient optimization, matrix tensor operations, and data feature
+              structures.
             </p>
-
-            <blockquote class="manifesto-quote glass-panel">
-              <span class="quote-badge">Engineering Philosophy</span>
-              <p class="quote-text">“AI is Not Magic — It's <em class="serif-italic">Math, Code &amp; Intent</em>.”</p>
-              <p class="quote-subtext">
-                Rather than merely consuming AI wrappers, I am focused on understanding neural network mathematics from
-                first principles: loss landscapes, gradient optimization, matrix tensor operations, and data feature
-                structures.
-              </p>
-              <div class="quote-signature">
-                <span class="sig-highlight">First-Principles</span>
-                <span class="sig-caption">Approach to machine learning and algorithm design</span>
-              </div>
-            </blockquote>
-
-            <div class="semester-progress-card">
-              <div class="prog-meta">
-                <span>Undergraduate Journey (2026 &rarr; 2030)</span>
-                <span class="prog-perc">Year 1 &bull; Sem 1</span>
-              </div>
-              <div class="prog-bar-track">
-                <div class="prog-bar-fill" style="width: 20%;"></div>
-              </div>
+            <div class="manifesto-badge-block">
+              <span class="sig-highlight">First-Principles</span>
+              <span class="sig-caption">Approach to machine learning and algorithm design</span>
             </div>
-          </aside>
+          </div>
+        </blockquote>
 
-          <!-- Right Editorial Content Flow -->
-          <div class="about-narrative-col">
-            <div class="editorial-block">
-              <span class="block-eyebrow">Background &amp; Roots</span>
-              <h3 class="editorial-block-heading">From Dausa, Rajasthan to Newton School of Technology, Pune</h3>
-              <p class="editorial-copy">
+        <!-- Asymmetric 2-Column Narrative + Spec Table -->
+        <div class="about-spread-grid">
+          <div class="about-narrative-pane">
+            <div class="narrative-chapter">
+              <span class="chapter-tag">Background &amp; Roots</span>
+              <h3 class="chapter-heading">From Dausa, Rajasthan to Newton School of Technology, Pune</h3>
+              <p class="chapter-text">
                 Born and raised in <strong>Dausa, Rajasthan</strong>, my fascination with computational logic began with
                 a curiosity for patterns, mathematics, and problem-solving. This drive led me to enroll in the premier
                 <strong>Computer Science and Engineering (AI &amp; ML)</strong> program at <strong>Newton School of
                   Technology (NST)</strong> in partnership with <strong>ADYPU</strong> in Pune, Maharashtra.
               </p>
-              <p class="editorial-copy">
+              <p class="chapter-text">
                 Currently in my <strong>First Year, First Semester</strong> (aiming for graduation in
                 <strong>2030</strong>), I am building a strong foundation in Computer Science principles, Python
                 programming, and computational logic.
@@ -341,192 +315,178 @@
               </div>
             </div>
 
-            <div class="editorial-divider"></div>
-
-            <div class="editorial-block">
-              <span class="block-eyebrow">Academic Status</span>
-              <h3 class="editorial-block-heading">First Year, First Semester</h3>
-              <p class="editorial-copy">
+            <div class="narrative-chapter status-chapter">
+              <div class="status-chapter-head">
+                <div>
+                  <span class="chapter-tag">Academic Status</span>
+                  <h3 class="chapter-heading">First Year, First Semester</h3>
+                </div>
+                <span class="year-pill">Year 1</span>
+              </div>
+              <p class="chapter-text">
                 Enrolled in an intensive, industry-crafted curriculum emphasizing computer science fundamentals,
                 programming standards, mathematical foundations, and collaborative engineering.
               </p>
+              <div class="prog-meta">
+                <span>Undergraduate Journey (2026 &rarr; 2030)</span>
+                <span class="prog-perc">20% Milestone</span>
+              </div>
+              <div class="prog-bar-track">
+                <div class="prog-bar-fill" style="width: 20%;"></div>
+              </div>
             </div>
+          </div>
 
-            <div class="editorial-divider"></div>
+          <div class="about-pillars-pane">
+            <span class="chapter-tag">Core Pillars // How I Approach Engineering &amp; Teamwork</span>
+            <p class="pillars-intro">
+              A first-year engineering student on a relentless quest to decode the mathematical and computational
+              engines of Machine Learning.
+            </p>
 
-            <div class="editorial-block">
-              <span class="block-eyebrow">Core Pillars</span>
-              <h3 class="editorial-block-heading">How I Approach Engineering &amp; Teamwork</h3>
-
-              <div class="pillars-matrix">
-                <div class="pillar-cell">
-                  <div class="pillar-cell-head">
-                    <span class="pillar-index">P—01</span>
-                    <span class="pillar-icon">🧠</span>
-                  </div>
-                  <h4 class="pillar-name">Analytical Rigor</h4>
+            <div class="pillars-spec-list">
+              <div class="pillar-spec-row">
+                <span class="pillar-num">01</span>
+                <div class="pillar-body">
+                  <h4 class="pillar-name">🧠 Analytical Rigor</h4>
                   <p class="pillar-desc">Deconstructing complex problem statements into verifiable mathematical modules.</p>
                 </div>
+              </div>
 
-                <div class="pillar-cell">
-                  <div class="pillar-cell-head">
-                    <span class="pillar-index">P—02</span>
-                    <span class="pillar-icon">⚡</span>
-                  </div>
-                  <h4 class="pillar-name">Python &amp; Logic Foundations</h4>
+              <div class="pillar-spec-row">
+                <span class="pillar-num">02</span>
+                <div class="pillar-body">
+                  <h4 class="pillar-name">⚡ Python &amp; Logic Foundations</h4>
                   <p class="pillar-desc">Writing clean, structured Python code and building fundamental problem-solving skills.</p>
                 </div>
+              </div>
 
-                <div class="pillar-cell">
-                  <div class="pillar-cell-head">
-                    <span class="pillar-index">P—03</span>
-                    <span class="pillar-icon">🤝</span>
-                  </div>
-                  <h4 class="pillar-name">Collaborative Sprint Leadership</h4>
+              <div class="pillar-spec-row">
+                <span class="pillar-num">03</span>
+                <div class="pillar-body">
+                  <h4 class="pillar-name">🤝 Collaborative Sprint Leadership</h4>
                   <p class="pillar-desc">Experience coordinating peer developers, conducting standups, and aligning sprints.</p>
                 </div>
+              </div>
 
-                <div class="pillar-cell">
-                  <div class="pillar-cell-head">
-                    <span class="pillar-index">P—04</span>
-                    <span class="pillar-icon">📚</span>
-                  </div>
-                  <h4 class="pillar-name">Continuous Growth</h4>
+              <div class="pillar-spec-row">
+                <span class="pillar-num">04</span>
+                <div class="pillar-body">
+                  <h4 class="pillar-name">📚 Continuous Growth</h4>
                   <p class="pillar-desc">Relentless commitment to mastering state-of-the-art AI literature and algorithms.</p>
                 </div>
               </div>
             </div>
           </div>
-
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         02 // EDUCATION & MILESTONES — VERTICAL SPINE & CURRICULUM
+         02 // EDUCATION & MILESTONES — MONUMENTAL PLAQUE + HORIZON
          ========================================================= -->
     <section class="education section" id="education">
       <div class="container">
-        <div class="section-header-split">
+        <div class="section-index-header split-head">
           <div>
-            <p class="editorial-kicker">02 &mdash; &lt;academic-trajectory /&gt;</p>
-            <h2 class="editorial-section-title">Education &amp; <em class="serif-italic gradient-text">Milestones</em></h2>
+            <span class="section-kicker">02 &mdash; &lt;academic-trajectory /&gt;</span>
+            <h2 class="section-display-title">Education &amp; <em class="serif-italic gradient-text">Milestones</em></h2>
           </div>
-          <p class="section-header-aside">
+          <p class="section-sub-lead">
             A structured view of my academic enrollment, ongoing curriculum, and forward-looking graduation roadmap.
           </p>
         </div>
 
-        <!-- Institution Masthead Banner -->
-        <div class="edu-masthead glass-panel">
-          <div class="edu-institution-info">
-            <div class="edu-icon-badge">🎓</div>
-            <div>
-              <h3 class="edu-degree">B.Tech in Computer Science and Engineering (AI &amp; ML)</h3>
-              <h4 class="edu-college">Newton School of Technology (NST) &bull; ADYPU</h4>
-              <p class="edu-location">Pune, Maharashtra, India</p>
+        <!-- Institution Architectural Plaque -->
+        <div class="edu-plaque">
+          <div class="edu-watermark" aria-hidden="true">2026–2030</div>
+          <div class="edu-plaque-content">
+            <div class="edu-institution-info">
+              <div class="edu-icon-badge">🎓</div>
+              <div>
+                <h3 class="edu-degree">B.Tech in Computer Science and Engineering (AI &amp; ML)</h3>
+                <h4 class="edu-college">Newton School of Technology (NST) &bull; ADYPU</h4>
+                <p class="edu-location">Pune, Maharashtra, India</p>
+              </div>
             </div>
-          </div>
-          <div class="edu-period-badge">
-            <span class="period-year">2026 – 2030</span>
-            <span class="period-status">Currently: First Year, Sem 1</span>
+            <div class="edu-period-badge">
+              <span class="period-year">2026 – 2030</span>
+              <span class="period-status">Currently: First Year, Sem 1</span>
+            </div>
           </div>
         </div>
 
-        <!-- Split Curriculum + Vertical Roadmap Spine -->
-        <div class="edu-split-grid">
-          <div class="edu-curriculum-panel">
-            <h4 class="edu-subheading">Core Areas of Study &amp; Active Curricular Focus:</h4>
-            <div class="curriculum-index-list">
-              <div class="curr-row">
-                <span class="curr-num">01</span>
-                <span class="curr-title">Artificial Intelligence Foundations</span>
-              </div>
-              <div class="curr-row">
-                <span class="curr-num">02</span>
-                <span class="curr-title">Mathematics for Machine Learning (Foundational Study)</span>
-              </div>
-              <div class="curr-row">
-                <span class="curr-num">03</span>
-                <span class="curr-title">Python Programming &amp; Logic</span>
-              </div>
-              <div class="curr-row">
-                <span class="curr-num">04</span>
-                <span class="curr-title">Computer Science Fundamentals</span>
-              </div>
-              <div class="curr-row">
-                <span class="curr-num">05</span>
-                <span class="curr-title">Object-Oriented Programming (OOP)</span>
-              </div>
-              <div class="curr-row">
-                <span class="curr-num">06</span>
-                <span class="curr-title">Discrete Mathematics &amp; Computational Logic</span>
-              </div>
+        <!-- 3-Stage Horizontal Architectural Timeline -->
+        <div class="edu-horizon-timeline">
+          <div class="horizon-stage active">
+            <div class="horizon-rail">
+              <span class="horizon-dot"></span>
+              <span class="horizon-year">Year 1 (Current)</span>
             </div>
+            <h5 class="step-title">Foundations &amp; Programming Logic</h5>
+            <p class="step-desc">Building strong foundations in Python programming, Computer Science fundamentals,
+              problem-solving, and core coursework.</p>
           </div>
 
-          <div class="edu-roadmap-panel">
-            <h4 class="edu-subheading">Four-Year Engineering Trajectory</h4>
-            <div class="vertical-spine-timeline">
-              <div class="spine-step active">
-                <div class="spine-marker"></div>
-                <div class="spine-body">
-                  <span class="step-time">Year 1 (Current)</span>
-                  <h5 class="step-title">Foundations &amp; Programming Logic</h5>
-                  <p class="step-desc">Building strong foundations in Python programming, Computer Science fundamentals,
-                    problem-solving, and core coursework.</p>
-                </div>
-              </div>
-
-              <div class="spine-step">
-                <div class="spine-marker"></div>
-                <div class="spine-body">
-                  <span class="step-time">Year 2</span>
-                  <h5 class="step-title">Classical ML &amp; Deep Learning Architectures</h5>
-                  <p class="step-desc">Supervised/Unsupervised models, Neural Network design, Tensor operations,
-                    Computer Vision, and NLP pipelines.</p>
-                </div>
-              </div>
-
-              <div class="spine-step">
-                <div class="spine-marker"></div>
-                <div class="spine-body">
-                  <span class="step-time">Year 3 – 4</span>
-                  <h5 class="step-title">Advanced Research, MLOps &amp; Graduation (2030)</h5>
-                  <p class="step-desc">Distributed ML training, LLM fine-tuning, autonomous agents, industry
-                    internships, and capstone research.</p>
-                </div>
-              </div>
+          <div class="horizon-stage">
+            <div class="horizon-rail">
+              <span class="horizon-dot"></span>
+              <span class="horizon-year">Year 2</span>
             </div>
+            <h5 class="step-title">Classical ML &amp; Deep Learning Architectures</h5>
+            <p class="step-desc">Supervised/Unsupervised models, Neural Network design, Tensor operations, Computer
+              Vision, and NLP pipelines.</p>
+          </div>
+
+          <div class="horizon-stage">
+            <div class="horizon-rail">
+              <span class="horizon-dot"></span>
+              <span class="horizon-year">Year 3 – 4</span>
+            </div>
+            <h5 class="step-title">Advanced Research, MLOps &amp; Graduation (2030)</h5>
+            <p class="step-desc">Distributed ML training, LLM fine-tuning, autonomous agents, industry internships,
+              and capstone research.</p>
+          </div>
+        </div>
+
+        <!-- Core Areas of Study Two-Column Table -->
+        <div class="curriculum-section">
+          <h4 class="edu-subheading">Core Areas of Study &amp; Active Curricular Focus:</h4>
+          <div class="curriculum-matrix">
+            <div class="curr-cell"><span class="curr-num">01</span><span>Artificial Intelligence Foundations</span></div>
+            <div class="curr-cell"><span class="curr-num">02</span><span>Mathematics for Machine Learning (Foundational Study)</span></div>
+            <div class="curr-cell"><span class="curr-num">03</span><span>Python Programming &amp; Logic</span></div>
+            <div class="curr-cell"><span class="curr-num">04</span><span>Computer Science Fundamentals</span></div>
+            <div class="curr-cell"><span class="curr-num">05</span><span>Object-Oriented Programming (OOP)</span></div>
+            <div class="curr-cell"><span class="curr-num">06</span><span>Discrete Mathematics &amp; Computational Logic</span></div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         03 // TECHNICAL SKILLS — ARCHITECTURAL CAPABILITY LEDGER
+         03 // TECHNICAL SKILLS — ARCHITECTURAL BLUEPRINT MATRIX
          ========================================================= -->
     <section class="skills section" id="skills">
       <div class="container">
-        <div class="section-header-split">
+        <div class="section-index-header split-head">
           <div>
-            <p class="editorial-kicker">03 &mdash; &lt;foundational-toolkit /&gt;</p>
-            <h2 class="editorial-section-title">Technical <em class="serif-italic gradient-text">Skills</em></h2>
+            <span class="section-kicker">03 &mdash; &lt;foundational-toolkit /&gt;</span>
+            <h2 class="section-display-title">Technical <em class="serif-italic gradient-text">Skills</em></h2>
           </div>
-          <p class="section-header-aside">
+          <p class="section-sub-lead">
             An honest representation of my current technical knowledge and active learning journey as a first-year,
             first-semester Computer Science and AI/ML student.
           </p>
         </div>
 
-        <!-- Horizontal Capability Ledger (Distinct from Bento/Project Grids) -->
-        <div class="capability-ledger" id="skills-grid">
+        <!-- Bordered Blueprint Mosaic (Zero disconnected cards) -->
+        <div class="blueprint-skills-grid" id="skills-grid">
 
-          <!-- SKILL 01: PYTHON -->
-          <div class="capability-row">
-            <div class="cap-identity">
-              <span class="cap-index">01</span>
-              <div class="skill-icon-box py-color" title="Python Programming">
+          <!-- 01: PYTHON (Featured Wide Span) -->
+          <article class="blueprint-cell cell-span-3">
+            <div class="blueprint-cell-head">
+              <div class="blueprint-icon py-color" title="Python Programming">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
                   <path
                     d="M11.914 0C5.82 0 6.2 2.656 6.2 2.656l.006 2.752h5.81v.826H3.85S0 5.78 0 11.966c0 6.188 3.36 5.972 3.36 5.972h2.006v-2.812s-.108-3.36 3.303-3.36h5.688s3.193.05 3.193-3.085V3.085S18.006 0 11.914 0zm-3.1 1.716a1.05 1.05 0 1 1 0 2.1 1.05 1.05 0 0 1 0-2.1z" />
@@ -534,28 +494,24 @@
                     d="M12.086 24c6.094 0 5.714-2.656 5.714-2.656l-.006-2.752h-5.81v-.826h8.166S24 18.22 24 12.034c0-6.188-3.36-5.972-3.36-5.972h-2.006v2.812s.108 3.36-3.303 3.36H9.643s-3.193-.05-3.193 3.085v5.602S5.994 24 12.086 24zm3.1-1.716a1.05 1.05 0 1 1 0-2.1 1.05 1.05 0 0 1 0 2.1z" />
                 </svg>
               </div>
-              <div>
-                <span class="skill-category-label">Programming Language</span>
-                <h3 class="cap-title">Python</h3>
-              </div>
+              <span class="blueprint-ghost-num">01</span>
             </div>
-            <p class="cap-description">
+            <span class="skill-category-label">Programming Language</span>
+            <h3 class="blueprint-title">Python</h3>
+            <p class="blueprint-desc">
               Learning Python programming, including variables, data types, conditional statements, loops, functions,
               and basic problem-solving.
             </p>
-            <div class="cap-status-col">
-              <div class="skill-status-tag status-learning">
-                <span class="status-dot-mini"></span>
-                <span>Currently Learning.</span>
-              </div>
+            <div class="skill-status-tag status-learning">
+              <span class="status-dot-mini"></span>
+              <span>Currently Learning.</span>
             </div>
-          </div>
+          </article>
 
-          <!-- SKILL 02: COMPUTER SCIENCE FUNDAMENTALS -->
-          <div class="capability-row">
-            <div class="cap-identity">
-              <span class="cap-index">02</span>
-              <div class="skill-icon-box cs-color" title="Core Foundation">
+          <!-- 02: COMPUTER SCIENCE FUNDAMENTALS (Featured Wide Span) -->
+          <article class="blueprint-cell cell-span-3">
+            <div class="blueprint-cell-head">
+              <div class="blueprint-icon cs-color" title="Core Foundation">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
                   <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
@@ -563,27 +519,23 @@
                   <line x1="6" y1="18" x2="6.01" y2="18"></line>
                 </svg>
               </div>
-              <div>
-                <span class="skill-category-label">Core Foundation</span>
-                <h3 class="cap-title">Computer Science Fundamentals</h3>
-              </div>
+              <span class="blueprint-ghost-num">02</span>
             </div>
-            <p class="cap-description">
+            <span class="skill-category-label">Core Foundation</span>
+            <h3 class="blueprint-title">Computer Science Fundamentals</h3>
+            <p class="blueprint-desc">
               Building foundational Computer Science knowledge through my first-year academic coursework.
             </p>
-            <div class="cap-status-col">
-              <div class="skill-status-tag status-studying">
-                <span class="status-dot-mini"></span>
-                <span>Currently Studying.</span>
-              </div>
+            <div class="skill-status-tag status-studying">
+              <span class="status-dot-mini"></span>
+              <span>Currently Studying.</span>
             </div>
-          </div>
+          </article>
 
-          <!-- SKILL 03: ARTIFICIAL INTELLIGENCE & MACHINE LEARNING -->
-          <div class="capability-row">
-            <div class="cap-identity">
-              <span class="cap-index">03</span>
-              <div class="skill-icon-box aiml-color" title="Area of Interest">
+          <!-- 03: ARTIFICIAL INTELLIGENCE & MACHINE LEARNING -->
+          <article class="blueprint-cell cell-span-2">
+            <div class="blueprint-cell-head">
+              <div class="blueprint-icon aiml-color" title="Area of Interest">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"></path>
                   <path d="M18 10a6 6 0 0 1-12 0"></path>
@@ -591,54 +543,46 @@
                   <line x1="8" y1="22" x2="16" y2="22"></line>
                 </svg>
               </div>
-              <div>
-                <span class="skill-category-label">Area of Interest</span>
-                <h3 class="cap-title">Artificial Intelligence &amp; Machine Learning</h3>
-              </div>
+              <span class="blueprint-ghost-num">03</span>
             </div>
-            <p class="cap-description">
+            <span class="skill-category-label">Area of Interest</span>
+            <h3 class="blueprint-title">Artificial Intelligence &amp; Machine Learning</h3>
+            <p class="blueprint-desc">
               Exploring introductory Artificial Intelligence and Machine Learning concepts and understanding their
               real-world applications.
             </p>
-            <div class="cap-status-col">
-              <div class="skill-status-tag status-exploring">
-                <span class="status-dot-mini"></span>
-                <span>Exploring.</span>
-              </div>
+            <div class="skill-status-tag status-exploring">
+              <span class="status-dot-mini"></span>
+              <span>Exploring.</span>
             </div>
-          </div>
+          </article>
 
-          <!-- SKILL 04: HTML & WEB DEVELOPMENT -->
-          <div class="capability-row">
-            <div class="cap-identity">
-              <span class="cap-index">04</span>
-              <div class="skill-icon-box web-color" title="Basic Web Development">
+          <!-- 04: HTML & WEB DEVELOPMENT -->
+          <article class="blueprint-cell cell-span-2">
+            <div class="blueprint-cell-head">
+              <div class="blueprint-icon web-color" title="Basic Web Development">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <polyline points="16 18 22 12 16 6"></polyline>
                   <polyline points="8 6 2 12 8 18"></polyline>
                 </svg>
               </div>
-              <div>
-                <span class="skill-category-label">Basic Web Development</span>
-                <h3 class="cap-title">HTML &amp; Web Development</h3>
-              </div>
+              <span class="blueprint-ghost-num">04</span>
             </div>
-            <p class="cap-description">
+            <span class="skill-category-label">Basic Web Development</span>
+            <h3 class="blueprint-title">HTML &amp; Web Development</h3>
+            <p class="blueprint-desc">
               Basic experience with HTML through creating a beginner-level game and exploring website development.
             </p>
-            <div class="cap-status-col">
-              <div class="skill-status-tag status-basic">
-                <span class="status-dot-mini"></span>
-                <span>Basic Exposure.</span>
-              </div>
+            <div class="skill-status-tag status-basic">
+              <span class="status-dot-mini"></span>
+              <span>Basic Exposure.</span>
             </div>
-          </div>
+          </article>
 
-          <!-- SKILL 05: SCRATCH PROGRAMMING -->
-          <div class="capability-row">
-            <div class="cap-identity">
-              <span class="cap-index">05</span>
-              <div class="skill-icon-box scratch-color" title="Creative Programming">
+          <!-- 05: SCRATCH PROGRAMMING -->
+          <article class="blueprint-cell cell-span-2">
+            <div class="blueprint-cell-head">
+              <div class="blueprint-icon scratch-color" title="Creative Programming">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <rect x="2" y="6" width="20" height="12" rx="4"></rect>
                   <line x1="6" y1="12" x2="10" y2="12"></line>
@@ -647,54 +591,50 @@
                   <circle cx="17" cy="13" r="1"></circle>
                 </svg>
               </div>
-              <div>
-                <span class="skill-category-label">Creative Programming</span>
-                <h3 class="cap-title">Scratch Programming</h3>
-              </div>
+              <span class="blueprint-ghost-num">05</span>
             </div>
-            <p class="cap-description">
+            <span class="skill-category-label">Creative Programming</span>
+            <h3 class="blueprint-title">Scratch Programming</h3>
+            <p class="blueprint-desc">
               Experience creating a beginner-level interactive game using Scratch while exploring programming logic.
             </p>
-            <div class="cap-status-col">
-              <div class="skill-status-tag status-basic">
-                <span class="status-dot-mini"></span>
-                <span>Basic Exposure.</span>
-              </div>
+            <div class="skill-status-tag status-basic">
+              <span class="status-dot-mini"></span>
+              <span>Basic Exposure.</span>
             </div>
-          </div>
+          </article>
 
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         04 // CURRENTLY EXPLORING — ASYMMETRIC RESEARCH CLUSTER
+         04 // CURRENTLY EXPLORING — VERTICAL RESEARCH ACCORDION
          ========================================================= -->
     <section class="exploring section" id="exploring">
       <div class="container">
-        <div class="exploring-asymmetric-shell">
+        <div class="exploring-monograph-grid">
 
-          <!-- Left Research Context Column -->
-          <div class="exploring-intro-col">
-            <p class="editorial-kicker">04 &mdash; &lt;curiosity-and-learning /&gt;</p>
-            <h2 class="editorial-section-title">Currently <em class="serif-italic gradient-text">Exploring</em></h2>
-            <p class="editorial-copy">
+          <aside class="exploring-sidebar">
+            <span class="section-kicker">04 &mdash; &lt;curiosity-and-learning /&gt;</span>
+            <h2 class="section-display-title">Currently <em class="serif-italic gradient-text">Exploring</em></h2>
+            <p class="chapter-text" style="margin-top: 1.2rem;">
               Areas of technology, computational thinking, and software concepts that I am actively investigating.
               These represent ongoing learning interests and academic curiosity as a first-year student, not
               established professional skills.
             </p>
-
-            <div class="constellation-diagram glass-panel" aria-hidden="true">
-              <div class="constellation-node central">AI/ML</div>
-              <span class="constellation-orbit-label">Curiosity Orbit &bull; Year 1 Foundation</span>
+            <div class="exploration-disclaimer">
+              <span class="disclaimer-dot"></span>
+              <span>Learning Interests &bull; Not Established Professional Claims</span>
             </div>
-          </div>
+          </aside>
 
-          <!-- Right Staggered Exploration Stream -->
-          <div class="exploring-stream-grid">
+          <!-- Vertical Research Strip List -->
+          <div class="exploring-index-strip">
 
-            <div class="explore-tile">
-              <div class="explore-tile-top">
+            <div class="explore-strip-row">
+              <div class="strip-left">
+                <span class="strip-num">01</span>
                 <div class="exploring-icon-box icon-ai" title="Artificial Intelligence">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path
@@ -702,9 +642,11 @@
                     </path>
                   </svg>
                 </div>
-                <span class="exploring-tag">Learning Interest</span>
+                <div>
+                  <span class="exploring-tag">Learning Interest</span>
+                  <h3 class="explore-title">Artificial Intelligence</h3>
+                </div>
               </div>
-              <h3 class="explore-title">Artificial Intelligence</h3>
               <p class="explore-desc">
                 Investigating the foundational concepts of artificial intelligence, how computational agents reason, and
                 observing their real-world applications across industries.
@@ -712,8 +654,9 @@
               <span class="exploring-indicator">● Active Exploration</span>
             </div>
 
-            <div class="explore-tile">
-              <div class="explore-tile-top">
+            <div class="explore-strip-row">
+              <div class="strip-left">
+                <span class="strip-num">02</span>
                 <div class="exploring-icon-box icon-ml" title="Machine Learning">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <line x1="18" y1="20" x2="18" y2="10"></line>
@@ -721,9 +664,11 @@
                     <line x1="6" y1="20" x2="6" y2="14"></line>
                   </svg>
                 </div>
-                <span class="exploring-tag">Learning Interest</span>
+                <div>
+                  <span class="exploring-tag">Learning Interest</span>
+                  <h3 class="explore-title">Machine Learning</h3>
+                </div>
               </div>
-              <h3 class="explore-title">Machine Learning</h3>
               <p class="explore-desc">
                 Learning how algorithms discover patterns in datasets, the intuition behind training models, and how
                 basic data-driven predictions are formulated.
@@ -731,8 +676,9 @@
               <span class="exploring-indicator">● Active Exploration</span>
             </div>
 
-            <div class="explore-tile">
-              <div class="explore-tile-top">
+            <div class="explore-strip-row">
+              <div class="strip-left">
+                <span class="strip-num">03</span>
                 <div class="exploring-icon-box icon-ps" title="Problem-solving">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="12" cy="12" r="10"></circle>
@@ -740,9 +686,11 @@
                     <line x1="12" y1="17" x2="12.01" y2="17"></line>
                   </svg>
                 </div>
-                <span class="exploring-tag">Core Habit</span>
+                <div>
+                  <span class="exploring-tag">Core Habit</span>
+                  <h3 class="explore-title">Problem-Solving</h3>
+                </div>
               </div>
-              <h3 class="explore-title">Problem-Solving</h3>
               <p class="explore-desc">
                 Practicing systematic, logical approaches to dissect complex problems, formulate step-by-step
                 algorithms, and consider edge cases.
@@ -750,17 +698,20 @@
               <span class="exploring-indicator">● Active Exploration</span>
             </div>
 
-            <div class="explore-tile">
-              <div class="explore-tile-top">
+            <div class="explore-strip-row">
+              <div class="strip-left">
+                <span class="strip-num">04</span>
                 <div class="exploring-icon-box icon-prog" title="Programming concepts">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <polyline points="4 17 10 11 4 5"></polyline>
                     <line x1="12" y1="19" x2="20" y2="19"></line>
                   </svg>
                 </div>
-                <span class="exploring-tag">Academic Coursework</span>
+                <div>
+                  <span class="exploring-tag">Academic Coursework</span>
+                  <h3 class="explore-title">Programming Concepts</h3>
+                </div>
               </div>
-              <h3 class="explore-title">Programming Concepts</h3>
               <p class="explore-desc">
                 Deepening understanding of variables, conditional control flow, functions, loops, memory concepts, and
                 foundational software engineering practices.
@@ -768,8 +719,9 @@
               <span class="exploring-indicator">● Active Exploration</span>
             </div>
 
-            <div class="explore-tile explore-tile-wide">
-              <div class="explore-tile-top">
+            <div class="explore-strip-row">
+              <div class="strip-left">
+                <span class="strip-num">05</span>
                 <div class="exploring-icon-box icon-web" title="Web development">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="12" cy="12" r="10"></circle>
@@ -778,18 +730,16 @@
                     </path>
                   </svg>
                 </div>
-                <span class="exploring-tag">Hands-on Practice</span>
-              </div>
-              <div class="explore-wide-body">
                 <div>
+                  <span class="exploring-tag">Hands-on Practice</span>
                   <h3 class="explore-title">Web Development</h3>
-                  <p class="explore-desc">
-                    Experimenting with basic HTML structure, modern CSS styling, and discovering how clean, accessible
-                    user interfaces communicate with web technologies.
-                  </p>
                 </div>
-                <span class="exploring-indicator">● Active Exploration</span>
               </div>
+              <p class="explore-desc">
+                Experimenting with basic HTML structure, modern CSS styling, and discovering how clean, accessible user
+                interfaces communicate with web technologies.
+              </p>
+              <span class="exploring-indicator">● Active Exploration</span>
             </div>
 
           </div>
@@ -798,301 +748,306 @@
     </section>
 
     <!-- =========================================================
-         05 // PROJECTS — ALTERNATING EDITORIAL SHOWCASE STAGES
+         05 // PROJECTS — EDITORIAL CASE STUDY CHAPTERS
          ========================================================= -->
     <section class="projects section" id="projects">
       <div class="container">
-        <div class="section-header-split">
+        <div class="section-index-header split-head">
           <div>
-            <p class="editorial-kicker">05 &mdash; &lt;selected-creations /&gt;</p>
-            <h2 class="editorial-section-title">Projects &amp; <em class="serif-italic gradient-text">Practical Work</em></h2>
+            <span class="section-kicker">05 &mdash; &lt;selected-creations /&gt;</span>
+            <h2 class="section-display-title">Projects &amp; <em class="serif-italic gradient-text">Practical Work</em></h2>
           </div>
-          <p class="section-header-aside">
+          <p class="section-sub-lead">
             Concrete implementations showcasing algorithmic logic, machine learning experimentation, and collaborative
             software engineering.
           </p>
         </div>
 
-        <div class="showcase-stack">
+        <div class="case-studies-stack">
 
-          <!-- SHOWCASE 01: NeuroCanvas -->
-          <article class="showcase-row glass-panel">
-            <div class="showcase-visual-pane">
-              <div class="project-mockup-header">
-                <div class="terminal-dots">
-                  <span class="t-dot red"></span>
-                  <span class="t-dot yellow"></span>
-                  <span class="t-dot green"></span>
-                </div>
-                <span class="mockup-file">neuro_simulator.py</span>
-              </div>
-              <div class="project-visual-stage stage-neural">
-                <div class="project-badge-corner">01 / AI &amp; Neural Exploration</div>
-                <div class="sim-network-mock">
-                  <div class="sim-layer">
-                    <span class="sim-node pulse">x₁</span>
-                    <span class="sim-node">x₂</span>
-                  </div>
-                  <div class="sim-synapses">&rarr; &sum;wᵢxᵢ &rarr;</div>
-                  <div class="sim-layer">
-                    <span class="sim-node active">h₁</span>
-                    <span class="sim-node active">h₂</span>
-                  </div>
-                  <div class="sim-synapses">&rarr; &sigma; &rarr;</div>
-                  <div class="sim-layer">
-                    <span class="sim-node out">ŷ</span>
-                  </div>
-                </div>
-                <div class="sim-status-tag">Forward Propagation &bull; 0.04 Loss</div>
-              </div>
+          <!-- CASE 01: NeuroCanvas -->
+          <article class="case-study">
+            <div class="case-study-meta">
+              <span class="case-num">01</span>
+              <span class="case-discipline">AI &amp; Neural Exploration</span>
+              <span class="case-file-pill">neuro_simulator.py</span>
             </div>
 
-            <div class="showcase-details-pane">
-              <div class="project-tag-row">
-                <span class="ptag">Python</span>
-                <span class="ptag">Neural Networks</span>
-                <span class="ptag">Logic &amp; Math</span>
-                <span class="ptag">Visualization</span>
+            <div class="case-study-grid">
+              <div class="case-visual-stage stage-neural">
+                <svg class="case-neural-svg" viewBox="0 0 420 220" aria-label="Perceptron Computation Graph">
+                  <g class="svg-edges" stroke="rgba(192,132,252,0.38)" stroke-width="1.5">
+                    <line x1="75" y1="65" x2="210" y2="55" />
+                    <line x1="75" y1="65" x2="210" y2="115" />
+                    <line x1="75" y1="65" x2="210" y2="170" />
+                    <line x1="75" y1="155" x2="210" y2="55" />
+                    <line x1="75" y1="155" x2="210" y2="115" />
+                    <line x1="75" y1="155" x2="210" y2="170" />
+                    <line x1="210" y1="55" x2="345" y2="112" />
+                    <line x1="210" y1="115" x2="345" y2="112" />
+                    <line x1="210" y1="170" x2="345" y2="112" />
+                  </g>
+                  <g font-family="JetBrains Mono, monospace" font-size="12" text-anchor="middle">
+                    <circle cx="75" cy="65" r="20" fill="#160c36" stroke="#c084fc" stroke-width="2" />
+                    <text x="75" y="69" fill="#f7f4ff">x₁</text>
+                    <circle cx="75" cy="155" r="20" fill="#160c36" stroke="#c084fc" stroke-width="2" />
+                    <text x="75" y="159" fill="#f7f4ff">x₂</text>
+
+                    <circle cx="210" cy="55" r="20" fill="#1b0f42" stroke="#a855f7" stroke-width="2" />
+                    <text x="210" y="59" fill="#f7f4ff">h₁</text>
+                    <circle cx="210" cy="115" r="20" fill="#1b0f42" stroke="#e879f9" stroke-width="2" />
+                    <text x="210" y="119" fill="#f7f4ff">h₂</text>
+                    <circle cx="210" cy="170" r="20" fill="#1b0f42" stroke="#a855f7" stroke-width="2" />
+                    <text x="210" y="174" fill="#f7f4ff">h₃</text>
+
+                    <circle cx="345" cy="112" r="24" fill="#2b1259" stroke="#e879f9" stroke-width="2.5" />
+                    <text x="345" y="116" fill="#f5d0fe" font-weight="700">ŷ</text>
+                  </g>
+                </svg>
+                <div class="stage-caption-bar">
+                  <span>&Sigma; wᵢxᵢ &rarr; &sigma;(z)</span>
+                  <span class="stage-status-ok">Forward Propagation &bull; 0.04 Loss</span>
+                </div>
               </div>
 
-              <h3 class="showcase-title">NeuroCanvas: Introductory Neural Logic &amp; Perceptron Simulator</h3>
-
-              <p class="project-summary">
-                An introductory educational simulation engine modeling artificial neurons, activation functions
-                (Sigmoid, ReLU), and feed-forward computation in Python. Built to explore foundational machine learning
-                concepts from first principles.
-              </p>
-
-              <div class="project-bullets">
-                <div class="bullet-line">
-                  <span class="b-icon">✓</span>
-                  <span>Visualizes feed-forward computation step-by-step.</span>
+              <div class="case-details">
+                <div class="project-tag-row">
+                  <span class="ptag">Python</span>
+                  <span class="ptag">Neural Networks</span>
+                  <span class="ptag">Logic &amp; Math</span>
+                  <span class="ptag">Visualization</span>
                 </div>
-                <div class="bullet-line">
-                  <span class="b-icon">✓</span>
-                  <span>Explores how artificial neurons process inputs and adjust weights.</span>
+                <h3 class="case-title">NeuroCanvas: Introductory Neural Logic &amp; Perceptron Simulator</h3>
+                <p class="project-summary">
+                  An introductory educational simulation engine modeling artificial neurons, activation functions
+                  (Sigmoid, ReLU), and feed-forward computation in Python. Built to explore foundational machine
+                  learning concepts from first principles.
+                </p>
+                <div class="project-bullets">
+                  <div class="bullet-line">
+                    <span class="b-icon">✓</span>
+                    <span>Visualizes feed-forward computation step-by-step.</span>
+                  </div>
+                  <div class="bullet-line">
+                    <span class="b-icon">✓</span>
+                    <span>Explores how artificial neurons process inputs and adjust weights.</span>
+                  </div>
                 </div>
-              </div>
-
-              <div class="project-cta-row">
-                <a href="https://github.com/ajaygurjar7227" target="_blank" rel="noopener noreferrer"
-                  class="btn btn-sm btn-primary">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                    <path
-                      d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
-                  </svg>
-                  <span>GitHub Repository</span>
-                </a>
-                <a href="#contact" class="btn btn-sm btn-outline">
-                  <span>Discuss Code</span>
-                </a>
+                <div class="project-cta-row">
+                  <a href="https://github.com/ajaygurjar7227" target="_blank" rel="noopener noreferrer"
+                    class="btn btn-sm btn-primary">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                    </svg>
+                    <span>GitHub Repository</span>
+                  </a>
+                  <a href="#contact" class="btn btn-sm btn-outline">
+                    <span>Discuss Code</span>
+                  </a>
+                </div>
               </div>
             </div>
           </article>
 
-          <!-- SHOWCASE 02: Interactive Web Mini-Game (Reversed Desktop Order) -->
-          <article class="showcase-row showcase-reverse glass-panel">
-            <div class="showcase-visual-pane">
-              <div class="project-mockup-header">
-                <div class="terminal-dots">
-                  <span class="t-dot red"></span>
-                  <span class="t-dot yellow"></span>
-                  <span class="t-dot green"></span>
-                </div>
-                <span class="mockup-file">game_explore.html</span>
-              </div>
-              <div class="project-visual-stage stage-analytics">
-                <div class="project-badge-corner">02 / Web Development</div>
-                <div class="chart-mockup">
-                  <div class="chart-bars">
-                    <div class="cbar" style="height: 50%;"></div>
-                    <div class="cbar" style="height: 75%;"></div>
-                    <div class="cbar active" style="height: 90%;"></div>
-                    <div class="cbar" style="height: 65%;"></div>
-                    <div class="cbar" style="height: 80%;"></div>
-                  </div>
-                  <div class="chart-metrics-row">
-                    <span>Level: <strong>Stage 1</strong></span>
-                    <span>Score: <strong>1200 pts</strong></span>
-                  </div>
-                </div>
-              </div>
+          <!-- CASE 02: Interactive Web Mini-Game -->
+          <article class="case-study case-reverse">
+            <div class="case-study-meta">
+              <span class="case-num">02</span>
+              <span class="case-discipline">Web Development</span>
+              <span class="case-file-pill">game_explore.html</span>
             </div>
 
-            <div class="showcase-details-pane">
-              <div class="project-tag-row">
-                <span class="ptag">HTML5</span>
-                <span class="ptag">CSS3</span>
-                <span class="ptag">Web Development</span>
-                <span class="ptag">Interactive UI</span>
-              </div>
-
-              <h3 class="showcase-title">Interactive Web Mini-Game &amp; Frontend Explorer</h3>
-
-              <p class="project-summary">
-                A beginner-level browser game created with HTML and modern CSS while exploring website development and
-                layout structure. Features responsive UI elements, custom styling, and foundational interactive
-                mechanics.
-              </p>
-
-              <div class="project-bullets">
-                <div class="bullet-line">
-                  <span class="b-icon">✓</span>
-                  <span>Practical application of HTML document structure and CSS styles.</span>
+            <div class="case-study-grid">
+              <div class="case-visual-stage stage-web">
+                <div class="web-blueprint-art">
+                  <div class="wb-grid-frame">
+                    <div class="wb-bar" style="height: 45%"></div>
+                    <div class="wb-bar" style="height: 70%"></div>
+                    <div class="wb-bar active" style="height: 92%"></div>
+                    <div class="wb-bar" style="height: 60%"></div>
+                    <div class="wb-bar" style="height: 82%"></div>
+                  </div>
+                  <div class="wb-hud-stats">
+                    <span>STAGE 01</span>
+                    <span>SCORE 1200 PTS</span>
+                  </div>
                 </div>
-                <div class="bullet-line">
-                  <span class="b-icon">✓</span>
-                  <span>Explored user interaction, buttons, and responsive grid layouts.</span>
+                <div class="stage-caption-bar">
+                  <span>DOM &amp; Responsive CSS Grid</span>
+                  <span class="stage-status-ok">Interactive Browser Build</span>
                 </div>
               </div>
 
-              <div class="project-cta-row">
-                <a href="https://github.com/ajaygurjar7227" target="_blank" rel="noopener noreferrer"
-                  class="btn btn-sm btn-primary">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                    <path
-                      d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
-                  </svg>
-                  <span>GitHub Repository</span>
-                </a>
-                <a href="#contact" class="btn btn-sm btn-outline">
-                  <span>Explore Project</span>
-                </a>
+              <div class="case-details">
+                <div class="project-tag-row">
+                  <span class="ptag">HTML5</span>
+                  <span class="ptag">CSS3</span>
+                  <span class="ptag">Web Development</span>
+                  <span class="ptag">Interactive UI</span>
+                </div>
+                <h3 class="case-title">Interactive Web Mini-Game &amp; Frontend Explorer</h3>
+                <p class="project-summary">
+                  A beginner-level browser game created with HTML and modern CSS while exploring website development
+                  and layout structure. Features responsive UI elements, custom styling, and foundational interactive
+                  mechanics.
+                </p>
+                <div class="project-bullets">
+                  <div class="bullet-line">
+                    <span class="b-icon">✓</span>
+                    <span>Practical application of HTML document structure and CSS styles.</span>
+                  </div>
+                  <div class="bullet-line">
+                    <span class="b-icon">✓</span>
+                    <span>Explored user interaction, buttons, and responsive grid layouts.</span>
+                  </div>
+                </div>
+                <div class="project-cta-row">
+                  <a href="https://github.com/ajaygurjar7227" target="_blank" rel="noopener noreferrer"
+                    class="btn btn-sm btn-primary">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                    </svg>
+                    <span>GitHub Repository</span>
+                  </a>
+                  <a href="#contact" class="btn btn-sm btn-outline">
+                    <span>Explore Project</span>
+                  </a>
+                </div>
               </div>
             </div>
           </article>
 
-          <!-- SHOWCASE 03: Python Problem-Solving -->
-          <article class="showcase-row glass-panel">
-            <div class="showcase-visual-pane">
-              <div class="project-mockup-header">
-                <div class="terminal-dots">
-                  <span class="t-dot red"></span>
-                  <span class="t-dot yellow"></span>
-                  <span class="t-dot green"></span>
-                </div>
-                <span class="mockup-file">logic_solver.py</span>
-              </div>
-              <div class="project-visual-stage stage-code">
-                <div class="project-badge-corner">03 / Core Computer Science</div>
-                <div class="algo-terminal-preview">
-                  <div class="code-line"><span class="kwd">def</span> <span class="fn">check_prime</span>(n):</div>
-                  <div class="code-line indent"><span class="kwd">if</span> n &lt;= 1: <span class="kwd">return</span> <span class="kwd">False</span></div>
-                  <div class="code-line indent"><span class="kwd">for</span> i <span class="kwd">in</span> <span class="fn">range</span>(2, <span class="fn">int</span>(n**0.5) + 1):</div>
-                  <div class="code-line indent" style="padding-left: 2.5rem;"><span class="kwd">if</span> n % i == 0: <span class="kwd">return</span> <span class="kwd">False</span></div>
-                  <div class="code-line indent"><span class="kwd">return</span> <span class="kwd">True</span></div>
-                </div>
-              </div>
+          <!-- CASE 03: Python Problem-Solving -->
+          <article class="case-study">
+            <div class="case-study-meta">
+              <span class="case-num">03</span>
+              <span class="case-discipline">Core Computer Science</span>
+              <span class="case-file-pill">logic_solver.py</span>
             </div>
 
-            <div class="showcase-details-pane">
-              <div class="project-tag-row">
-                <span class="ptag">Python</span>
-                <span class="ptag">Problem-Solving</span>
-                <span class="ptag">CS Fundamentals</span>
-                <span class="ptag">Logic</span>
-              </div>
-
-              <h3 class="showcase-title">Python Problem-Solving &amp; Programming Logic</h3>
-
-              <p class="project-summary">
-                A dedicated repository of introductory programming exercises and computational logic challenges written
-                in Python. Covers variables, conditional statements, loops, functions, and structured problem-solving
-                from first-year coursework.
-              </p>
-
-              <div class="project-bullets">
-                <div class="bullet-line">
-                  <span class="b-icon">✓</span>
-                  <span>Structured solutions for conditionals, iterative loops, and modular functions.</span>
-                </div>
-                <div class="bullet-line">
-                  <span class="b-icon">✓</span>
-                  <span>Practicing systematic problem decomposition and test cases.</span>
+            <div class="case-study-grid">
+              <div class="case-visual-stage stage-code">
+                <pre class="editorial-code-block"><code><span class="kwd">def</span> <span class="fn">check_prime</span>(n):
+    <span class="kwd">if</span> n &lt;= 1:
+        <span class="kwd">return</span> <span class="kwd">False</span>
+    <span class="kwd">for</span> i <span class="kwd">in</span> <span class="fn">range</span>(2, <span class="fn">int</span>(n**0.5) + 1):
+        <span class="kwd">if</span> n % i == 0:
+            <span class="kwd">return</span> <span class="kwd">False</span>
+    <span class="kwd">return</span> <span class="kwd">True</span></code></pre>
+                <div class="stage-caption-bar">
+                  <span>Python 3.x &bull; Modular Logic</span>
+                  <span class="stage-status-ok">Verified Test Cases</span>
                 </div>
               </div>
 
-              <div class="project-cta-row">
-                <a href="https://github.com/ajaygurjar7227" target="_blank" rel="noopener noreferrer"
-                  class="btn btn-sm btn-primary">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                    <path
-                      d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
-                  </svg>
-                  <span>GitHub Repository</span>
-                </a>
-                <a href="#skills" class="btn btn-sm btn-outline">
-                  <span>View Skills</span>
-                </a>
+              <div class="case-details">
+                <div class="project-tag-row">
+                  <span class="ptag">Python</span>
+                  <span class="ptag">Problem-Solving</span>
+                  <span class="ptag">CS Fundamentals</span>
+                  <span class="ptag">Logic</span>
+                </div>
+                <h3 class="case-title">Python Problem-Solving &amp; Programming Logic</h3>
+                <p class="project-summary">
+                  A dedicated repository of introductory programming exercises and computational logic challenges written
+                  in Python. Covers variables, conditional statements, loops, functions, and structured
+                  problem-solving from first-year coursework.
+                </p>
+                <div class="project-bullets">
+                  <div class="bullet-line">
+                    <span class="b-icon">✓</span>
+                    <span>Structured solutions for conditionals, iterative loops, and modular functions.</span>
+                  </div>
+                  <div class="bullet-line">
+                    <span class="b-icon">✓</span>
+                    <span>Practicing systematic problem decomposition and test cases.</span>
+                  </div>
+                </div>
+                <div class="project-cta-row">
+                  <a href="https://github.com/ajaygurjar7227" target="_blank" rel="noopener noreferrer"
+                    class="btn btn-sm btn-primary">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                    </svg>
+                    <span>GitHub Repository</span>
+                  </a>
+                  <a href="#skills" class="btn btn-sm btn-outline">
+                    <span>View Skills</span>
+                  </a>
+                </div>
               </div>
             </div>
           </article>
 
-          <!-- SHOWCASE 04: Collaborative Game & Mechanics Engine (Reversed Desktop Order) -->
-          <article class="showcase-row showcase-reverse glass-panel">
-            <div class="showcase-visual-pane">
-              <div class="project-mockup-header">
-                <div class="terminal-dots">
-                  <span class="t-dot red"></span>
-                  <span class="t-dot yellow"></span>
-                  <span class="t-dot green"></span>
-                </div>
-                <span class="mockup-file">scratch_team_game.sb3</span>
-              </div>
-              <div class="project-visual-stage stage-game">
-                <div class="project-badge-corner">04 / Collaborative Engineering</div>
-                <div class="game-hud-display">
-                  <span class="ghud-score">SCORE: <strong>9420</strong></span>
-                  <span class="ghud-lives">LIVES: ❤️❤️❤️</span>
-                  <span class="ghud-fps">60 FPS LOCKED</span>
-                </div>
-                <div class="game-scene-preview">
-                  <span class="retro-sprite">👾</span>
-                  <span class="retro-obstacle">⚡</span>
-                  <span class="retro-gem">💎</span>
-                </div>
-              </div>
+          <!-- CASE 04: Multi-Level Arcade Game -->
+          <article class="case-study case-reverse">
+            <div class="case-study-meta">
+              <span class="case-num">04</span>
+              <span class="case-discipline">Collaborative Engineering</span>
+              <span class="case-file-pill">scratch_team_game.sb3</span>
             </div>
 
-            <div class="showcase-details-pane">
-              <div class="project-tag-row">
-                <span class="ptag">Scratch 3.0</span>
-                <span class="ptag">Game Mechanics</span>
-                <span class="ptag">State Machines</span>
-                <span class="ptag">Team Leadership</span>
-              </div>
-
-              <h3 class="showcase-title">Multi-Level Arcade Game &amp; Physics Loop</h3>
-
-              <p class="project-summary">
-                Co-developed and coordinated game mechanics for an interactive multi-level 2D game in a distributed team
-                in Pune. Designed state machines for score persistence, decoupled collision loop logic, and led team
-                sprint coordination to unblock asset dependencies.
-              </p>
-
-              <div class="project-bullets">
-                <div class="bullet-line">
-                  <span class="b-icon">✓</span>
-                  <span>Stable 60 FPS performance with zero fatal crashes on demo day.</span>
+            <div class="case-study-grid">
+              <div class="case-visual-stage stage-game">
+                <div class="arcade-telemetry-box">
+                  <div class="arcade-hud-row">
+                    <span>SCORE <strong>9420</strong></span>
+                    <span>LIVES <strong>3 / 3</strong></span>
+                    <span class="fps-ok">60 FPS LOCKED</span>
+                  </div>
+                  <div class="arcade-state-flow">
+                    <span class="state-chip">INIT</span>
+                    <span class="state-arrow">&rarr;</span>
+                    <span class="state-chip active">COLLISION LOOP</span>
+                    <span class="state-arrow">&rarr;</span>
+                    <span class="state-chip">PERSIST SCORE</span>
+                  </div>
                 </div>
-                <div class="bullet-line">
-                  <span class="b-icon">✓</span>
-                  <span>Hands-on leadership in sprint planning and peer problem-solving.</span>
+                <div class="stage-caption-bar">
+                  <span>State Machine &amp; Collision Loop</span>
+                  <span class="stage-status-ok">Zero Fatal Crashes</span>
                 </div>
               </div>
 
-              <div class="project-cta-row">
-                <a href="https://github.com/ajaygurjar7227" target="_blank" rel="noopener noreferrer"
-                  class="btn btn-sm btn-primary">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                    <path
-                      d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
-                  </svg>
-                  <span>GitHub Repository</span>
-                </a>
-                <a href="#contact" class="btn btn-sm btn-outline">
-                  <span>Learn More</span>
-                </a>
+              <div class="case-details">
+                <div class="project-tag-row">
+                  <span class="ptag">Scratch 3.0</span>
+                  <span class="ptag">Game Mechanics</span>
+                  <span class="ptag">State Machines</span>
+                  <span class="ptag">Team Leadership</span>
+                </div>
+                <h3 class="case-title">Multi-Level Arcade Game &amp; Physics Loop</h3>
+                <p class="project-summary">
+                  Co-developed and coordinated game mechanics for an interactive multi-level 2D game in a distributed
+                  team in Pune. Designed state machines for score persistence, decoupled collision loop logic, and led
+                  team sprint coordination to unblock asset dependencies.
+                </p>
+                <div class="project-bullets">
+                  <div class="bullet-line">
+                    <span class="b-icon">✓</span>
+                    <span>Stable 60 FPS performance with zero fatal crashes on demo day.</span>
+                  </div>
+                  <div class="bullet-line">
+                    <span class="b-icon">✓</span>
+                    <span>Hands-on leadership in sprint planning and peer problem-solving.</span>
+                  </div>
+                </div>
+                <div class="project-cta-row">
+                  <a href="https://github.com/ajaygurjar7227" target="_blank" rel="noopener noreferrer"
+                    class="btn btn-sm btn-primary">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                    </svg>
+                    <span>GitHub Repository</span>
+                  </a>
+                  <a href="#contact" class="btn btn-sm btn-outline">
+                    <span>Learn More</span>
+                  </a>
+                </div>
               </div>
             </div>
           </article>
@@ -1102,62 +1057,26 @@
     </section>
 
     <!-- =========================================================
-         06 // OPEN SOURCE CONTRIBUTIONS — REPOSITORY PR LEDGER
+         06 // OPEN SOURCE CONTRIBUTIONS — TABULAR PR DIRECTORY
          ========================================================= -->
     <section class="contributions section" id="contributions">
       <div class="container">
-        <div class="section-header-split">
+        <div class="section-index-header split-head">
           <div>
-            <p class="editorial-kicker">06 &mdash; &lt;open-source-contributions /&gt;</p>
-            <h2 class="editorial-section-title">Open Source <em class="serif-italic gradient-text">Contributions</em></h2>
+            <span class="section-kicker">06 &mdash; &lt;open-source-contributions /&gt;</span>
+            <h2 class="section-display-title">Open Source <em class="serif-italic gradient-text">Contributions</em></h2>
           </div>
-          <p class="section-header-aside">
+          <p class="section-sub-lead">
             Contributing to real-world projects through documentation, algorithms, problem-solving, and code quality.
           </p>
         </div>
 
-        <!-- Repository Header & Filter Console -->
-        <div class="repo-console-bar glass-panel">
-          <div class="repo-console-stats">
-            <div class="contrib-meta-item">
-              <div class="contrib-meta-icon">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-                </svg>
-              </div>
-              <div>
-                <span class="contrib-meta-label">Repository</span>
-                <div class="contrib-meta-val">S-AI-Projects / algo</div>
-              </div>
-            </div>
-
-            <div class="contrib-meta-item">
-              <div class="contrib-meta-icon">
-                <svg width="19" height="19" viewBox="0 0 16 16" fill="currentColor">
-                  <path fill-rule="evenodd"
-                    d="M7.177 3.073L9.573.677A.25.25 0 0110 .854v4.792a.25.25 0 01-.427.177L7.177 3.427a.25.25 0 010-.354zM3.75 2.5a.75.75 0 100 1.5.75.75 0 000-1.5zm-2.25.75a2.25 2.25 0 113 2.122v5.256a2.251 2.251 0 11-1.5 0V5.372A2.25 2.25 0 011.5 3.25zM11 2.5h-1V4h1a1 1 0 011 1v5.628a2.251 2.251 0 101.5 0V5A2.5 2.5 0 0011 2.5zm1 10.25a.75.75 0 111.5 0 .75.75 0 01-1.5 0zM3.75 12a.75.75 0 100 1.5.75.75 0 000-1.5z">
-                  </path>
-                </svg>
-              </div>
-              <div>
-                <span class="contrib-meta-label">Pull Requests</span>
-                <div class="contrib-meta-val">10 Documented Contributions</div>
-              </div>
-            </div>
-
-            <div class="contrib-meta-item">
-              <div class="contrib-meta-icon">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="16 18 22 12 16 6"></polyline>
-                  <polyline points="8 6 2 12 8 18"></polyline>
-                </svg>
-              </div>
-              <div>
-                <span class="contrib-meta-label">Scope</span>
-                <div class="contrib-meta-val">Algorithms &bull; DS &bull; Language Internals</div>
-              </div>
-            </div>
+        <!-- Repository Header Bar + Filter Pills -->
+        <div class="pr-directory-toolbar">
+          <div class="pr-repo-summary">
+            <span class="repo-chip"><strong>Repo:</strong> S-AI-Projects/algo</span>
+            <span class="repo-chip"><strong>Total:</strong> 10 Pull Requests</span>
+            <span class="repo-chip"><strong>Scope:</strong> Algorithms &bull; DS &bull; Language Internals</span>
           </div>
 
           <div class="contrib-filters" role="group" aria-label="Filter open source contributions">
@@ -1167,376 +1086,206 @@
           </div>
         </div>
 
-        <!-- 10 Commit-Graph Style PR Ledger Cards -->
-        <div class="pr-ledger-grid">
+        <!-- Architectural Hairline PR Ledger Table -->
+        <div class="pr-table-ledger">
 
-          <!-- PR #101 -->
-          <article class="pr-ledger-item" data-contrib-type="lang">
-            <div class="pr-branch-rail" aria-hidden="true">
-              <span class="pr-commit-node"></span>
+          <article class="pr-table-row" data-contrib-type="lang">
+            <div class="pr-col-id">
+              <span class="task-id-badge">R61-T021</span>
+              <span class="pr-pill-badge">PR #101</span>
             </div>
-            <div class="pr-ledger-content">
-              <div class="pr-ledger-top">
-                <div class="task-badge-group">
-                  <span class="task-id-badge">R61-T021</span>
-                  <span class="tech-lang-badge badge-csharp">C# 9.0</span>
-                </div>
-                <div class="pr-pill-badge" title="GitHub Pull Request #101">
-                  <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor">
-                    <path fill-rule="evenodd" d="M7.177 3.073L9.573.677A.25.25 0 0110 .854v4.792a.25.25 0 01-.427.177L7.177 3.427a.25.25 0 010-.354zM3.75 2.5a.75.75 0 100 1.5.75.75 0 000-1.5zm-2.25.75a2.25 2.25 0 113 2.122v5.256a2.251 2.251 0 11-1.5 0V5.372A2.25 2.25 0 011.5 3.25zM11 2.5h-1V4h1a1 1 0 011 1v5.628a2.251 2.251 0 101.5 0V5A2.5 2.5 0 0011 2.5zm1 10.25a.75.75 0 111.5 0 .75.75 0 01-1.5 0zM3.75 12a.75.75 0 100 1.5.75.75 0 000-1.5z"></path>
-                  </svg>
-                  <span>PR #101</span>
-                </div>
-              </div>
-              <h3 class="contrib-title">C# 9 Interface Example</h3>
-              <span class="contrib-category">Object-Oriented Programming &bull; Language Features</span>
-              <p class="contrib-desc">
-                Comprehensive implementation demonstrating modern C# 9 interface features, default interface methods,
-                static abstract members, and contract-driven architecture with clean documentation.
-              </p>
-              <div class="pr-ledger-bottom">
-                <span class="repo-meta">S-AI-Projects/algo</span>
-                <a href="https://github.com/S-AI-Projects/algo/pull/101" target="_blank" rel="noopener noreferrer"
-                  class="btn btn-sm btn-outline contrib-btn">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
-                  </svg>
-                  <span>View Pull Request</span>
-                </a>
-              </div>
+            <div class="pr-col-main">
+              <h3 class="pr-row-title">C# 9 Interface Example</h3>
+              <p class="pr-row-desc">Comprehensive implementation demonstrating modern C# 9 interface features, default interface methods, static abstract members, and contract-driven architecture with clean documentation.</p>
+            </div>
+            <div class="pr-col-tech">
+              <span class="tech-lang-badge badge-csharp">C# 9.0</span>
+            </div>
+            <div class="pr-col-action">
+              <a href="https://github.com/S-AI-Projects/algo/pull/101" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" /></svg>
+                <span>View Pull Request</span>
+              </a>
             </div>
           </article>
 
-          <!-- PR #102 -->
-          <article class="pr-ledger-item" data-contrib-type="lang">
-            <div class="pr-branch-rail" aria-hidden="true">
-              <span class="pr-commit-node"></span>
+          <article class="pr-table-row" data-contrib-type="lang">
+            <div class="pr-col-id">
+              <span class="task-id-badge">R61-T022</span>
+              <span class="pr-pill-badge">PR #102</span>
             </div>
-            <div class="pr-ledger-content">
-              <div class="pr-ledger-top">
-                <div class="task-badge-group">
-                  <span class="task-id-badge">R61-T022</span>
-                  <span class="tech-lang-badge badge-cpp">C++ STL</span>
-                </div>
-                <div class="pr-pill-badge" title="GitHub Pull Request #102">
-                  <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor">
-                    <path fill-rule="evenodd" d="M7.177 3.073L9.573.677A.25.25 0 0110 .854v4.792a.25.25 0 01-.427.177L7.177 3.427a.25.25 0 010-.354zM3.75 2.5a.75.75 0 100 1.5.75.75 0 000-1.5zm-2.25.75a2.25 2.25 0 113 2.122v5.256a2.251 2.251 0 11-1.5 0V5.372A2.25 2.25 0 011.5 3.25zM11 2.5h-1V4h1a1 1 0 011 1v5.628a2.251 2.251 0 101.5 0V5A2.5 2.5 0 0011 2.5zm1 10.25a.75.75 0 111.5 0 .75.75 0 01-1.5 0zM3.75 12a.75.75 0 100 1.5.75.75 0 000-1.5z"></path>
-                  </svg>
-                  <span>PR #102</span>
-                </div>
-              </div>
-              <h3 class="contrib-title">C++ STL</h3>
-              <span class="contrib-category">Standard Library &bull; Memory &amp; Iterators</span>
-              <p class="contrib-desc">
-                Structured reference implementations demonstrating sequential and associative C++ STL containers
-                (vector, map, set) and built-in algorithmic utilities for optimized memory access.
-              </p>
-              <div class="pr-ledger-bottom">
-                <span class="repo-meta">S-AI-Projects/algo</span>
-                <a href="https://github.com/S-AI-Projects/algo/pull/102" target="_blank" rel="noopener noreferrer"
-                  class="btn btn-sm btn-outline contrib-btn">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
-                  </svg>
-                  <span>View Pull Request</span>
-                </a>
-              </div>
+            <div class="pr-col-main">
+              <h3 class="pr-row-title">C++ STL</h3>
+              <p class="pr-row-desc">Structured reference implementations demonstrating sequential and associative C++ STL containers (vector, map, set) and built-in algorithmic utilities for optimized memory access.</p>
+            </div>
+            <div class="pr-col-tech">
+              <span class="tech-lang-badge badge-cpp">C++ STL</span>
+            </div>
+            <div class="pr-col-action">
+              <a href="https://github.com/S-AI-Projects/algo/pull/102" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" /></svg>
+                <span>View Pull Request</span>
+              </a>
             </div>
           </article>
 
-          <!-- PR #103 -->
-          <article class="pr-ledger-item" data-contrib-type="lang">
-            <div class="pr-branch-rail" aria-hidden="true">
-              <span class="pr-commit-node"></span>
+          <article class="pr-table-row" data-contrib-type="lang">
+            <div class="pr-col-id">
+              <span class="task-id-badge">R61-T023</span>
+              <span class="pr-pill-badge">PR #103</span>
             </div>
-            <div class="pr-ledger-content">
-              <div class="pr-ledger-top">
-                <div class="task-badge-group">
-                  <span class="task-id-badge">R61-T023</span>
-                  <span class="tech-lang-badge badge-php">PHP / Web</span>
-                </div>
-                <div class="pr-pill-badge" title="GitHub Pull Request #103">
-                  <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor">
-                    <path fill-rule="evenodd" d="M7.177 3.073L9.573.677A.25.25 0 0110 .854v4.792a.25.25 0 01-.427.177L7.177 3.427a.25.25 0 010-.354zM3.75 2.5a.75.75 0 100 1.5.75.75 0 000-1.5zm-2.25.75a2.25 2.25 0 113 2.122v5.256a2.251 2.251 0 11-1.5 0V5.372A2.25 2.25 0 011.5 3.25zM11 2.5h-1V4h1a1 1 0 011 1v5.628a2.251 2.251 0 101.5 0V5A2.5 2.5 0 0011 2.5zm1 10.25a.75.75 0 111.5 0 .75.75 0 01-1.5 0zM3.75 12a.75.75 0 100 1.5.75.75 0 000-1.5z"></path>
-                  </svg>
-                  <span>PR #103</span>
-                </div>
-              </div>
-              <h3 class="contrib-title">PHP GET vs POST</h3>
-              <span class="contrib-category">Web Protocols &bull; Request Architecture</span>
-              <p class="contrib-desc">
-                In-depth technical comparison and practical code examples analyzing GET and POST methods, idempotency,
-                security considerations, payload serialization, and server-side validation.
-              </p>
-              <div class="pr-ledger-bottom">
-                <span class="repo-meta">S-AI-Projects/algo</span>
-                <a href="https://github.com/S-AI-Projects/algo/pull/103" target="_blank" rel="noopener noreferrer"
-                  class="btn btn-sm btn-outline contrib-btn">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
-                  </svg>
-                  <span>View Pull Request</span>
-                </a>
-              </div>
+            <div class="pr-col-main">
+              <h3 class="pr-row-title">PHP GET vs POST</h3>
+              <p class="pr-row-desc">In-depth technical comparison and practical code examples analyzing GET and POST methods, idempotency, security considerations, payload serialization, and server-side validation.</p>
+            </div>
+            <div class="pr-col-tech">
+              <span class="tech-lang-badge badge-php">PHP / Web</span>
+            </div>
+            <div class="pr-col-action">
+              <a href="https://github.com/S-AI-Projects/algo/pull/103" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" /></svg>
+                <span>View Pull Request</span>
+              </a>
             </div>
           </article>
 
-          <!-- PR #104 -->
-          <article class="pr-ledger-item" data-contrib-type="algo">
-            <div class="pr-branch-rail" aria-hidden="true">
-              <span class="pr-commit-node"></span>
+          <article class="pr-table-row" data-contrib-type="algo">
+            <div class="pr-col-id">
+              <span class="task-id-badge">R61-T024</span>
+              <span class="pr-pill-badge">PR #104</span>
             </div>
-            <div class="pr-ledger-content">
-              <div class="pr-ledger-top">
-                <div class="task-badge-group">
-                  <span class="task-id-badge">R61-T024</span>
-                  <span class="tech-lang-badge badge-algo">Binary Search</span>
-                </div>
-                <div class="pr-pill-badge" title="GitHub Pull Request #104">
-                  <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor">
-                    <path fill-rule="evenodd" d="M7.177 3.073L9.573.677A.25.25 0 0110 .854v4.792a.25.25 0 01-.427.177L7.177 3.427a.25.25 0 010-.354zM3.75 2.5a.75.75 0 100 1.5.75.75 0 000-1.5zm-2.25.75a2.25 2.25 0 113 2.122v5.256a2.251 2.251 0 11-1.5 0V5.372A2.25 2.25 0 011.5 3.25zM11 2.5h-1V4h1a1 1 0 011 1v5.628a2.251 2.251 0 101.5 0V5A2.5 2.5 0 0011 2.5zm1 10.25a.75.75 0 111.5 0 .75.75 0 01-1.5 0zM3.75 12a.75.75 0 100 1.5.75.75 0 000-1.5z"></path>
-                  </svg>
-                  <span>PR #104</span>
-                </div>
-              </div>
-              <h3 class="contrib-title">Painters Partition Algorithm</h3>
-              <span class="contrib-category">Search Space Pruning &bull; Resource Allocation</span>
-              <p class="contrib-desc">
-                Optimal binary search on answer implementation determining the minimum allocation time required to paint
-                contiguous boards among parallel workers under workload constraints.
-              </p>
-              <div class="pr-ledger-bottom">
-                <span class="repo-meta">S-AI-Projects/algo</span>
-                <a href="https://github.com/S-AI-Projects/algo/pull/104" target="_blank" rel="noopener noreferrer"
-                  class="btn btn-sm btn-outline contrib-btn">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
-                  </svg>
-                  <span>View Pull Request</span>
-                </a>
-              </div>
+            <div class="pr-col-main">
+              <h3 class="pr-row-title">Painters Partition Algorithm</h3>
+              <p class="pr-row-desc">Optimal binary search on answer implementation determining the minimum allocation time required to paint contiguous boards among parallel workers under workload constraints.</p>
+            </div>
+            <div class="pr-col-tech">
+              <span class="tech-lang-badge badge-algo">Binary Search</span>
+            </div>
+            <div class="pr-col-action">
+              <a href="https://github.com/S-AI-Projects/algo/pull/104" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" /></svg>
+                <span>View Pull Request</span>
+              </a>
             </div>
           </article>
 
-          <!-- PR #105 -->
-          <article class="pr-ledger-item" data-contrib-type="algo">
-            <div class="pr-branch-rail" aria-hidden="true">
-              <span class="pr-commit-node"></span>
+          <article class="pr-table-row" data-contrib-type="algo">
+            <div class="pr-col-id">
+              <span class="task-id-badge">R61-T025</span>
+              <span class="pr-pill-badge">PR #105</span>
             </div>
-            <div class="pr-ledger-content">
-              <div class="pr-ledger-top">
-                <div class="task-badge-group">
-                  <span class="task-id-badge">R61-T025</span>
-                  <span class="tech-lang-badge badge-dp">Dynamic Programming</span>
-                </div>
-                <div class="pr-pill-badge" title="GitHub Pull Request #105">
-                  <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor">
-                    <path fill-rule="evenodd" d="M7.177 3.073L9.573.677A.25.25 0 0110 .854v4.792a.25.25 0 01-.427.177L7.177 3.427a.25.25 0 010-.354zM3.75 2.5a.75.75 0 100 1.5.75.75 0 000-1.5zm-2.25.75a2.25 2.25 0 113 2.122v5.256a2.251 2.251 0 11-1.5 0V5.372A2.25 2.25 0 011.5 3.25zM11 2.5h-1V4h1a1 1 0 011 1v5.628a2.251 2.251 0 101.5 0V5A2.5 2.5 0 0011 2.5zm1 10.25a.75.75 0 111.5 0 .75.75 0 01-1.5 0zM3.75 12a.75.75 0 100 1.5.75.75 0 000-1.5z"></path>
-                  </svg>
-                  <span>PR #105</span>
-                </div>
-              </div>
-              <h3 class="contrib-title">Kadane's Algorithm</h3>
-              <span class="contrib-category">Array Optimization &bull; Maximum Subarray</span>
-              <p class="contrib-desc">
-                High-efficiency linear-time O(N) dynamic programming implementation computing maximum subarray sums with
-                robust edge-case handling for entirely negative integer arrays.
-              </p>
-              <div class="pr-ledger-bottom">
-                <span class="repo-meta">S-AI-Projects/algo</span>
-                <a href="https://github.com/S-AI-Projects/algo/pull/105" target="_blank" rel="noopener noreferrer"
-                  class="btn btn-sm btn-outline contrib-btn">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
-                  </svg>
-                  <span>View Pull Request</span>
-                </a>
-              </div>
+            <div class="pr-col-main">
+              <h3 class="pr-row-title">Kadane's Algorithm</h3>
+              <p class="pr-row-desc">High-efficiency linear-time O(N) dynamic programming implementation computing maximum subarray sums with robust edge-case handling for entirely negative integer arrays.</p>
+            </div>
+            <div class="pr-col-tech">
+              <span class="tech-lang-badge badge-dp">Dynamic Programming</span>
+            </div>
+            <div class="pr-col-action">
+              <a href="https://github.com/S-AI-Projects/algo/pull/105" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" /></svg>
+                <span>View Pull Request</span>
+              </a>
             </div>
           </article>
 
-          <!-- PR #106 -->
-          <article class="pr-ledger-item" data-contrib-type="algo">
-            <div class="pr-branch-rail" aria-hidden="true">
-              <span class="pr-commit-node"></span>
+          <article class="pr-table-row" data-contrib-type="algo">
+            <div class="pr-col-id">
+              <span class="task-id-badge">R61-T026</span>
+              <span class="pr-pill-badge">PR #106</span>
             </div>
-            <div class="pr-ledger-content">
-              <div class="pr-ledger-top">
-                <div class="task-badge-group">
-                  <span class="task-id-badge">R61-T026</span>
-                  <span class="tech-lang-badge badge-ds">Binary Indexed Tree</span>
-                </div>
-                <div class="pr-pill-badge" title="GitHub Pull Request #106">
-                  <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor">
-                    <path fill-rule="evenodd" d="M7.177 3.073L9.573.677A.25.25 0 0110 .854v4.792a.25.25 0 01-.427.177L7.177 3.427a.25.25 0 010-.354zM3.75 2.5a.75.75 0 100 1.5.75.75 0 000-1.5zm-2.25.75a2.25 2.25 0 113 2.122v5.256a2.251 2.251 0 11-1.5 0V5.372A2.25 2.25 0 011.5 3.25zM11 2.5h-1V4h1a1 1 0 011 1v5.628a2.251 2.251 0 101.5 0V5A2.5 2.5 0 0011 2.5zm1 10.25a.75.75 0 111.5 0 .75.75 0 01-1.5 0zM3.75 12a.75.75 0 100 1.5.75.75 0 000-1.5z"></path>
-                  </svg>
-                  <span>PR #106</span>
-                </div>
-              </div>
-              <h3 class="contrib-title">Fenwick Tree</h3>
-              <span class="contrib-category">Advanced Trees &bull; Range Query Structures</span>
-              <p class="contrib-desc">
-                Logarithmic time O(log N) prefix sum queries and point updates utilizing two's complement least
-                significant bit operations for memory-efficient dynamic frequency querying.
-              </p>
-              <div class="pr-ledger-bottom">
-                <span class="repo-meta">S-AI-Projects/algo</span>
-                <a href="https://github.com/S-AI-Projects/algo/pull/106" target="_blank" rel="noopener noreferrer"
-                  class="btn btn-sm btn-outline contrib-btn">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
-                  </svg>
-                  <span>View Pull Request</span>
-                </a>
-              </div>
+            <div class="pr-col-main">
+              <h3 class="pr-row-title">Fenwick Tree</h3>
+              <p class="pr-row-desc">Logarithmic time O(log N) prefix sum queries and point updates utilizing two's complement least significant bit operations for memory-efficient dynamic frequency querying.</p>
+            </div>
+            <div class="pr-col-tech">
+              <span class="tech-lang-badge badge-ds">Binary Indexed Tree</span>
+            </div>
+            <div class="pr-col-action">
+              <a href="https://github.com/S-AI-Projects/algo/pull/106" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" /></svg>
+                <span>View Pull Request</span>
+              </a>
             </div>
           </article>
 
-          <!-- PR #107 -->
-          <article class="pr-ledger-item" data-contrib-type="algo">
-            <div class="pr-branch-rail" aria-hidden="true">
-              <span class="pr-commit-node"></span>
+          <article class="pr-table-row" data-contrib-type="algo">
+            <div class="pr-col-id">
+              <span class="task-id-badge">R61-T027</span>
+              <span class="pr-pill-badge">PR #107</span>
             </div>
-            <div class="pr-ledger-content">
-              <div class="pr-ledger-top">
-                <div class="task-badge-group">
-                  <span class="task-id-badge">R61-T027</span>
-                  <span class="tech-lang-badge badge-greedy">In-place Greedy</span>
-                </div>
-                <div class="pr-pill-badge" title="GitHub Pull Request #107">
-                  <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor">
-                    <path fill-rule="evenodd" d="M7.177 3.073L9.573.677A.25.25 0 0110 .854v4.792a.25.25 0 01-.427.177L7.177 3.427a.25.25 0 010-.354zM3.75 2.5a.75.75 0 100 1.5.75.75 0 000-1.5zm-2.25.75a2.25 2.25 0 113 2.122v5.256a2.251 2.251 0 11-1.5 0V5.372A2.25 2.25 0 011.5 3.25zM11 2.5h-1V4h1a1 1 0 011 1v5.628a2.251 2.251 0 101.5 0V5A2.5 2.5 0 0011 2.5zm1 10.25a.75.75 0 111.5 0 .75.75 0 01-1.5 0zM3.75 12a.75.75 0 100 1.5.75.75 0 000-1.5z"></path>
-                  </svg>
-                  <span>PR #107</span>
-                </div>
-              </div>
-              <h3 class="contrib-title">Wiggle Sort</h3>
-              <span class="contrib-category">Array Sorting &bull; In-Place Permutation</span>
-              <p class="contrib-desc">
-                Single-pass O(N) linear-time in-place permutation algorithm converting unsorted sequences into
-                wave-shaped patterns without requiring auxiliary buffer allocation.
-              </p>
-              <div class="pr-ledger-bottom">
-                <span class="repo-meta">S-AI-Projects/algo</span>
-                <a href="https://github.com/S-AI-Projects/algo/pull/107" target="_blank" rel="noopener noreferrer"
-                  class="btn btn-sm btn-outline contrib-btn">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
-                  </svg>
-                  <span>View Pull Request</span>
-                </a>
-              </div>
+            <div class="pr-col-main">
+              <h3 class="pr-row-title">Wiggle Sort</h3>
+              <p class="pr-row-desc">Single-pass O(N) linear-time in-place permutation algorithm converting unsorted sequences into wave-shaped patterns without requiring auxiliary buffer allocation.</p>
+            </div>
+            <div class="pr-col-tech">
+              <span class="tech-lang-badge badge-greedy">In-place Greedy</span>
+            </div>
+            <div class="pr-col-action">
+              <a href="https://github.com/S-AI-Projects/algo/pull/107" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" /></svg>
+                <span>View Pull Request</span>
+              </a>
             </div>
           </article>
 
-          <!-- PR #108 -->
-          <article class="pr-ledger-item" data-contrib-type="algo">
-            <div class="pr-branch-rail" aria-hidden="true">
-              <span class="pr-commit-node"></span>
+          <article class="pr-table-row" data-contrib-type="algo">
+            <div class="pr-col-id">
+              <span class="task-id-badge">R61-T028</span>
+              <span class="pr-pill-badge">PR #108</span>
             </div>
-            <div class="pr-ledger-content">
-              <div class="pr-ledger-top">
-                <div class="task-badge-group">
-                  <span class="task-id-badge">R61-T028</span>
-                  <span class="tech-lang-badge badge-strings">Hash Map / Strings</span>
-                </div>
-                <div class="pr-pill-badge" title="GitHub Pull Request #108">
-                  <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor">
-                    <path fill-rule="evenodd" d="M7.177 3.073L9.573.677A.25.25 0 0110 .854v4.792a.25.25 0 01-.427.177L7.177 3.427a.25.25 0 010-.354zM3.75 2.5a.75.75 0 100 1.5.75.75 0 000-1.5zm-2.25.75a2.25 2.25 0 113 2.122v5.256a2.251 2.251 0 11-1.5 0V5.372A2.25 2.25 0 011.5 3.25zM11 2.5h-1V4h1a1 1 0 011 1v5.628a2.251 2.251 0 101.5 0V5A2.5 2.5 0 0011 2.5zm1 10.25a.75.75 0 111.5 0 .75.75 0 01-1.5 0zM3.75 12a.75.75 0 100 1.5.75.75 0 000-1.5z"></path>
-                  </svg>
-                  <span>PR #108</span>
-                </div>
-              </div>
-              <h3 class="contrib-title">Maximum Number of Balloons</h3>
-              <span class="contrib-category">Frequency Mapping &bull; Pattern Matching</span>
-              <p class="contrib-desc">
-                Character frequency counting algorithm determining maximum complete instances of the word "balloon"
-                assembleable from an input string with constraint handling.
-              </p>
-              <div class="pr-ledger-bottom">
-                <span class="repo-meta">S-AI-Projects/algo</span>
-                <a href="https://github.com/S-AI-Projects/algo/pull/108" target="_blank" rel="noopener noreferrer"
-                  class="btn btn-sm btn-outline contrib-btn">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
-                  </svg>
-                  <span>View Pull Request</span>
-                </a>
-              </div>
+            <div class="pr-col-main">
+              <h3 class="pr-row-title">Maximum Number of Balloons</h3>
+              <p class="pr-row-desc">Character frequency counting algorithm determining maximum complete instances of the word "balloon" assembleable from an input string with constraint handling.</p>
+            </div>
+            <div class="pr-col-tech">
+              <span class="tech-lang-badge badge-strings">Hash Map / Strings</span>
+            </div>
+            <div class="pr-col-action">
+              <a href="https://github.com/S-AI-Projects/algo/pull/108" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" /></svg>
+                <span>View Pull Request</span>
+              </a>
             </div>
           </article>
 
-          <!-- PR #109 -->
-          <article class="pr-ledger-item" data-contrib-type="algo">
-            <div class="pr-branch-rail" aria-hidden="true">
-              <span class="pr-commit-node"></span>
+          <article class="pr-table-row" data-contrib-type="algo">
+            <div class="pr-col-id">
+              <span class="task-id-badge">R61-T029</span>
+              <span class="pr-pill-badge">PR #109</span>
             </div>
-            <div class="pr-ledger-content">
-              <div class="pr-ledger-top">
-                <div class="task-badge-group">
-                  <span class="task-id-badge">R61-T029</span>
-                  <span class="tech-lang-badge badge-random">Randomized Algorithm</span>
-                </div>
-                <div class="pr-pill-badge" title="GitHub Pull Request #109">
-                  <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor">
-                    <path fill-rule="evenodd" d="M7.177 3.073L9.573.677A.25.25 0 0110 .854v4.792a.25.25 0 01-.427.177L7.177 3.427a.25.25 0 010-.354zM3.75 2.5a.75.75 0 100 1.5.75.75 0 000-1.5zm-2.25.75a2.25 2.25 0 113 2.122v5.256a2.251 2.251 0 11-1.5 0V5.372A2.25 2.25 0 011.5 3.25zM11 2.5h-1V4h1a1 1 0 011 1v5.628a2.251 2.251 0 101.5 0V5A2.5 2.5 0 0011 2.5zm1 10.25a.75.75 0 111.5 0 .75.75 0 01-1.5 0zM3.75 12a.75.75 0 100 1.5.75.75 0 000-1.5z"></path>
-                  </svg>
-                  <span>PR #109</span>
-                </div>
-              </div>
-              <h3 class="contrib-title">Reservoir Sampling</h3>
-              <span class="contrib-category">Data Streaming &bull; Probability Theory</span>
-              <p class="contrib-desc">
-                Implementation of Algorithm R for streaming reservoir sampling, mathematically ensuring uniform k/N
-                probability distribution across unbounded incoming data streams.
-              </p>
-              <div class="pr-ledger-bottom">
-                <span class="repo-meta">S-AI-Projects/algo</span>
-                <a href="https://github.com/S-AI-Projects/algo/pull/109" target="_blank" rel="noopener noreferrer"
-                  class="btn btn-sm btn-outline contrib-btn">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
-                  </svg>
-                  <span>View Pull Request</span>
-                </a>
-              </div>
+            <div class="pr-col-main">
+              <h3 class="pr-row-title">Reservoir Sampling</h3>
+              <p class="pr-row-desc">Implementation of Algorithm R for streaming reservoir sampling, mathematically ensuring uniform k/N probability distribution across unbounded incoming data streams.</p>
+            </div>
+            <div class="pr-col-tech">
+              <span class="tech-lang-badge badge-random">Randomized Algorithm</span>
+            </div>
+            <div class="pr-col-action">
+              <a href="https://github.com/S-AI-Projects/algo/pull/109" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" /></svg>
+                <span>View Pull Request</span>
+              </a>
             </div>
           </article>
 
-          <!-- PR #110 -->
-          <article class="pr-ledger-item" data-contrib-type="algo lang">
-            <div class="pr-branch-rail" aria-hidden="true">
-              <span class="pr-commit-node"></span>
+          <article class="pr-table-row" data-contrib-type="algo lang">
+            <div class="pr-col-id">
+              <span class="task-id-badge">R61-T030</span>
+              <span class="pr-pill-badge">PR #110</span>
             </div>
-            <div class="pr-ledger-content">
-              <div class="pr-ledger-top">
-                <div class="task-badge-group">
-                  <span class="task-id-badge">R61-T030</span>
-                  <span class="tech-lang-badge badge-java">Java / Graph Theory</span>
-                </div>
-                <div class="pr-pill-badge" title="GitHub Pull Request #110">
-                  <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor">
-                    <path fill-rule="evenodd" d="M7.177 3.073L9.573.677A.25.25 0 0110 .854v4.792a.25.25 0 01-.427.177L7.177 3.427a.25.25 0 010-.354zM3.75 2.5a.75.75 0 100 1.5.75.75 0 000-1.5zm-2.25.75a2.25 2.25 0 113 2.122v5.256a2.251 2.251 0 11-1.5 0V5.372A2.25 2.25 0 011.5 3.25zM11 2.5h-1V4h1a1 1 0 011 1v5.628a2.251 2.251 0 101.5 0V5A2.5 2.5 0 0011 2.5zm1 10.25a.75.75 0 111.5 0 .75.75 0 01-1.5 0zM3.75 12a.75.75 0 100 1.5.75.75 0 000-1.5z"></path>
-                  </svg>
-                  <span>PR #110</span>
-                </div>
-              </div>
-              <h3 class="contrib-title">Depth First Search (DFS) in Java</h3>
-              <span class="contrib-category">Graph Traversal &bull; Recursive &amp; Iterative</span>
-              <p class="contrib-desc">
-                Object-oriented Java implementation of Depth-First Search supporting directed/undirected graphs,
-                recursive traversal, cycle detection, and vertex state management.
-              </p>
-              <div class="pr-ledger-bottom">
-                <span class="repo-meta">S-AI-Projects/algo</span>
-                <a href="https://github.com/S-AI-Projects/algo/pull/110" target="_blank" rel="noopener noreferrer"
-                  class="btn btn-sm btn-outline contrib-btn">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
-                  </svg>
-                  <span>View Pull Request</span>
-                </a>
-              </div>
+            <div class="pr-col-main">
+              <h3 class="pr-row-title">Depth First Search (DFS) in Java</h3>
+              <p class="pr-row-desc">Object-oriented Java implementation of Depth-First Search supporting directed/undirected graphs, recursive traversal, cycle detection, and vertex state management.</p>
+            </div>
+            <div class="pr-col-tech">
+              <span class="tech-lang-badge badge-java">Java / Graph Theory</span>
+            </div>
+            <div class="pr-col-action">
+              <a href="https://github.com/S-AI-Projects/algo/pull/110" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" /></svg>
+                <span>View Pull Request</span>
+              </a>
             </div>
           </article>
 
@@ -1545,35 +1294,34 @@
     </section>
 
     <!-- =========================================================
-         07 // CONTACT — MONOLITH INVITE & CLEAN DIRECT COMPOSER
+         07 // CONTACT — EDITORIAL STUDIO CLOSING & COMPOSER
          ========================================================= -->
     <section class="contact section" id="contact">
       <div class="container">
-        <div class="section-header-split">
+        <div class="section-index-header split-head">
           <div>
-            <p class="editorial-kicker">07 &mdash; &lt;get-in-touch /&gt;</p>
-            <h2 class="editorial-section-title">Connect &amp; <em class="serif-italic gradient-text">Collaborate</em></h2>
+            <span class="section-kicker">07 &mdash; &lt;get-in-touch /&gt;</span>
+            <h2 class="section-display-title">Connect &amp; <em class="serif-italic gradient-text">Collaborate</em></h2>
           </div>
-          <p class="section-header-aside">
+          <p class="section-sub-lead">
             Open to discussing AI/ML research, collaborative student projects, hackathons, and technical queries.
           </p>
         </div>
 
-        <div class="contact-architectural-grid">
+        <div class="contact-studio-grid">
 
-          <!-- Left: Editorial Contact Channels -->
+          <!-- Left: Contact Directory -->
           <div class="contact-directory-col">
-            <h3 class="contact-panel-heading">Let's build intelligent solutions <em class="serif-italic">together</em>.</h3>
+            <h3 class="contact-panel-heading">Let's build intelligent solutions <em class="serif-italic gradient-text">together</em>.</h3>
             <p class="contact-panel-sub">
               Whether you're looking for an enthusiastic AI/ML peer, wanting to discuss mathematical intuition in neural
               nets, or exploring hackathon team formations:
             </p>
 
             <div class="contact-directory-list">
-              <!-- Location -->
               <div class="directory-row">
                 <div class="channel-icon-container">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                     <circle cx="12" cy="10" r="3"></circle>
                   </svg>
@@ -1585,10 +1333,9 @@
                 </div>
               </div>
 
-              <!-- College -->
               <div class="directory-row">
                 <div class="channel-icon-container">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
                     <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
                   </svg>
@@ -1600,11 +1347,10 @@
                 </div>
               </div>
 
-              <!-- GitHub -->
               <a href="https://github.com/ajaygurjar7227" target="_blank" rel="noopener noreferrer"
                 class="directory-row directory-link">
                 <div class="channel-icon-container">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                     <path
                       d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
                   </svg>
@@ -1616,11 +1362,10 @@
                 </div>
               </a>
 
-              <!-- LinkedIn -->
               <a href="https://www.linkedin.com/in/ajay-gurjar-a28b0031b/" target="_blank" rel="noopener noreferrer"
                 class="directory-row directory-link" title="Visit Ajay Gurjar's LinkedIn Profile">
                 <div class="channel-icon-container">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                     <path
                       d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.54a1.69 1.69 0 1 0 0-3.38 1.69 1.69 0 0 0 0 3.38m1.4 9.96v-8.37H5.06v8.37h2.8z" />
                   </svg>
@@ -1632,11 +1377,10 @@
                 </div>
               </a>
 
-              <!-- Direct Email -->
               <a href="mailto:ajaygurjar7227@gmail.com" class="directory-row directory-link"
                 title="Send an email to Ajay Gurjar">
                 <div class="channel-icon-container">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                     <polyline points="22,6 12,13 2,6"></polyline>
                   </svg>
@@ -1649,7 +1393,6 @@
               </a>
             </div>
 
-            <!-- Resume Status -->
             <div class="resume-note-box">
               <span class="note-icon">📄</span>
               <div class="note-text">
@@ -1660,8 +1403,8 @@
             </div>
           </div>
 
-          <!-- Right: Interactive Contact Composer -->
-          <div class="contact-form-panel glass-panel">
+          <!-- Right: Composer Form -->
+          <div class="contact-form-panel">
             <h3 class="form-title">Send a Direct Message</h3>
 
             <form id="contact-form" class="clean-contact-form" novalidate>
@@ -1727,13 +1470,13 @@
   <!-- MONUMENTAL ARCHITECTURAL FOOTER -->
   <footer class="footer">
     <div class="container">
+      <div class="footer-monument-wordmark" aria-hidden="true">AJAY GURJAR</div>
+
       <div class="footer-top-horizon">
         <div class="footer-brand-side">
           <a href="#home" class="footer-logo">
-            <span class="logo-bracket">&lt;</span>
-            <span class="logo-name">Ajay Gurjar</span>
-            <span class="logo-badge">AI/ML</span>
-            <span class="logo-bracket">/&gt;</span>
+            <span class="brand-monogram">AG</span>
+            <span>Ajay Gurjar &bull; AI/ML</span>
           </a>
           <p class="footer-tagline">
             Aspiring AI/ML Engineer &bull; Computer Science and Engineering (AI &amp; ML) &bull; Newton School of
@@ -1773,7 +1516,7 @@
   <div class="toast-wrapper" id="toast-wrapper"></div>
 
   <!-- JavaScript -->
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=3"></script>
 </body>
 
 </html>
