@@ -1,8 +1,7 @@
 /**
- * AJAY GURJAR — EDITORIAL DEEP SPACE PURPLE ENGINE
- * Handles: Cosmos/Ivory Theme Switch, Scroll Progress, Scroll Reveals,
- * Typewriter, 3D Geodesic Neural Sphere Visualizer, Constellation Backdrop,
- * PR Directory Filters & Contact Form Validation
+ * DEEP SPACE PURPLE — ARCHITECTURAL MONOGRAPH REDESIGN
+ * Core Interactive Engine: Theme Toggle & Persistence, Responsive 3D Neural Lattice,
+ * Left Spine + Overlay Drawer Navigation, Ledger Filters, Typewriter & Form
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -11,70 +10,67 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollProgress();
   initScrollReveal();
   initTypewriter();
-  initLatentSphereCanvas();
-  initBackgroundNeuralCanvas();
-  initContributionFilters();
+  initHeroAICanvas();
+  initSkillDashboardFilters();
+  initJournalFilters();
   initContactForm();
   initScrollSpy();
   initCurrentYear();
 
   setTimeout(() => {
-    showToast('✨ Welcome to Ajay Gurjar\'s Portfolio', 3000);
-  }, 1100);
+    showToast('Welcome to Ajay Gurjar\'s Portfolio Monograph', 2600);
+  }, 900);
 });
 
 /* ===================================================================
-   1. THEME SWITCHER (Cosmos Dark & Ivory Light)
+   1. DARK / LIGHT THEME TOGGLE & PERSISTENCE
    =================================================================== */
 function initThemeToggle() {
-  const themeButton = document.getElementById('theme-button');
-  const themeLabel = document.getElementById('theme-label');
-  if (!themeButton) return;
+  const btn = document.getElementById('theme-button');
+  const label = document.getElementById('theme-label');
+  if (!btn) return;
 
-  function syncLabel(isLight) {
-    if (themeLabel) themeLabel.textContent = isLight ? 'Ivory' : 'Cosmos';
+  function applyLabel(isLight) {
+    if (label) label.textContent = isLight ? 'LIGHT' : 'DARK';
   }
 
-  const savedTheme = localStorage.getItem('ajay-portfolio-theme');
-  if (savedTheme === 'light') {
+  const saved = localStorage.getItem('ajay-portfolio-theme');
+  if (saved === 'light') {
     document.body.classList.add('light-theme');
-    syncLabel(true);
+    applyLabel(true);
   } else {
-    syncLabel(false);
+    applyLabel(false);
   }
 
-  themeButton.addEventListener('click', () => {
+  btn.addEventListener('click', () => {
     document.body.classList.toggle('light-theme');
     const isLight = document.body.classList.contains('light-theme');
     localStorage.setItem('ajay-portfolio-theme', isLight ? 'light' : 'dark');
-    syncLabel(isLight);
-    showToast(`Theme: ${isLight ? 'Ivory Lavender (Light)' : 'Deep Space Purple (Dark)'}`, 2000);
+    applyLabel(isLight);
+    showToast(`Switched to ${isLight ? 'Gallery Lavender Light' : 'Deep Space Purple Dark'} Mode`, 2000);
   });
 }
 
 /* ===================================================================
-   2. NAVIGATION & MOBILE DRAWER
+   2. SLIDE-OUT DIRECTORY DRAWER & SCROLL CHROME
    =================================================================== */
 function initNavigation() {
-  const navMenu = document.getElementById('nav-menu');
-  const navToggle = document.getElementById('nav-toggle');
-  const navClose = document.getElementById('nav-close');
-  const navLinks = document.querySelectorAll('.nav-link');
+  const drawer = document.getElementById('nav-menu');
+  const toggle = document.getElementById('nav-toggle');
+  const closeBtn = document.getElementById('nav-close');
+  const links = document.querySelectorAll('.drawer-list .nav-link');
   const header = document.getElementById('header');
 
-  function closeMenu() {
-    if (navMenu) navMenu.classList.remove('show-menu');
+  function closeDrawer() {
+    if (drawer) drawer.classList.remove('show-menu');
   }
 
-  if (navToggle && navMenu) {
-    navToggle.addEventListener('click', () => navMenu.classList.add('show-menu'));
-  }
-
-  if (navClose) navClose.addEventListener('click', closeMenu);
-  navLinks.forEach(link => link.addEventListener('click', closeMenu));
+  if (toggle && drawer) toggle.addEventListener('click', () => drawer.classList.add('show-menu'));
+  if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+  links.forEach(l => l.addEventListener('click', closeDrawer));
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeMenu();
+    if (e.key === 'Escape') closeDrawer();
   });
 
   window.addEventListener('scroll', () => {
@@ -90,9 +86,9 @@ function initScrollProgress() {
   if (!fill) return;
 
   function update() {
-    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const top = window.scrollY || document.documentElement.scrollTop;
     const max = document.documentElement.scrollHeight - window.innerHeight;
-    fill.style.width = `${max > 0 ? Math.min(100, (scrollTop / max) * 100).toFixed(2) : 0}%`;
+    fill.style.width = `${max > 0 ? Math.min(100, (top / max) * 100).toFixed(2) : 0}%`;
   }
 
   window.addEventListener('scroll', update, { passive: true });
@@ -104,7 +100,7 @@ function initScrollProgress() {
    =================================================================== */
 function initScrollReveal() {
   const targets = document.querySelectorAll(
-    '.manifesto-banner, .narrative-chapter, .about-pillars-pane, .edu-plaque, .horizon-stage, .blueprint-cell, .explore-strip-row, .case-study, .pr-directory-toolbar, .pr-table-row, .contact-directory-col, .contact-form-panel'
+    '.chapter-header-row, .dossier-article, .pillar-cell, .degree-monument-banner, .roadmap-phase, .curric-cell, .ledger-row, .specimen-col, .flagship-project, .triptych-col, .pr-row, .contact-monument-head, .giant-email-band, .underline-composer'
   );
 
   if (!targets.length) return;
@@ -116,7 +112,7 @@ function initScrollReveal() {
 
   targets.forEach((el, idx) => {
     el.classList.add('reveal-item');
-    el.style.transitionDelay = `${(idx % 3) * 50}ms`;
+    el.style.transitionDelay = `${(idx % 4) * 40}ms`;
   });
 
   const observer = new IntersectionObserver((entries, obs) => {
@@ -126,13 +122,13 @@ function initScrollReveal() {
         obs.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.06, rootMargin: '0px 0px -25px 0px' });
+  }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
 
   targets.forEach(el => observer.observe(el));
 }
 
 /* ===================================================================
-   5. TYPEWRITER
+   5. HERO TOPIC TYPEWRITER
    =================================================================== */
 function initTypewriter() {
   const target = document.getElementById('typewriter');
@@ -146,68 +142,73 @@ function initTypewriter() {
     'Web Development Basics'
   ];
 
-  let phraseIndex = 0;
-  let charIndex = phrases[0].length;
-  let isDeleting = false;
-  let speed = 90;
+  let idx = 0;
+  let charIdx = phrases[0].length;
+  let deleting = false;
+  let delay = 90;
 
   target.textContent = phrases[0];
 
   function tick() {
-    const phrase = phrases[phraseIndex];
-
-    if (isDeleting) {
-      target.textContent = phrase.substring(0, charIndex - 1);
-      charIndex--;
-      speed = 35;
+    const word = phrases[idx];
+    if (deleting) {
+      target.textContent = word.substring(0, charIdx - 1);
+      charIdx--;
+      delay = 34;
     } else {
-      target.textContent = phrase.substring(0, charIndex + 1);
-      charIndex++;
-      speed = 80;
+      target.textContent = word.substring(0, charIdx + 1);
+      charIdx++;
+      delay = 78;
     }
 
-    if (!isDeleting && charIndex === phrase.length) {
-      speed = 2200;
-      isDeleting = true;
-    } else if (isDeleting && charIndex === 0) {
-      isDeleting = false;
-      phraseIndex = (phraseIndex + 1) % phrases.length;
-      speed = 420;
+    if (!deleting && charIdx === word.length) {
+      delay = 2100;
+      deleting = true;
+    } else if (deleting && charIdx === 0) {
+      deleting = false;
+      idx = (idx + 1) % phrases.length;
+      delay = 420;
     }
 
-    setTimeout(tick, speed);
+    setTimeout(tick, delay);
   }
 
-  setTimeout(tick, 2200);
+  setTimeout(tick, 2100);
 }
 
 /* ===================================================================
-   6. 3D GEODESIC LATENT SPHERE VISUALIZER (Hero Zone 3)
+   6. HERO ATMOSPHERIC 3D NEURAL LATTICE CANVAS
    =================================================================== */
-function initLatentSphereCanvas() {
-  const canvas = document.getElementById('synapse-canvas');
-  const triggerBtn = document.getElementById('trigger-feedforward');
+function initHeroAICanvas() {
+  const canvas = document.getElementById('hero-ai-canvas');
   if (!canvas) return;
 
   const ctx = canvas.getContext('2d');
-  let width = 320;
-  const height = 260;
-  canvas.height = height;
+  const triggerBtn = document.getElementById('trigger-pulse-btn');
+
+  let width = 0;
+  let height = 0;
 
   function resize() {
-    width = canvas.width = canvas.parentElement.clientWidth || 320;
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = Math.max(300, rect.width || 680);
+    height = Math.max(320, rect.height || 620);
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
+
   resize();
   window.addEventListener('resize', resize);
 
-  // Build Fibonacci Sphere Lattice (34 latent nodes)
-  const totalNodes = 34;
-  const goldenRatio = (1 + Math.sqrt(5)) / 2;
+  const count = 34;
+  const golden = (1 + Math.sqrt(5)) / 2;
   const nodes = [];
 
-  for (let i = 0; i < totalNodes; i++) {
-    const theta = (2 * Math.PI * i) / goldenRatio;
-    const phi = Math.acos(1 - (2 * (i + 0.5)) / totalNodes);
+  for (let i = 0; i < count; i++) {
+    const theta = (2 * Math.PI * i) / golden;
+    const phi = Math.acos(1 - (2 * (i + 0.5)) / count);
     nodes.push({
       ox: Math.cos(theta) * Math.sin(phi),
       oy: Math.sin(theta) * Math.sin(phi),
@@ -216,74 +217,61 @@ function initLatentSphereCanvas() {
     });
   }
 
-  // Edges between nearby sphere points
   const edges = [];
-  for (let i = 0; i < totalNodes; i++) {
-    for (let j = i + 1; j < totalNodes; j++) {
+  for (let i = 0; i < count; i++) {
+    for (let j = i + 1; j < count; j++) {
       const dx = nodes[i].ox - nodes[j].ox;
       const dy = nodes[i].oy - nodes[j].oy;
       const dz = nodes[i].oz - nodes[j].oz;
-      if (Math.sqrt(dx * dx + dy * dy + dz * dz) < 0.78) {
-        edges.push([i, j]);
-      }
+      if (Math.sqrt(dx * dx + dy * dy + dz * dz) < 0.78) edges.push([i, j]);
     }
   }
 
-  let rotY = 0;
-  let rotX = 0.25;
-  let targetTiltX = 0;
-  let targetTiltY = 0;
-  let waveEnergy = 0;
+  let rotY = 0.25;
+  let rotX = 0.2;
+  let mouseShiftX = 0;
+  let mouseShiftY = 0;
 
   canvas.addEventListener('mousemove', (e) => {
     const rect = canvas.getBoundingClientRect();
-    targetTiltY = ((e.clientX - rect.left) / rect.width - 0.5) * 0.04;
-    targetTiltX = ((e.clientY - rect.top) / rect.height - 0.5) * 0.03;
+    mouseShiftY = ((e.clientX - rect.left) / rect.width - 0.5) * 0.025;
+    mouseShiftX = ((e.clientY - rect.top) / rect.height - 0.5) * 0.018;
   });
 
   canvas.addEventListener('mouseleave', () => {
-    targetTiltX = 0;
-    targetTiltY = 0;
+    mouseShiftX = 0;
+    mouseShiftY = 0;
   });
 
-  function propagatePulse() {
-    waveEnergy = 1;
-    nodes.forEach((n, idx) => {
-      setTimeout(() => {
-        n.pulse = 1;
-      }, (idx % 12) * 35);
+  function emitPulse() {
+    nodes.forEach((n, i) => {
+      setTimeout(() => { n.pulse = 1; }, (i % 12) * 32);
     });
-    showToast('⚡ Signal propagated across 3D latent neural sphere', 2200);
+    showToast('AI lattice signal propagated', 1800);
   }
 
-  if (triggerBtn) triggerBtn.addEventListener('click', propagatePulse);
-  canvas.addEventListener('click', propagatePulse);
+  canvas.addEventListener('click', emitPulse);
+  if (triggerBtn) triggerBtn.addEventListener('click', emitPulse);
 
   function render() {
     ctx.clearRect(0, 0, width, height);
-
     const isLight = document.body.classList.contains('light-theme');
-    const radius = Math.min(width, height) * 0.36;
-    const cx = width / 2;
-    const cy = height / 2;
+    const cx = width * 0.58;
+    const cy = height * 0.44;
+    const radius = Math.min(width, height) * 0.34;
 
-    rotY += 0.0055 + targetTiltY;
-    rotX += targetTiltX * 0.4;
-    if (waveEnergy > 0) waveEnergy = Math.max(0, waveEnergy - 0.015);
+    rotY += 0.0036 + mouseShiftY;
+    rotX += mouseShiftX * 0.3;
 
-    const cosY = Math.cos(rotY);
-    const sinY = Math.sin(rotY);
-    const cosX = Math.cos(rotX);
-    const sinX = Math.sin(rotX);
+    const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+    const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
 
-    const projected = nodes.map(n => {
-      // Rotate around Y then X
+    const pts = nodes.map(n => {
       const x1 = n.ox * cosY - n.oz * sinY;
       const z1 = n.oz * cosY + n.ox * sinY;
       const y2 = n.oy * cosX - z1 * sinX;
       const z2 = z1 * cosX + n.oy * sinX;
-
-      const scale = 2.6 / (2.6 - z2 * 0.65);
+      const scale = 2.6 / (2.6 - z2 * 0.55);
       if (n.pulse > 0) n.pulse = Math.max(0, n.pulse - 0.02);
 
       return {
@@ -295,47 +283,28 @@ function initLatentSphereCanvas() {
       };
     });
 
-    // Draw Edges
     edges.forEach(([a, b]) => {
-      const pa = projected[a];
-      const pb = projected[b];
-      const depth = (pa.z + pb.z + 2) / 4;
-      const energyBoost = Math.max(pa.pulse, pb.pulse) * 0.45;
-      const alpha = Math.min(0.85, 0.08 + depth * 0.24 + energyBoost);
-
+      const pa = pts[a];
+      const pb = pts[b];
+      const alpha = Math.min(0.6, 0.05 + ((pa.z + pb.z + 2) / 4) * 0.16 + Math.max(pa.pulse, pb.pulse) * 0.42);
       ctx.beginPath();
       ctx.moveTo(pa.x, pa.y);
       ctx.lineTo(pb.x, pb.y);
-      ctx.strokeStyle = isLight
-        ? `rgba(109, 40, 217, ${alpha})`
-        : `rgba(192, 132, 252, ${alpha})`;
-      ctx.lineWidth = energyBoost > 0.15 ? 1.5 : 0.9;
+      ctx.strokeStyle = isLight ? `rgba(137, 80, 217, ${alpha})` : `rgba(200, 165, 255, ${alpha})`;
+      ctx.lineWidth = 1;
       ctx.stroke();
     });
 
-    // Draw Nodes depth-sorted
-    projected
-      .slice()
-      .sort((a, b) => a.z - b.z)
-      .forEach(p => {
-        const depthAlpha = Math.max(0.2, Math.min(1, (p.z + 1.2) / 2.2));
-        const r = (2.6 + p.pulse * 2.5) * p.scale;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-        if (p.pulse > 0.1) {
-          ctx.fillStyle = isLight ? '#a21caf' : '#f0abfc';
-          ctx.shadowColor = '#e879f9';
-          ctx.shadowBlur = 10;
-        } else {
-          ctx.fillStyle = isLight
-            ? `rgba(109, 40, 217, ${depthAlpha})`
-            : `rgba(192, 132, 252, ${depthAlpha})`;
-          ctx.shadowBlur = 0;
-        }
-        ctx.fill();
-        ctx.shadowBlur = 0;
-      });
+    pts.forEach(p => {
+      const alpha = Math.max(0.18, Math.min(0.92, (p.z + 1.2) / 2.2));
+      const r = (2.2 + p.pulse * 2.5) * p.scale;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+      ctx.fillStyle = p.pulse > 0.1
+        ? (isLight ? '#8950D9' : '#F8F3FF')
+        : (isLight ? `rgba(137, 80, 217, ${alpha})` : `rgba(165, 107, 255, ${alpha})`);
+      ctx.fill();
+    });
 
     requestAnimationFrame(render);
   }
@@ -344,63 +313,36 @@ function initLatentSphereCanvas() {
 }
 
 /* ===================================================================
-   7. SUBTLE DEEP SPACE STARFIELD CANVAS
+   7. SKILLS LEDGER CATEGORY FILTERS
    =================================================================== */
-function initBackgroundNeuralCanvas() {
-  const canvas = document.getElementById('neural-bg-canvas');
-  if (!canvas) return;
+function initSkillDashboardFilters() {
+  const tabs = document.querySelectorAll('.dash-tab');
+  const rows = document.querySelectorAll('.dash-module');
+  if (!tabs.length || !rows.length) return;
 
-  const ctx = canvas.getContext('2d');
-  let width = (canvas.width = window.innerWidth);
-  let height = (canvas.height = window.innerHeight);
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
 
-  window.addEventListener('resize', () => {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-  });
-
-  const stars = Array.from({ length: 42 }, () => ({
-    x: Math.random() * width,
-    y: Math.random() * height,
-    vx: (Math.random() - 0.5) * 0.15,
-    vy: (Math.random() - 0.5) * 0.15,
-    r: Math.random() * 1.3 + 0.5,
-    alpha: Math.random() * 0.45 + 0.2
-  }));
-
-  function draw() {
-    ctx.clearRect(0, 0, width, height);
-    const isLight = document.body.classList.contains('light-theme');
-
-    stars.forEach(s => {
-      s.x += s.vx;
-      s.y += s.vy;
-      if (s.x < 0) s.x = width;
-      if (s.x > width) s.x = 0;
-      if (s.y < 0) s.y = height;
-      if (s.y > height) s.y = 0;
-
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      ctx.fillStyle = isLight
-        ? `rgba(109, 40, 217, ${s.alpha * 0.45})`
-        : `rgba(216, 180, 254, ${s.alpha})`;
-      ctx.fill();
+      const filter = tab.getAttribute('data-skill-filter');
+      rows.forEach(row => {
+        const cat = row.getAttribute('data-skill-cat') || '';
+        const visible = filter === 'all' || cat === filter;
+        row.classList.toggle('is-hidden', !visible);
+        if (visible) row.classList.add('is-visible');
+      });
     });
-
-    requestAnimationFrame(draw);
-  }
-
-  draw();
+  });
 }
 
 /* ===================================================================
-   8. OPEN SOURCE PR TABLE FILTERS
+   8. DEVELOPER JOURNAL PR FILTERS
    =================================================================== */
-function initContributionFilters() {
+function initJournalFilters() {
   const buttons = document.querySelectorAll('.contrib-filter-btn');
-  const rows = document.querySelectorAll('.pr-table-row');
-  if (!buttons.length || !rows.length) return;
+  const entries = document.querySelectorAll('.journal-entry');
+  if (!buttons.length || !entries.length) return;
 
   buttons.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -408,15 +350,11 @@ function initContributionFilters() {
       btn.classList.add('active');
 
       const filter = btn.getAttribute('data-contrib-filter');
-
-      rows.forEach(row => {
-        const types = row.getAttribute('data-contrib-type') || '';
-        if (filter === 'all' || types.includes(filter)) {
-          row.classList.remove('is-hidden');
-          row.classList.add('is-visible');
-        } else {
-          row.classList.add('is-hidden');
-        }
+      entries.forEach(entry => {
+        const types = entry.getAttribute('data-contrib-type') || '';
+        const visible = filter === 'all' || types.includes(filter);
+        entry.classList.toggle('is-hidden', !visible);
+        if (visible) entry.classList.add('is-visible');
       });
     });
   });
@@ -437,33 +375,32 @@ function initContactForm() {
   const messageInput = document.getElementById('contact-message');
 
   function setError(input, show) {
-    const parent = input.closest('.form-input-group');
-    if (parent) parent.classList.toggle('has-error', show);
+    const group = input.closest('.form-input-group');
+    if (group) group.classList.toggle('has-error', show);
   }
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-
-    let isValid = true;
+    let valid = true;
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if (!nameInput.value.trim()) { setError(nameInput, true); isValid = false; } else setError(nameInput, false);
-    if (!emailRegex.test(emailInput.value.trim())) { setError(emailInput, true); isValid = false; } else setError(emailInput, false);
-    if (!messageInput.value.trim()) { setError(messageInput, true); isValid = false; } else setError(messageInput, false);
+    if (!nameInput.value.trim()) { setError(nameInput, true); valid = false; } else setError(nameInput, false);
+    if (!emailRegex.test(emailInput.value.trim())) { setError(emailInput, true); valid = false; } else setError(emailInput, false);
+    if (!messageInput.value.trim()) { setError(messageInput, true); valid = false; } else setError(messageInput, false);
 
-    if (!isValid) {
-      showToast('⚠️ Please fill in all required fields.', 3000);
+    if (!valid) {
+      showToast('Please fill in all required fields.', 2800);
       return;
     }
 
     const btnText = submitBtn.querySelector('.btn-text-content');
-    const btnSpinner = submitBtn.querySelector('.btn-spinner');
-    const btnArrow = submitBtn.querySelector('.btn-arrow-icon');
+    const spinner = submitBtn.querySelector('.btn-spinner');
+    const arrow = submitBtn.querySelector('.btn-arrow-icon');
 
-    if (btnText && btnSpinner && btnArrow) {
-      btnText.textContent = 'Preparing Message...';
-      btnSpinner.style.display = 'inline-block';
-      btnArrow.style.display = 'none';
+    if (btnText && spinner && arrow) {
+      btnText.textContent = 'Preparing Draft...';
+      spinner.style.display = 'inline-block';
+      arrow.style.display = 'none';
       submitBtn.disabled = true;
     }
 
@@ -475,22 +412,22 @@ function initContactForm() {
 
       window.location.href = `mailto:ajaygurjar7227@gmail.com?subject=${subject}&body=${body}`;
 
-      if (btnText && btnSpinner && btnArrow) {
-        btnText.textContent = 'Email Drafted!';
-        btnSpinner.style.display = 'none';
-        btnArrow.style.display = 'inline-block';
+      if (btnText && spinner && arrow) {
+        btnText.textContent = 'Email Client Opened';
+        spinner.style.display = 'none';
+        arrow.style.display = 'inline-block';
         submitBtn.disabled = false;
       }
 
-      if (successCard) successCard.style.display = 'flex';
-      showToast('✉️ Message prepared in your email client for Ajay!', 4000);
+      if (successCard) successCard.style.display = 'block';
+      showToast('Email draft prepared for ajaygurjar7227@gmail.com', 3800);
       form.reset();
-    }, 650);
+    }, 600);
   });
 }
 
 /* ===================================================================
-   10. SCROLL SPY & TOASTS & YEAR
+   10. SCROLL SPY (LEFT SPINE & DIRECTORY DRAWER), TOASTS & YEAR
    =================================================================== */
 function initScrollSpy() {
   const sections = document.querySelectorAll('section[id]');
@@ -499,11 +436,11 @@ function initScrollSpy() {
   function update() {
     const y = window.scrollY;
     sections.forEach(sec => {
-      const top = sec.offsetTop - 160;
-      const height = sec.offsetHeight;
+      const top = sec.offsetTop - 180;
+      const h = sec.offsetHeight;
       const id = sec.getAttribute('id');
 
-      if (y >= top && y < top + height) {
+      if (y >= top && y < top + h) {
         navLinks.forEach(link => {
           link.classList.toggle('active-link', link.getAttribute('href') === `#${id}`);
         });
@@ -521,7 +458,7 @@ function showToast(message, duration = 3000) {
 
   const toast = document.createElement('div');
   toast.className = 'toast-item';
-  toast.innerHTML = `<span>${message}</span>`;
+  toast.textContent = message;
   wrapper.appendChild(toast);
 
   setTimeout(() => {
