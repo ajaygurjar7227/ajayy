@@ -1,7 +1,8 @@
 /**
- * AJAY GURJAR — PREMIUM PORTFOLIO ENGINE (DEEP SPACE PURPLE)
- * Core Interactive Engine: Cosmic Constellation Canvas, Synapse Visualizer,
- * 3D Holo-Card Tilt, Cursor Spotlights, Scroll Reveal, Typewriter & Form Handling
+ * AJAY GURJAR — EDITORIAL DEEP SPACE PURPLE ENGINE
+ * Handles: Theme Toggle, Floating Nav & Scroll Spy, Scroll Progress Bar,
+ * Scroll Reveal, Card Spotlight, Typewriter, 3D Monolith Tilt,
+ * Neural Synapse & Constellation Canvases, Contribution Filters & Form Handling
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -14,20 +15,18 @@ document.addEventListener('DOMContentLoaded', () => {
   init3DCardTilt();
   initSynapseCanvas();
   initBackgroundNeuralCanvas();
-  initSkillFilters();
   initContributionFilters();
   initContactForm();
   initScrollSpy();
   initCurrentYear();
 
-  // Welcome Toast Notification
   setTimeout(() => {
-    showToast('✨ Welcome to Ajay Gurjar\'s Portfolio', 3500);
-  }, 1200);
+    showToast('✨ Welcome to Ajay Gurjar\'s Portfolio', 3200);
+  }, 1100);
 });
 
 /* ===================================================================
-   1. THEME SWITCHER (Deep Space Dark & Pearl Lavender Light Mode)
+   1. THEME SWITCHER (Deep Space Dark & Editorial Ivory Light)
    =================================================================== */
 function initThemeToggle() {
   const themeButton = document.getElementById('theme-button');
@@ -42,12 +41,12 @@ function initThemeToggle() {
     document.body.classList.toggle('light-theme');
     const isLight = document.body.classList.contains('light-theme');
     localStorage.setItem('ajay-portfolio-theme', isLight ? 'light' : 'dark');
-    showToast(`Switched to ${isLight ? 'Light' : 'Deep Space'} Mode`, 2000);
+    showToast(`Switched to ${isLight ? 'Ivory Lavender (Light)' : 'Deep Space Purple (Dark)'}`, 2200);
   });
 }
 
 /* ===================================================================
-   2. MOBILE NAVIGATION & HEADER SCROLL SHADOW
+   2. NAVIGATION & MOBILE DRAWER
    =================================================================== */
 function initNavigation() {
   const navMenu = document.getElementById('nav-menu');
@@ -61,27 +60,18 @@ function initNavigation() {
   }
 
   if (navToggle && navMenu) {
-    navToggle.addEventListener('click', () => {
-      navMenu.classList.add('show-menu');
-    });
+    navToggle.addEventListener('click', () => navMenu.classList.add('show-menu'));
   }
 
-  if (navClose) {
-    navClose.addEventListener('click', closeMenu);
-  }
-
-  navLinks.forEach(link => {
-    link.addEventListener('click', closeMenu);
-  });
+  if (navClose) navClose.addEventListener('click', closeMenu);
+  navLinks.forEach(link => link.addEventListener('click', closeMenu));
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeMenu();
   });
 
   window.addEventListener('scroll', () => {
-    if (header) {
-      header.classList.toggle('scrolled', window.scrollY >= 40);
-    }
+    if (header) header.classList.toggle('scrolled', window.scrollY >= 36);
   }, { passive: true });
 }
 
@@ -92,23 +82,23 @@ function initScrollProgress() {
   const progressFill = document.getElementById('scroll-progress-fill');
   if (!progressFill) return;
 
-  function updateProgress() {
+  function update() {
     const scrollTop = window.scrollY || document.documentElement.scrollTop;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
-    progressFill.style.width = `${progress.toFixed(2)}%`;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = maxScroll > 0 ? Math.min(100, (scrollTop / maxScroll) * 100) : 0;
+    progressFill.style.width = `${pct.toFixed(2)}%`;
   }
 
-  window.addEventListener('scroll', updateProgress, { passive: true });
-  updateProgress();
+  window.addEventListener('scroll', update, { passive: true });
+  update();
 }
 
 /* ===================================================================
-   4. INTERSECTION OBSERVER SCROLL REVEALS
+   4. SCROLL REVEAL OBSERVER
    =================================================================== */
 function initScrollReveal() {
   const targets = document.querySelectorAll(
-    '.section-heading, .bento-panel, .education-card, .skill-card, .exploring-card, .project-item, .contributions-meta-banner, .contrib-card, .contact-details-panel, .contact-form-panel'
+    '.section-header-split, .manifesto-quote, .editorial-block, .edu-masthead, .curriculum-index-list, .spine-step, .capability-row, .explore-tile, .showcase-row, .repo-console-bar, .pr-ledger-item, .contact-directory-col, .contact-form-panel'
   );
 
   if (!targets.length) return;
@@ -120,7 +110,7 @@ function initScrollReveal() {
 
   targets.forEach((el, idx) => {
     el.classList.add('reveal-item');
-    el.style.transitionDelay = `${(idx % 3) * 65}ms`;
+    el.style.transitionDelay = `${(idx % 4) * 55}ms`;
   });
 
   const observer = new IntersectionObserver((entries, obs) => {
@@ -130,34 +120,26 @@ function initScrollReveal() {
         obs.unobserve(entry.target);
       }
     });
-  }, {
-    threshold: 0.08,
-    rootMargin: '0px 0px -40px 0px'
-  });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
 
   targets.forEach(el => observer.observe(el));
 }
 
 /* ===================================================================
-   5. COSMIC CURSOR SPOTLIGHT ON GLASS CARDS
+   5. CURSOR SPOTLIGHT ON GLASS PANELS
    =================================================================== */
 function initCardSpotlight() {
-  const cards = document.querySelectorAll('.glass-card');
-  if (!cards.length) return;
-
-  cards.forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 100;
-      const y = ((e.clientY - rect.top) / rect.height) * 100;
-      card.style.setProperty('--mx', `${x.toFixed(1)}%`);
-      card.style.setProperty('--my', `${y.toFixed(1)}%`);
+  document.querySelectorAll('.glass-panel').forEach(panel => {
+    panel.addEventListener('mousemove', (e) => {
+      const rect = panel.getBoundingClientRect();
+      panel.style.setProperty('--mx', `${(((e.clientX - rect.left) / rect.width) * 100).toFixed(1)}%`);
+      panel.style.setProperty('--my', `${(((e.clientY - rect.top) / rect.height) * 100).toFixed(1)}%`);
     });
   });
 }
 
 /* ===================================================================
-   6. TYPEWRITER EFFECT WITH PRELOADED TEXT
+   6. TYPEWRITER TICKER
    =================================================================== */
 function initTypewriter() {
   const target = document.getElementById('typewriter');
@@ -174,40 +156,40 @@ function initTypewriter() {
   let phraseIndex = 0;
   let charIndex = phrases[0].length;
   let isDeleting = false;
-  let typingSpeed = 90;
+  let speed = 90;
 
   target.textContent = phrases[0];
 
-  function type() {
-    const currentPhrase = phrases[phraseIndex];
+  function tick() {
+    const phrase = phrases[phraseIndex];
 
     if (isDeleting) {
-      target.textContent = currentPhrase.substring(0, charIndex - 1);
+      target.textContent = phrase.substring(0, charIndex - 1);
       charIndex--;
-      typingSpeed = 35;
+      speed = 35;
     } else {
-      target.textContent = currentPhrase.substring(0, charIndex + 1);
+      target.textContent = phrase.substring(0, charIndex + 1);
       charIndex++;
-      typingSpeed = 80;
+      speed = 80;
     }
 
-    if (!isDeleting && charIndex === currentPhrase.length) {
-      typingSpeed = 2200;
+    if (!isDeleting && charIndex === phrase.length) {
+      speed = 2200;
       isDeleting = true;
     } else if (isDeleting && charIndex === 0) {
       isDeleting = false;
       phraseIndex = (phraseIndex + 1) % phrases.length;
-      typingSpeed = 450;
+      speed = 420;
     }
 
-    setTimeout(type, typingSpeed);
+    setTimeout(tick, speed);
   }
 
-  setTimeout(type, 2200);
+  setTimeout(tick, 2200);
 }
 
 /* ===================================================================
-   7. 3D PERSPECTIVE TILT ON HERO CARD
+   7. 3D TILT ON PORTRAIT MONOLITH
    =================================================================== */
 function init3DCardTilt() {
   const container = document.getElementById('ai-hero-card');
@@ -222,30 +204,25 @@ function init3DCardTilt() {
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
 
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
+    const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -8;
+    const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 10;
 
-    const rotateX = ((y - centerY) / centerY) * -9;
-    const rotateY = ((x - centerX) / centerX) * 11;
-
-    inner.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.015, 1.015, 1.015)`;
+    inner.style.transform = `perspective(1100px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.012, 1.012, 1.012)`;
 
     if (specular) {
       specular.style.opacity = '1';
-      specular.style.background = `radial-gradient(circle at ${(x / rect.width) * 100}% ${(y / rect.height) * 100}%, rgba(232, 121, 249, 0.2) 0%, transparent 60%)`;
+      specular.style.background = `radial-gradient(circle at ${(x / rect.width) * 100}% ${(y / rect.height) * 100}%, rgba(232, 121, 249, 0.18) 0%, transparent 60%)`;
     }
   });
 
   container.addEventListener('mouseleave', () => {
-    inner.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-    if (specular) {
-      specular.style.opacity = '0';
-    }
+    inner.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+    if (specular) specular.style.opacity = '0';
   });
 }
 
 /* ===================================================================
-   8. INTERACTIVE SYNAPSE CANVAS (Inside Hero Card)
+   8. INTERACTIVE SYNAPSE CANVAS
    =================================================================== */
 function initSynapseCanvas() {
   const canvas = document.getElementById('synapse-canvas');
@@ -253,31 +230,31 @@ function initSynapseCanvas() {
   if (!canvas) return;
 
   const ctx = canvas.getContext('2d');
-  let width = (canvas.width = canvas.parentElement.clientWidth || 360);
-  const height = (canvas.height = 120);
+  let width = 360;
+  const height = 112;
+  canvas.height = height;
 
   const layers = [
-    { count: 3, x: width * 0.15, nodes: [] },
-    { count: 4, x: width * 0.50, nodes: [] },
-    { count: 2, x: width * 0.85, nodes: [] }
+    { count: 3, x: 0, nodes: [] },
+    { count: 4, x: 0, nodes: [] },
+    { count: 2, x: 0, nodes: [] }
   ];
-
   const synapses = [];
 
   function buildNetwork() {
-    width = canvas.width = canvas.parentElement.clientWidth || 360;
-    layers[0].x = width * 0.15;
+    width = canvas.width = canvas.parentElement.clientWidth || 340;
+    layers[0].x = width * 0.14;
     layers[1].x = width * 0.50;
-    layers[2].x = width * 0.85;
+    layers[2].x = width * 0.86;
 
-    layers.forEach((layer) => {
+    layers.forEach(layer => {
       layer.nodes = [];
       const spacing = height / (layer.count + 1);
       for (let i = 0; i < layer.count; i++) {
         layer.nodes.push({
           x: layer.x,
           y: spacing * (i + 1),
-          r: 6,
+          r: 5.8,
           activation: 0.35 + Math.random() * 0.4
         });
       }
@@ -285,17 +262,9 @@ function initSynapseCanvas() {
 
     synapses.length = 0;
     for (let l = 0; l < layers.length - 1; l++) {
-      const srcLayer = layers[l];
-      const dstLayer = layers[l + 1];
-
-      srcLayer.nodes.forEach(src => {
-        dstLayer.nodes.forEach(dst => {
-          synapses.push({
-            src,
-            dst,
-            weight: Math.random() * 0.8 + 0.2,
-            pulseProgress: -1
-          });
+      layers[l].nodes.forEach(src => {
+        layers[l + 1].nodes.forEach(dst => {
+          synapses.push({ src, dst, weight: Math.random() * 0.8 + 0.2, pulseProgress: -1 });
         });
       });
     }
@@ -311,7 +280,7 @@ function initSynapseCanvas() {
       ctx.beginPath();
       ctx.moveTo(syn.src.x, syn.src.y);
       ctx.lineTo(syn.dst.x, syn.dst.y);
-      ctx.strokeStyle = `rgba(168, 85, 247, ${0.14 + syn.weight * 0.18})`;
+      ctx.strokeStyle = `rgba(168, 85, 247, ${0.16 + syn.weight * 0.2})`;
       ctx.lineWidth = 1;
       ctx.stroke();
 
@@ -320,10 +289,10 @@ function initSynapseCanvas() {
         const py = syn.src.y + (syn.dst.y - syn.src.y) * syn.pulseProgress;
 
         ctx.beginPath();
-        ctx.arc(px, py, 2.7, 0, Math.PI * 2);
+        ctx.arc(px, py, 2.8, 0, Math.PI * 2);
         ctx.fillStyle = '#e879f9';
         ctx.shadowColor = '#c084fc';
-        ctx.shadowBlur = 9;
+        ctx.shadowBlur = 10;
         ctx.fill();
         ctx.shadowBlur = 0;
 
@@ -338,19 +307,17 @@ function initSynapseCanvas() {
     layers.forEach(layer => {
       layer.nodes.forEach(node => {
         ctx.beginPath();
-        ctx.arc(node.x, node.y, node.r + 2.2, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(232, 121, 249, ${node.activation * 0.52})`;
-        ctx.lineWidth = 1.5;
+        ctx.arc(node.x, node.y, node.r + 2.5, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(232, 121, 249, ${node.activation * 0.55})`;
+        ctx.lineWidth = 1.4;
         ctx.stroke();
 
         ctx.beginPath();
         ctx.arc(node.x, node.y, node.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(192, 132, 252, ${0.35 + node.activation * 0.65})`;
+        ctx.fillStyle = `rgba(192, 132, 252, ${0.38 + node.activation * 0.62})`;
         ctx.fill();
 
-        if (node.activation > 0.35) {
-          node.activation -= 0.005;
-        }
+        if (node.activation > 0.35) node.activation -= 0.005;
       });
     });
 
@@ -363,18 +330,15 @@ function initSynapseCanvas() {
     synapses.forEach(syn => {
       syn.pulseProgress = Math.random() * 0.2;
     });
-    showToast('⚡ Feed-forward propagated through 3 neural layers', 2500);
+    showToast('⚡ Feed-forward propagated through 3 neural layers', 2400);
   }
 
-  if (triggerBtn) {
-    triggerBtn.addEventListener('click', feedForward);
-  }
-
+  if (triggerBtn) triggerBtn.addEventListener('click', feedForward);
   canvas.addEventListener('click', feedForward);
 }
 
 /* ===================================================================
-   9. DEEP SPACE STARFIELD & CONSTELLATION CANVAS
+   9. DEEP SPACE CONSTELLATION CANVAS
    =================================================================== */
 function initBackgroundNeuralCanvas() {
   const canvas = document.getElementById('neural-bg-canvas');
@@ -384,7 +348,7 @@ function initBackgroundNeuralCanvas() {
   let width = (canvas.width = window.innerWidth);
   let height = (canvas.height = window.innerHeight);
 
-  const mouse = { x: null, y: null, radius: 135 };
+  const mouse = { x: null, y: null, radius: 130 };
 
   window.addEventListener('resize', () => {
     width = canvas.width = window.innerWidth;
@@ -401,27 +365,22 @@ function initBackgroundNeuralCanvas() {
     mouse.y = null;
   });
 
-  const particleCount = Math.min(Math.floor((width * height) / 19000), 62);
-  const particles = [];
+  const count = Math.min(Math.floor((width * height) / 21000), 54);
+  const particles = Array.from({ length: count }, () => {
+    const roll = Math.random();
+    let color = 'rgba(192, 132, 252, 0.48)';
+    if (roll > 0.72) color = 'rgba(232, 121, 249, 0.42)';
+    else if (roll < 0.16) color = 'rgba(103, 232, 249, 0.34)';
 
-  for (let i = 0; i < particleCount; i++) {
-    const paletteRoll = Math.random();
-    let color = 'rgba(192, 132, 252, 0.52)';
-    if (paletteRoll > 0.72) {
-      color = 'rgba(232, 121, 249, 0.45)';
-    } else if (paletteRoll < 0.18) {
-      color = 'rgba(56, 189, 248, 0.35)';
-    }
-
-    particles.push({
+    return {
       x: Math.random() * width,
       y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.3,
-      vy: (Math.random() - 0.5) * 0.3,
-      radius: Math.random() * 1.7 + 0.65,
+      vx: (Math.random() - 0.5) * 0.26,
+      vy: (Math.random() - 0.5) * 0.26,
+      r: Math.random() * 1.6 + 0.6,
       color
-    });
-  }
+    };
+  });
 
   function render() {
     ctx.clearRect(0, 0, width, height);
@@ -442,13 +401,13 @@ function initBackgroundNeuralCanvas() {
         const dist = Math.sqrt(dx * dx + dy * dy);
         if (dist < mouse.radius && dist > 0) {
           const force = (mouse.radius - dist) / mouse.radius;
-          p.x -= (dx / dist) * force * 1.1;
-          p.y -= (dy / dist) * force * 1.1;
+          p.x -= (dx / dist) * force * 1.05;
+          p.y -= (dy / dist) * force * 1.05;
         }
       }
 
       ctx.beginPath();
-      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
       ctx.fillStyle = p.color;
       ctx.fill();
 
@@ -460,8 +419,8 @@ function initBackgroundNeuralCanvas() {
 
         if (dist < 115) {
           ctx.beginPath();
-          ctx.strokeStyle = `rgba(168, 85, 247, ${0.13 * (1 - dist / 115)})`;
-          ctx.lineWidth = 0.65;
+          ctx.strokeStyle = `rgba(168, 85, 247, ${0.12 * (1 - dist / 115)})`;
+          ctx.lineWidth = 0.6;
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(p2.x, p2.y);
           ctx.stroke();
@@ -476,46 +435,11 @@ function initBackgroundNeuralCanvas() {
 }
 
 /* ===================================================================
-   10. SKILL CATEGORY FILTERS
-   =================================================================== */
-function initSkillFilters() {
-  const tabs = document.querySelectorAll('.filter-tab');
-  const cards = document.querySelectorAll('.skill-card');
-
-  if (!tabs.length || !cards.length) return;
-
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      tabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-
-      const filter = tab.getAttribute('data-filter');
-
-      cards.forEach(card => {
-        const categories = card.getAttribute('data-category') || '';
-        if (filter === 'all' || categories.includes(filter)) {
-          card.classList.remove('hidden');
-          card.style.opacity = '0';
-          card.style.transform = 'scale(0.96)';
-          setTimeout(() => {
-            card.style.transition = 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)';
-            card.style.opacity = '1';
-            card.style.transform = 'scale(1)';
-          }, 30);
-        } else {
-          card.classList.add('hidden');
-        }
-      });
-    });
-  });
-}
-
-/* ===================================================================
-   11. OPEN SOURCE CONTRIBUTION FILTERS
+   10. OPEN SOURCE PR LEDGER FILTERS
    =================================================================== */
 function initContributionFilters() {
   const buttons = document.querySelectorAll('.contrib-filter-btn');
-  const cards = document.querySelectorAll('.contrib-card');
+  const cards = document.querySelectorAll('.pr-ledger-item');
 
   if (!buttons.length || !cards.length) return;
 
@@ -540,13 +464,12 @@ function initContributionFilters() {
 }
 
 /* ===================================================================
-   12. CONTACT FORM VALIDATION & INTERACTION
+   11. CONTACT FORM VALIDATION & MAILTO COMPOSER
    =================================================================== */
 function initContactForm() {
   const form = document.getElementById('contact-form');
   const submitBtn = document.getElementById('contact-submit-btn');
   const successCard = document.getElementById('form-feedback-success');
-
   if (!form) return;
 
   const nameInput = document.getElementById('contact-name');
@@ -554,32 +477,20 @@ function initContactForm() {
   const subjectInput = document.getElementById('contact-subject');
   const messageInput = document.getElementById('contact-message');
 
+  function setError(input, show) {
+    const parent = input.closest('.form-input-group');
+    if (parent) parent.classList.toggle('has-error', show);
+  }
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
 
     let isValid = true;
-
-    if (!nameInput.value.trim()) {
-      showFieldError(nameInput, true);
-      isValid = false;
-    } else {
-      showFieldError(nameInput, false);
-    }
-
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(emailInput.value.trim())) {
-      showFieldError(emailInput, true);
-      isValid = false;
-    } else {
-      showFieldError(emailInput, false);
-    }
 
-    if (!messageInput.value.trim()) {
-      showFieldError(messageInput, true);
-      isValid = false;
-    } else {
-      showFieldError(messageInput, false);
-    }
+    if (!nameInput.value.trim()) { setError(nameInput, true); isValid = false; } else setError(nameInput, false);
+    if (!emailRegex.test(emailInput.value.trim())) { setError(emailInput, true); isValid = false; } else setError(emailInput, false);
+    if (!messageInput.value.trim()) { setError(messageInput, true); isValid = false; } else setError(messageInput, false);
 
     if (!isValid) {
       showToast('⚠️ Please fill in all required fields.', 3000);
@@ -612,52 +523,41 @@ function initContactForm() {
         submitBtn.disabled = false;
       }
 
-      if (successCard) {
-        successCard.style.display = 'flex';
-      }
-
+      if (successCard) successCard.style.display = 'flex';
       showToast('✉️ Message prepared in your email client for Ajay!', 4000);
       form.reset();
-    }, 800);
+    }, 700);
   });
-
-  function showFieldError(input, hasError) {
-    const parent = input.closest('.form-input-group');
-    if (parent) {
-      parent.classList.toggle('has-error', hasError);
-    }
-  }
 }
 
 /* ===================================================================
-   13. SCROLL SPY & SECTION HIGHLIGHTING
+   12. SCROLL SPY
    =================================================================== */
 function initScrollSpy() {
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav-link');
 
-  function updateActiveNav() {
-    const scrollY = window.scrollY;
+  function update() {
+    const y = window.scrollY;
+    sections.forEach(sec => {
+      const top = sec.offsetTop - 170;
+      const height = sec.offsetHeight;
+      const id = sec.getAttribute('id');
 
-    sections.forEach(current => {
-      const sectionHeight = current.offsetHeight;
-      const sectionTop = current.offsetTop - 160;
-      const sectionId = current.getAttribute('id');
-
-      if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+      if (y >= top && y < top + height) {
         navLinks.forEach(link => {
-          link.classList.toggle('active-link', link.getAttribute('href') === `#${sectionId}`);
+          link.classList.toggle('active-link', link.getAttribute('href') === `#${id}`);
         });
       }
     });
   }
 
-  window.addEventListener('scroll', updateActiveNav, { passive: true });
-  updateActiveNav();
+  window.addEventListener('scroll', update, { passive: true });
+  update();
 }
 
 /* ===================================================================
-   14. TOAST NOTIFICATION UTILITY
+   13. TOAST UTILITY & FOOTER YEAR
    =================================================================== */
 function showToast(message, duration = 3000) {
   const wrapper = document.getElementById('toast-wrapper');
@@ -666,7 +566,6 @@ function showToast(message, duration = 3000) {
   const toast = document.createElement('div');
   toast.className = 'toast-item';
   toast.innerHTML = `<span>${message}</span>`;
-
   wrapper.appendChild(toast);
 
   setTimeout(() => {
@@ -677,12 +576,7 @@ function showToast(message, duration = 3000) {
   }, duration);
 }
 
-/* ===================================================================
-   15. FOOTER CURRENT YEAR
-   =================================================================== */
 function initCurrentYear() {
   const yearEl = document.getElementById('footer-year');
-  if (yearEl) {
-    yearEl.textContent = new Date().getFullYear();
-  }
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 }
