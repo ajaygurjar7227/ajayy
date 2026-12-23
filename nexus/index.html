@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Ajay Gurjar — First-year B.Tech CSE (AI & ML) student at Newton School of Technology, ADYPU, Pune. Exploring intelligence and building foundations in Python, computer science, and AI/ML.">
+  <meta name="author" content="Ajay Gurjar">
+  <title>Ajay Gurjar — NEXUS 2.0 | Future Interface</title>
+
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2305040A'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23925CFF' stroke-width='2.5'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='22' fill='%23F7F4FF'%3EAG%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=7">
+</head>
+
+<body class="dark-theme">
+  <!-- Minimal Scroll Progress Hairline -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Custom Desktop Cursor (Non-interfering) -->
+  <div class="custom-cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="custom-cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Minimal Floating Navigation -->
+  <div class="nav-shell exp-step exp-nav" id="nav-shell">
+    <header class="floating-nav exp-nav-bar" id="floating-nav">
+      <a href="#home" class="brand-link" aria-label="Ajay Gurjar Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>AJAY GURJAR</span>
+      </a>
+
+      <nav class="nav-center" aria-label="Primary Navigation">
+        <div class="capsule-nav-track" id="capsule-nav-track">
+          <span class="nav-active-pill" id="nav-active-pill" aria-hidden="true"></span>
+          <ul class="nav-menu-list">
+            <li><a href="#home" class="nav-item active">Home</a></li>
+            <li><a href="#about" class="nav-item">About</a></li>
+            <li><a href="#education" class="nav-item">Education</a></li>
+            <li><a href="#skills" class="nav-item">Skills</a></li>
+            <li><a href="#exploring" class="nav-item">Exploring</a></li>
+            <li><a href="#projects" class="nav-item">Projects</a></li>
+            <li><a href="#contributions" class="nav-item">Contributions</a></li>
+            <li><a href="#contact" class="nav-item">Contact</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="nav-right">
+        <button type="button" class="capsule-icon-btn" id="theme-toggle" aria-label="Toggle Dark or Light Mode"
+          title="Switch Dark / Light Theme">
+          <svg class="sun-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="moon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="https://github.com/ajaygurjar7227" target="_blank" rel="noopener noreferrer" class="capsule-icon-btn"
+          aria-label="GitHub Profile" title="github.com/ajaygurjar7227">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+          </svg>
+        </a>
+
+        <button type="button" class="nav-mobile-trigger" id="mobile-nav-btn" aria-label="Toggle Menu"
+          aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="mobile-glass-menu" id="mobile-nav-panel" aria-label="Mobile Navigation">
+      <ul class="mobile-nav-grid">
+        <li><a href="#home" class="nav-item active">Home</a></li>
+        <li><a href="#about" class="nav-item">About</a></li>
+        <li><a href="#education" class="nav-item">Education</a></li>
+        <li><a href="#skills" class="nav-item">Skills</a></li>
+        <li><a href="#exploring" class="nav-item">Exploring</a></li>
+        <li><a href="#projects" class="nav-item">Projects</a></li>
+        <li><a href="#contributions" class="nav-item">Contributions</a></li>
+        <li><a href="#contact" class="nav-item">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <main>
+    <!-- =========================================================
+         00 // EXPERIMENTAL EDITORIAL HERO (TYPOGRAPHY AS ARTWORK)
+         ========================================================= -->
+    <section class="exp-hero" id="home">
+      <canvas id="generative-art-canvas" class="generative-art-canvas" aria-hidden="true"></canvas>
+
+      <div class="container exp-hero-inner">
+        <div class="exp-meta-top exp-step exp-meta">
+          <span>AJAY GURJAR / COMPUTER SCIENCE STUDENT / CLASS OF 2030</span>
+          <span>INDEX 00</span>
+        </div>
+
+        <!-- Central Artwork: Monumental Overlapping Editorial Name -->
+        <div class="exp-name-stage">
+          <h1 class="exp-monumental" aria-label="Ajay Gurjar">
+            <span class="exp-word exp-first">AJAY</span>
+            <span class="exp-word exp-last">GURJAR<span class="exp-period">.</span></span>
+          </h1>
+        </div>
+
+        <!-- Asymmetric Editorial Lower Band -->
+        <div class="exp-lower-band">
+          <div class="exp-tagline-col exp-step exp-tagline">
+            <p class="exp-tagline-text">
+              CURIOUS MIND. LOGICAL THINKING.<br>
+              CONSTANT EXPLORATION.
+            </p>
+            <p class="exp-location">PUNE, INDIA &mdash; ORIGINALLY FROM DAUSA, RAJASTHAN.</p>
+          </div>
+
+          <div class="exp-intro-col exp-step exp-intro">
+            <p class="exp-intro-text">
+              I&rsquo;m a first-year Computer Science student at Newton School of Technology, ADYPU, Pune. Currently
+              exploring Python programming, computer science fundamentals and introductory Artificial Intelligence and
+              Machine Learning.
+            </p>
+            <div class="exp-actions">
+              <a href="#projects" class="btn-primary magnetic-btn">Explore Work &rarr;</a>
+              <a href="#contact" class="exp-text-link">Contact</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         01 // ABOUT — ASYMMETRICAL EDITORIAL LAYOUT
+         ========================================================= -->
+    <section class="section section-tinted section-reveal" id="about">
+      <div class="container">
+        <div class="section-intro">
+          <span class="mono-kicker">01 &middot; About</span>
+          <h2 class="section-title">Thoughtful Foundations, <span class="violet-text">Long-Term Vision.</span></h2>
+        </div>
+
+        <div id="about-mount"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         02 // EDUCATION — DIGITAL ARCHITECTURE TIMELINE
+         ========================================================= -->
+    <section class="section section-reveal" id="education">
+      <div class="container">
+        <div class="section-intro">
+          <span class="mono-kicker">02 &middot; Education</span>
+          <h2 class="section-title">Digital Architecture <span class="violet-text">&amp; Trajectory.</span></h2>
+          <p class="section-lead">
+            Newton School of Technology (NST), ADYPU &middot; B.Tech in Computer Science &amp; Engineering (AI &amp; ML).
+          </p>
+        </div>
+
+        <div id="education-mount"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         03 // SKILLS — INTERACTIVE KNOWLEDGE INTERFACE
+         ========================================================= -->
+    <section class="section section-tinted section-reveal" id="skills">
+      <div class="container">
+        <div class="section-intro">
+          <span class="mono-kicker">03 &middot; Skills</span>
+          <h2 class="section-title">Interactive Knowledge <span class="violet-text">Interface.</span></h2>
+          <p class="section-lead">
+            Honest representation of my current first-year stage—with Python as my primary programming focus and AI/ML
+            as introductory exploration.
+          </p>
+        </div>
+
+        <div id="skills-mount"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         04 // EXPLORING — FUTURE LEARNING JOURNEY
+         ========================================================= -->
+    <section class="section section-reveal" id="exploring">
+      <div class="container">
+        <div class="section-intro">
+          <span class="mono-kicker">04 &middot; Exploring</span>
+          <h2 class="section-title">Future Learning <span class="violet-text">Journey.</span></h2>
+          <p class="section-lead">
+            Ongoing areas of study and curiosity—clearly framed as active learning rather than completed expertise.
+          </p>
+        </div>
+
+        <div id="exploring-mount"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         05 // PROJECTS — CREATIVE LARGE SHOWCASES
+         ========================================================= -->
+    <section class="section section-tinted section-reveal" id="projects">
+      <div class="container">
+        <div class="section-intro">
+          <span class="mono-kicker">05 &middot; Projects</span>
+          <h2 class="section-title">Creative <span class="violet-text">Showcases.</span></h2>
+          <p class="section-lead">
+            Actual builds created during my learning journey—select any showcase to inspect full details and links.
+          </p>
+        </div>
+
+        <div id="projects-mount"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         06 // CONTRIBUTIONS — OPEN SOURCE EXPERIENCE
+         ========================================================= -->
+    <section class="section section-reveal" id="contributions">
+      <div class="container">
+        <div class="section-intro">
+          <span class="mono-kicker">06 &middot; Open Source</span>
+          <h2 class="section-title">Repository <span class="violet-text">Contributions.</span></h2>
+          <p class="section-lead">
+            Verified algorithmic and language contributions submitted to <strong>S-AI-Projects/algo</strong> via
+            GitHub.
+          </p>
+        </div>
+
+        <div id="contributions-mount"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         07 // CONTACT — CINEMATIC FINISH
+         ========================================================= -->
+    <section class="section section-tinted section-reveal contact-section" id="contact">
+      <div class="contact-horizon" aria-hidden="true"></div>
+      <div class="container">
+        <div class="contact-cinematic">
+          <div class="contact-lead-col">
+            <span class="mono-kicker">07 &middot; Contact</span>
+            <h2 class="contact-display">Let&rsquo;s Connect.</h2>
+            <p class="section-lead">
+              Always open to learning, exploring technology, and connecting with people who share an interest in
+              computer science and AI.
+            </p>
+
+            <div class="contact-channels">
+              <a href="mailto:ajaygurjar7227@gmail.com" class="channel-row">
+                <span class="channel-name">Email</span>
+                <span class="channel-link">ajaygurjar7227@gmail.com &nearr;</span>
+              </a>
+
+              <a href="https://www.linkedin.com/in/ajay-gurjar-a28b0031b/" target="_blank" rel="noopener noreferrer"
+                class="channel-row">
+                <span class="channel-name">LinkedIn</span>
+                <span class="channel-link">linkedin.com/in/ajay-gurjar-a28b0031b &nearr;</span>
+              </a>
+
+              <a href="https://github.com/ajaygurjar7227" target="_blank" rel="noopener noreferrer" class="channel-row">
+                <span class="channel-name">GitHub</span>
+                <span class="channel-link">github.com/ajaygurjar7227 &nearr;</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="composer-disclosure">
+            <button type="button" class="disclosure-btn" id="toggle-composer-btn" aria-expanded="false">
+              <span>Write a direct message</span>
+              <span class="disclosure-plus">+</span>
+            </button>
+
+            <div class="composer-panel" id="composer-panel" hidden>
+              <form id="nexus-contact-form" class="nexus-form" novalidate>
+                <div class="form-split">
+                  <div class="input-field">
+                    <label for="c-name">Name <span class="req">*</span></label>
+                    <input type="text" id="c-name" name="name" placeholder="Your name" required>
+                    <span class="err-txt">Please provide your name</span>
+                  </div>
+
+                  <div class="input-field">
+                    <label for="c-email">Email <span class="req">*</span></label>
+                    <input type="email" id="c-email" name="email" placeholder="you@example.com" required>
+                    <span class="err-txt">Please enter a valid email</span>
+                  </div>
+                </div>
+
+                <div class="input-field">
+                  <label for="c-subject">Subject</label>
+                  <input type="text" id="c-subject" name="subject" placeholder="Topic (optional)">
+                </div>
+
+                <div class="input-field">
+                  <label for="c-message">Message <span class="req">*</span></label>
+                  <textarea id="c-message" name="message" rows="4" placeholder="Write your message..."
+                    required></textarea>
+                  <span class="err-txt">Please enter a message</span>
+                </div>
+
+                <button type="submit" class="btn-primary magnetic-btn">Open Email Draft</button>
+              </form>
+
+              <p class="composer-status" id="c-success-notice" hidden>
+                Email client opened with a draft addressed to <code>ajaygurjar7227@gmail.com</code>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Ajay Gurjar &middot; NEXUS 2.0 &middot; Newton School of Technology, ADYPU</span>
+      <div class="footer-right">
+        <span>&copy; <span id="nexus-year">2026</span></span>
+        <a href="#home" class="footer-top">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js?v=7"></script>
+  <script src="app.js?v=7"></script>
+</body>
+
+</html>

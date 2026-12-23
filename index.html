@@ -5,1173 +5,346 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description"
-    content="Ajay Gurjar — Aspiring AI/ML Engineer and Computer Science Student at Newton School of Technology (NST), ADYPU, Pune. First Year CSE (AI & ML), Class of 2030.">
-  <meta name="keywords"
-    content="Ajay Gurjar, AI ML Engineer, Machine Learning, Computer Science, Newton School of Technology, NST, ADYPU, Pune, Dausa, Python, Scratch, Web Development">
+    content="Ajay Gurjar — First-year B.Tech CSE (AI & ML) student at Newton School of Technology, ADYPU, Pune. Exploring intelligence and building foundations in Python, computer science, and AI/ML.">
   <meta name="author" content="Ajay Gurjar">
-  <title>Ajay Gurjar — Portfolio Monograph | AI &amp; ML Student</title>
+  <title>Ajay Gurjar — NEXUS 2.0 | Future Interface</title>
 
-  <!-- Inline SVG Favicon -->
   <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23080510'/%3E%3Crect x='3' y='3' width='58' height='58' rx='8' fill='none' stroke='%23A56BFF' stroke-width='2.5'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='26' fill='%23F8F3FF'%3EAG%3C/text%3E%3C/svg%3E">
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2305040A'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23925CFF' stroke-width='2.5'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='22' fill='%23F7F4FF'%3EAG%3C/text%3E%3C/svg%3E">
 
-  <!-- Google Fonts: Sora, Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 
 <body class="dark-theme">
-  <!-- Reading Progress Hairline -->
-  <div class="progress-rail-top" aria-hidden="true">
-    <div class="progress-rail-fill" id="scroll-progress-fill"></div>
+  <!-- Minimal Scroll Progress Hairline -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
   </div>
 
-  <!-- Atmospheric Deep Space Canvas & Grain -->
-  <div class="space-field" aria-hidden="true">
-    <div class="nebula nebula-nw"></div>
-    <div class="nebula nebula-se"></div>
-    <div class="grain-layer"></div>
-  </div>
+  <!-- Custom Desktop Cursor (Non-interfering) -->
+  <div class="custom-cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="custom-cursor-ring" id="cursor-ring" aria-hidden="true"></div>
 
-  <!-- =========================================================
-       ARCHITECTURAL CHROME: LEFT SPINE INDEX + MINIMAL CORNER BAR
-       ========================================================= -->
-  <aside class="left-spine" aria-label="Chapter Index Navigation">
-    <a href="#home" class="spine-monogram" aria-label="Ajay Gurjar Home">AG</a>
-
-    <nav class="spine-nav" id="spine-nav">
-      <a href="#home" class="spine-link nav-link active-link" data-chapter="00" title="00 · Opening">
-        <span class="spine-num">00</span>
-        <span class="spine-label">Index</span>
+  <!-- Minimal Floating Navigation -->
+  <div class="nav-shell exp-step exp-nav" id="nav-shell">
+    <header class="floating-nav exp-nav-bar" id="floating-nav">
+      <a href="#home" class="brand-link" aria-label="Ajay Gurjar Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>AJAY GURJAR</span>
       </a>
-      <a href="#about" class="spine-link nav-link" data-chapter="01" title="01 · About">
-        <span class="spine-num">01</span>
-        <span class="spine-label">About</span>
-      </a>
-      <a href="#education" class="spine-link nav-link" data-chapter="02" title="02 · Education">
-        <span class="spine-num">02</span>
-        <span class="spine-label">Edu</span>
-      </a>
-      <a href="#skills" class="spine-link nav-link" data-chapter="03" title="03 · Skills">
-        <span class="spine-num">03</span>
-        <span class="spine-label">Skills</span>
-      </a>
-      <a href="#exploring" class="spine-link nav-link" data-chapter="04" title="04 · Exploring">
-        <span class="spine-num">04</span>
-        <span class="spine-label">Focus</span>
-      </a>
-      <a href="#projects" class="spine-link nav-link" data-chapter="05" title="05 · Projects">
-        <span class="spine-num">05</span>
-        <span class="spine-label">Work</span>
-      </a>
-      <a href="#contributions" class="spine-link nav-link" data-chapter="06" title="06 · Open Source">
-        <span class="spine-num">06</span>
-        <span class="spine-label">PRs</span>
-      </a>
-      <a href="#contact" class="spine-link nav-link" data-chapter="07" title="07 · Contact">
-        <span class="spine-num">07</span>
-        <span class="spine-label">Contact</span>
-      </a>
-    </nav>
 
-    <div class="spine-coordinates" title="Pune, Maharashtra, India">PUNE · IN</div>
-  </aside>
+      <nav class="nav-center" aria-label="Primary Navigation">
+        <div class="capsule-nav-track" id="capsule-nav-track">
+          <span class="nav-active-pill" id="nav-active-pill" aria-hidden="true"></span>
+          <ul class="nav-menu-list">
+            <li><a href="#home" class="nav-item active">Home</a></li>
+            <li><a href="#about" class="nav-item">About</a></li>
+            <li><a href="#education" class="nav-item">Education</a></li>
+            <li><a href="#skills" class="nav-item">Skills</a></li>
+            <li><a href="#exploring" class="nav-item">Exploring</a></li>
+            <li><a href="#projects" class="nav-item">Projects</a></li>
+            <li><a href="#contributions" class="nav-item">Contributions</a></li>
+            <li><a href="#contact" class="nav-item">Contact</a></li>
+          </ul>
+        </div>
+      </nav>
 
-  <!-- Minimal Floating Corner Controls (No traditional horizontal navbar) -->
-  <header class="corner-header" id="header">
-    <div class="corner-left-mobile">
-      <a href="#home" class="mobile-mark">AG // AJAY GURJAR</a>
-    </div>
+      <div class="nav-right">
+        <button type="button" class="capsule-icon-btn" id="theme-toggle" aria-label="Toggle Dark or Light Mode"
+          title="Switch Dark / Light Theme">
+          <svg class="sun-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="moon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
 
-    <div class="corner-utilities">
-      <span class="live-track-badge"><span class="live-dot"></span> B.Tech CSE (AI &amp; ML) &bull; &apos;30</span>
+        <a href="https://github.com/ajaygurjar7227" target="_blank" rel="noopener noreferrer" class="capsule-icon-btn"
+          aria-label="GitHub Profile" title="github.com/ajaygurjar7227">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+          </svg>
+        </a>
 
-      <button class="theme-chip" id="theme-button" aria-label="Toggle Dark or Light Mode"
-        title="Switch Dark / Light Theme">
-        <svg class="sun-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2">
-          <circle cx="12" cy="12" r="5"></circle>
-          <line x1="12" y1="1" x2="12" y2="3"></line>
-          <line x1="12" y1="21" x2="12" y2="23"></line>
-          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-          <line x1="1" y1="12" x2="3" y2="12"></line>
-          <line x1="21" y1="12" x2="23" y2="12"></line>
-          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-        </svg>
-        <svg class="moon-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
-        <span id="theme-label">DARK</span>
-      </button>
+        <button type="button" class="nav-mobile-trigger" id="mobile-nav-btn" aria-label="Toggle Menu"
+          aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
 
-      <a href="https://github.com/ajaygurjar7227" target="_blank" rel="noopener noreferrer" class="utility-link"
-        title="GitHub: @ajaygurjar7227">GH &nearr;</a>
-
-      <button class="drawer-trigger" id="nav-toggle" aria-label="Open Navigation Drawer">INDEX +</button>
-    </div>
-  </header>
-
-  <!-- Slide-out Navigation Overlay (Mobile / Quick Directory) -->
-  <div class="index-drawer" id="nav-menu" aria-label="Full Section Directory">
-    <div class="drawer-head">
-      <span class="mono-tag">PORTFOLIO DIRECTORY // 00—07</span>
-      <button class="drawer-close" id="nav-close" aria-label="Close Navigation Drawer">CLOSE &times;</button>
-    </div>
-    <ul class="drawer-list">
-      <li><a href="#home" class="nav-link active-link"><span>00</span> Index / Hero</a></li>
-      <li><a href="#about" class="nav-link"><span>01</span> About &amp; Philosophy</a></li>
-      <li><a href="#education" class="nav-link"><span>02</span> Academic Trajectory</a></li>
-      <li><a href="#skills" class="nav-link"><span>03</span> Technical Foundations</a></li>
-      <li><a href="#exploring" class="nav-link"><span>04</span> Currently Exploring</a></li>
-      <li><a href="#projects" class="nav-link"><span>05</span> Featured Work</a></li>
-      <li><a href="#contributions" class="nav-link"><span>06</span> Open Source Journal</a></li>
-      <li><a href="#contact" class="nav-link"><span>07</span> Contact &amp; Composer</a></li>
-    </ul>
-    <div class="drawer-foot">
-      <a href="mailto:ajaygurjar7227@gmail.com">ajaygurjar7227@gmail.com</a>
-      <a href="https://github.com/ajaygurjar7227" target="_blank" rel="noopener noreferrer">github.com/ajaygurjar7227</a>
-      <a href="https://www.linkedin.com/in/ajay-gurjar-a28b0031b/" target="_blank"
-        rel="noopener noreferrer">linkedin.com/in/ajay-gurjar-a28b0031b</a>
+    <div class="mobile-glass-menu" id="mobile-nav-panel" aria-label="Mobile Navigation">
+      <ul class="mobile-nav-grid">
+        <li><a href="#home" class="nav-item active">Home</a></li>
+        <li><a href="#about" class="nav-item">About</a></li>
+        <li><a href="#education" class="nav-item">Education</a></li>
+        <li><a href="#skills" class="nav-item">Skills</a></li>
+        <li><a href="#exploring" class="nav-item">Exploring</a></li>
+        <li><a href="#projects" class="nav-item">Projects</a></li>
+        <li><a href="#contributions" class="nav-item">Contributions</a></li>
+        <li><a href="#contact" class="nav-item">Contact</a></li>
+      </ul>
     </div>
   </div>
 
-  <!-- =========================================================
-       MAIN ARCHITECTURAL WORKSPACE (OFFSET FOR LEFT SPINE)
-       ========================================================= -->
-  <div class="workspace-shell">
-    <main>
+  <main>
+    <!-- =========================================================
+         00 // EXPERIMENTAL EDITORIAL HERO (TYPOGRAPHY AS ARTWORK)
+         ========================================================= -->
+    <section class="exp-hero" id="home">
+      <canvas id="generative-art-canvas" class="generative-art-canvas" aria-hidden="true"></canvas>
 
-      <!-- =========================================================
-           00 // HERO — FULL-BLEED EDITORIAL POSTER + 3-COLUMN DECK
-           ========================================================= -->
-      <section class="hero-monograph" id="home">
-        <!-- Ambient Neural Lattice Canvas in Upper Atmospheric Field -->
-        <canvas id="hero-ai-canvas" class="hero-lattice-bg"
-          title="Interactive 3D AI Lattice — Move cursor or click to emit pulse"></canvas>
-
-        <div class="frame">
-          <!-- Top Edge 3-Cell Hairline Metadata Ribbon -->
-          <div class="hero-meta-ribbon">
-            <div class="ribbon-cell">
-              <span class="meta-k">PROGRAM</span>
-              <span class="meta-v">B.Tech CSE (AI &amp; ML) &bull; Year 1, Sem 1</span>
-            </div>
-            <div class="ribbon-cell">
-              <span class="meta-k">INSTITUTION &amp; ORIGIN</span>
-              <span class="meta-v">Newton School of Technology (NST), ADYPU, Pune &bull; From Dausa, Rajasthan</span>
-            </div>
-            <div class="ribbon-cell">
-              <span class="meta-k">ROLE &amp; GRADUATION</span>
-              <span class="meta-v">Aspiring AI/ML Engineer &bull; Class of 2030</span>
-            </div>
-          </div>
-
-          <!-- Monumental Offset Editorial Display Name -->
-          <div class="hero-display-stage">
-            <p class="hero-role-prefix">ASPIRING AI/ML ENGINEER / COMPUTER SCIENCE STUDENT</p>
-            <h1 class="hero-monumental">
-              <span class="word-first">AJAY</span>
-              <span class="word-last gradient-text">GURJAR</span>
-            </h1>
-          </div>
-
-          <!-- Lower 3-Column Architectural Deck (Portrait / Thesis & Actions / Spec Sheet) -->
-          <div class="hero-deck-grid">
-            <!-- Col A: Sculptural Portrait Frame -->
-            <div class="deck-portrait-col">
-              <div class="portrait-monolith" title="Profile Photo Placeholder — Ready for image upload">
-                <div class="monolith-corners" aria-hidden="true">
-                  <span></span><span></span><span></span><span></span>
-                </div>
-                <div class="monolith-inner">
-                  <span class="monolith-ag">AG</span>
-                  <span class="monolith-caption">[PROFILE PHOTO PLACEHOLDER]</span>
-                  <span class="monolith-sub">18.5204&deg; N &middot; 73.8567&deg; E</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Col B: Statement, Live Topic Cycler & Actions -->
-            <div class="deck-narrative-col">
-              <div class="focus-ticker-row">
-                <span class="ticker-label">ACTIVE FOCUS</span>
-                <span class="typewriter-line" id="typewriter">Introductory AI Concepts</span><span
-                  class="blink-cursor">_</span>
-              </div>
-
-              <p class="hero-lead-copy">
-                First-year Computer Science and Engineering (AI &amp; ML) undergraduate at
-                <strong>Newton School of Technology (NST), ADYPU, Pune</strong>. Originally from
-                <strong>Dausa, Rajasthan</strong>. Deeply passionate about the mathematical foundations of intelligence,
-                Python programming, algorithms, and engineering scalable intelligent software for real-world impact.
-              </p>
-
-              <div class="hero-action-pair">
-                <a href="#projects" class="btn-solid">
-                  <span>View Selected Work</span>
-                  <span aria-hidden="true">&rarr;</span>
-                </a>
-                <a href="#contact" class="btn-hairline">
-                  <span>Initiate Contact</span>
-                </a>
-              </div>
-            </div>
-
-            <!-- Col C: Technical Dossier Telemetry -->
-            <div class="deck-dossier-col">
-              <div class="dossier-item">
-                <span class="d-label">CURRENT TRACK</span>
-                <span class="d-val">First-Principles AI/ML &amp; CS Logic</span>
-              </div>
-              <div class="dossier-item">
-                <span class="d-label">REPOSITORIES &amp; CODE</span>
-                <a href="https://github.com/ajaygurjar7227" target="_blank" rel="noopener noreferrer"
-                  class="d-link">github.com/ajaygurjar7227 &nearr;</a>
-              </div>
-              <div class="dossier-item">
-                <span class="d-label">OPEN SOURCE RECORD</span>
-                <a href="#contributions" class="d-link">10 Verified PRs (S-AI-Projects/algo) &darr;</a>
-              </div>
-              <div class="dossier-item">
-                <span class="d-label">CANVAS INTERACTION</span>
-                <button type="button" class="pulse-trigger-btn" id="trigger-pulse-btn">Emit Neural Pulse &bull;</button>
-              </div>
-            </div>
-          </div>
+      <div class="container exp-hero-inner">
+        <div class="exp-meta-top exp-step exp-meta">
+          <span>AJAY GURJAR / COMPUTER SCIENCE STUDENT / CLASS OF 2030</span>
+          <span>INDEX 00</span>
         </div>
-      </section>
 
-      <!-- =========================================================
-           01 // ABOUT — STICKY EDITORIAL MARGIN + RULED DOSSIER
-           ========================================================= -->
-      <section class="band band-tinted" id="about">
-        <div class="frame">
-          <div class="chapter-header-row">
-            <span class="chapter-num-ghost" aria-hidden="true">01</span>
-            <div class="chapter-titles">
-              <span class="mono-tag">CHAPTER 01 // ABOUT &amp; FIRST PRINCIPLES</span>
-              <h2 class="chapter-h2">Designing intelligence from <span class="gradient-text">first principles</span>.</h2>
-            </div>
-          </div>
-
-          <div class="about-layout">
-            <!-- Left Sticky Quote & Journey Meter -->
-            <aside class="about-sticky-col">
-              <blockquote class="pull-quote">
-                &ldquo;AI is Not Magic — It&rsquo;s Math, Code &amp; Intent.&rdquo;
-              </blockquote>
-              <p class="pull-sub">
-                Rather than merely consuming AI wrappers, I am focused on understanding neural network mathematics from
-                first principles: loss landscapes, gradient optimization, matrix tensor operations, and data feature
-                structures.
-              </p>
-
-              <div class="first-principles-rule">
-                <span class="mono-tag">PHILOSOPHY</span>
-                <p>First-Principles approach to machine learning and algorithm design.</p>
-              </div>
-
-              <div class="journey-bar-box">
-                <div class="j-meta">
-                  <span>B.Tech Journey (2026 &rarr; 2030)</span>
-                  <span class="accent-mono">Year 1 &bull; Sem 1</span>
-                </div>
-                <div class="j-track">
-                  <div class="j-fill" style="width: 20%;"></div>
-                </div>
-              </div>
-            </aside>
-
-            <!-- Right Flowing Editorial Chapters -->
-            <div class="about-dossier-col">
-              <article class="dossier-article">
-                <span class="mono-tag">01.1 // BACKGROUND &amp; ROOTS</span>
-                <h3>From Dausa, Rajasthan to Newton School of Technology, Pune</h3>
-                <p>
-                  Born and raised in <strong>Dausa, Rajasthan</strong>, my fascination with computational logic began
-                  with a curiosity for patterns, mathematics, and problem-solving. This drive led me to enroll in the
-                  premier <strong>Computer Science and Engineering (AI &amp; ML)</strong> program at
-                  <strong>Newton School of Technology (NST)</strong> in partnership with <strong>ADYPU</strong> in Pune,
-                  Maharashtra.
-                </p>
-                <p>
-                  Currently in my <strong>First Year, First Semester</strong> (aiming for graduation in
-                  <strong>2030</strong>), I am building a strong foundation in Computer Science principles, Python
-                  programming, and computational logic.
-                </p>
-                <div class="spec-tags-inline">
-                  <span>Location: Pune, Maharashtra</span>
-                  <span>Hometown: Dausa, Rajasthan</span>
-                  <span>NST, ADYPU Pune</span>
-                  <span>Expected Grad: 2030</span>
-                </div>
-              </article>
-
-              <article class="dossier-article">
-                <span class="mono-tag">01.2 // ACADEMIC STATUS</span>
-                <h3>First Year, First Semester</h3>
-                <p>
-                  Enrolled in an intensive, industry-crafted curriculum emphasizing computer science fundamentals,
-                  programming standards, mathematical foundations, and collaborative engineering.
-                </p>
-              </article>
-            </div>
-          </div>
-
-          <!-- Full-Width 4-Column Ruled Strip for Engineering Pillars -->
-          <div class="pillars-ruled-strip">
-            <div class="pillar-cell">
-              <span class="pillar-idx">P-01</span>
-              <h4>Analytical Rigor</h4>
-              <p>Deconstructing complex problem statements into verifiable mathematical modules.</p>
-            </div>
-            <div class="pillar-cell">
-              <span class="pillar-idx">P-02</span>
-              <h4>Python &amp; Logic Foundations</h4>
-              <p>Writing clean, structured Python code and building fundamental problem-solving skills.</p>
-            </div>
-            <div class="pillar-cell">
-              <span class="pillar-idx">P-03</span>
-              <h4>Collaborative Sprint Leadership</h4>
-              <p>Experience coordinating peer developers, conducting standups, and aligning sprints.</p>
-            </div>
-            <div class="pillar-cell">
-              <span class="pillar-idx">P-04</span>
-              <h4>Continuous Growth</h4>
-              <p>Relentless commitment to mastering state-of-the-art AI literature and algorithms.</p>
-            </div>
-          </div>
+        <!-- Central Artwork: Monumental Overlapping Editorial Name -->
+        <div class="exp-name-stage">
+          <h1 class="exp-monumental" aria-label="Ajay Gurjar">
+            <span class="exp-word exp-first">AJAY</span>
+            <span class="exp-word exp-last">GURJAR<span class="exp-period">.</span></span>
+          </h1>
         </div>
-      </section>
 
-      <!-- =========================================================
-           02 // EDUCATION — HORIZONTAL STAIRCASE + CURRICULAR GRID
-           ========================================================= -->
-      <section class="band" id="education">
-        <div class="frame">
-          <div class="chapter-header-row">
-            <span class="chapter-num-ghost" aria-hidden="true">02</span>
-            <div class="chapter-titles">
-              <span class="mono-tag">CHAPTER 02 // ACADEMIC ARCHITECTURE</span>
-              <h2 class="chapter-h2">Education &amp; <span class="gradient-text">Trajectory</span></h2>
-            </div>
-            <p class="chapter-summary">
-              A structured view of my academic enrollment, ongoing curriculum, and forward-looking graduation roadmap.
+        <!-- Asymmetric Editorial Lower Band -->
+        <div class="exp-lower-band">
+          <div class="exp-tagline-col exp-step exp-tagline">
+            <p class="exp-tagline-text">
+              CURIOUS MIND. LOGICAL THINKING.<br>
+              CONSTANT EXPLORATION.
             </p>
+            <p class="exp-location">PUNE, INDIA &mdash; ORIGINALLY FROM DAUSA, RAJASTHAN.</p>
           </div>
 
-          <!-- Full-Width Degree Monument Banner -->
-          <div class="degree-monument-banner">
-            <div class="degree-main">
-              <span class="mono-tag">ACTIVE ENROLLMENT &bull; CLASS OF 2030</span>
-              <h3>B.Tech in Computer Science and Engineering (AI &amp; ML)</h3>
-              <p class="school-line">Newton School of Technology (NST) &bull; ADYPU &mdash; Pune, Maharashtra, India</p>
-            </div>
-            <div class="degree-meta-pair">
-              <div>
-                <span class="meta-k">STATUS</span>
-                <span class="meta-v">First Year, First Semester</span>
-              </div>
-              <div>
-                <span class="meta-k">EXPECTED GRADUATION</span>
-                <span class="meta-v">2030</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Horizontal 3-Column Progressive Roadmap Track -->
-          <div class="horizontal-roadmap">
-            <article class="roadmap-phase active">
-              <div class="phase-top">
-                <span class="phase-dot"></span>
-                <span class="phase-year">2026 &mdash; YEAR 1 (CURRENT)</span>
-              </div>
-              <h4>Foundations &amp; Programming Logic</h4>
-              <p>Building strong foundations in Python programming, Computer Science fundamentals, problem-solving, and
-                core coursework.</p>
-            </article>
-
-            <article class="roadmap-phase">
-              <div class="phase-top">
-                <span class="phase-dot"></span>
-                <span class="phase-year">2027&ndash;2028 &mdash; YEAR 2</span>
-              </div>
-              <h4>Classical ML &amp; Deep Learning Architectures</h4>
-              <p>Supervised/Unsupervised models, Neural Network design, Tensor operations, Computer Vision, and NLP
-                pipelines.</p>
-            </article>
-
-            <article class="roadmap-phase">
-              <div class="phase-top">
-                <span class="phase-dot"></span>
-                <span class="phase-year">2028&ndash;2030 &mdash; YEARS 3&ndash;4</span>
-              </div>
-              <h4>Advanced Research, MLOps &amp; Graduation (2030)</h4>
-              <p>Distributed ML training, LLM fine-tuning, autonomous agents, industry internships, and capstone
-                research.</p>
-            </article>
-          </div>
-
-          <!-- 3x2 Curricular Matrix -->
-          <div class="curricular-matrix-block">
-            <span class="mono-tag">CORE AREAS OF STUDY &amp; ACTIVE CURRICULAR FOCUS</span>
-            <div class="curricular-grid">
-              <div class="curric-cell"><span>01</span>Artificial Intelligence Foundations</div>
-              <div class="curric-cell"><span>02</span>Mathematics for Machine Learning (Foundational Study)</div>
-              <div class="curric-cell"><span>03</span>Python Programming &amp; Logic</div>
-              <div class="curric-cell"><span>04</span>Computer Science Fundamentals</div>
-              <div class="curric-cell"><span>05</span>Object-Oriented Programming (OOP)</div>
-              <div class="curric-cell"><span>06</span>Discrete Mathematics &amp; Computational Logic</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- =========================================================
-           03 // TECHNICAL SKILLS — HONEST LEDGER MATRIX (NO BOX CARDS)
-           ========================================================= -->
-      <section class="band band-tinted" id="skills">
-        <div class="frame">
-          <div class="chapter-header-row">
-            <span class="chapter-num-ghost" aria-hidden="true">03</span>
-            <div class="chapter-titles">
-              <span class="mono-tag">CHAPTER 03 // TECHNICAL FOUNDATIONS</span>
-              <h2 class="chapter-h2">Honest <span class="gradient-text">Skill Ledger</span></h2>
-            </div>
-            <p class="chapter-summary">
-              An honest representation of my current technical knowledge and active learning journey as a first-year,
-              first-semester Computer Science and AI/ML student.
+          <div class="exp-intro-col exp-step exp-intro">
+            <p class="exp-intro-text">
+              I&rsquo;m a first-year Computer Science student at Newton School of Technology, ADYPU, Pune. Currently
+              exploring Python programming, computer science fundamentals and introductory Artificial Intelligence and
+              Machine Learning.
             </p>
-          </div>
-
-          <!-- Filter Bar -->
-          <div class="ledger-controls">
-            <span class="ledger-count">5 Verified Foundation Records &bull; No Inflated Proficiency Bars</span>
-            <div class="filter-group" role="group" aria-label="Filter skills by category">
-              <button type="button" class="filter-pill dash-tab active" data-skill-filter="all">All (5)</button>
-              <button type="button" class="filter-pill dash-tab" data-skill-filter="core">Programming &amp; CS</button>
-              <button type="button" class="filter-pill dash-tab" data-skill-filter="ai">AI &amp; ML</button>
-              <button type="button" class="filter-pill dash-tab" data-skill-filter="exposure">Web &amp; Creative</button>
-            </div>
-          </div>
-
-          <!-- Clean Tabular Specification Ledger -->
-          <div class="skill-ledger" id="skills-grid">
-            <article class="ledger-row dash-module" data-skill-cat="core">
-              <div class="ledger-id">
-                <span class="ledger-num">S-01</span>
-                <span class="ledger-cat">Programming Language</span>
-              </div>
-              <div class="ledger-title-col">
-                <h3>Python</h3>
-              </div>
-              <p class="ledger-desc">
-                Learning Python programming, including variables, data types, conditional statements, loops, functions,
-                and basic problem-solving.
-              </p>
-              <div class="ledger-status">
-                <span class="status-tag status-learning">Currently Learning.</span>
-              </div>
-            </article>
-
-            <article class="ledger-row dash-module" data-skill-cat="core">
-              <div class="ledger-id">
-                <span class="ledger-num">S-02</span>
-                <span class="ledger-cat">Core Foundation</span>
-              </div>
-              <div class="ledger-title-col">
-                <h3>Computer Science Fundamentals</h3>
-              </div>
-              <p class="ledger-desc">
-                Building foundational Computer Science knowledge through my first-year academic coursework.
-              </p>
-              <div class="ledger-status">
-                <span class="status-tag status-studying">Currently Studying.</span>
-              </div>
-            </article>
-
-            <article class="ledger-row dash-module" data-skill-cat="ai">
-              <div class="ledger-id">
-                <span class="ledger-num">S-03</span>
-                <span class="ledger-cat">Area of Interest</span>
-              </div>
-              <div class="ledger-title-col">
-                <h3>Artificial Intelligence &amp; Machine Learning</h3>
-              </div>
-              <p class="ledger-desc">
-                Exploring introductory Artificial Intelligence and Machine Learning concepts and understanding their
-                real-world applications.
-              </p>
-              <div class="ledger-status">
-                <span class="status-tag status-exploring">Exploring.</span>
-              </div>
-            </article>
-
-            <article class="ledger-row dash-module" data-skill-cat="exposure">
-              <div class="ledger-id">
-                <span class="ledger-num">S-04</span>
-                <span class="ledger-cat">Basic Web Development</span>
-              </div>
-              <div class="ledger-title-col">
-                <h3>HTML &amp; Web Development</h3>
-              </div>
-              <p class="ledger-desc">
-                Basic experience with HTML through creating a beginner-level game and exploring website development.
-              </p>
-              <div class="ledger-status">
-                <span class="status-tag status-basic">Basic Exposure.</span>
-              </div>
-            </article>
-
-            <article class="ledger-row dash-module" data-skill-cat="exposure">
-              <div class="ledger-id">
-                <span class="ledger-num">S-05</span>
-                <span class="ledger-cat">Creative Programming</span>
-              </div>
-              <div class="ledger-title-col">
-                <h3>Scratch Programming</h3>
-              </div>
-              <p class="ledger-desc">
-                Experience creating a beginner-level interactive game using Scratch while exploring programming logic.
-              </p>
-              <div class="ledger-status">
-                <span class="status-tag status-basic">Basic Exposure.</span>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- =========================================================
-           04 // CURRENTLY EXPLORING — 5-COLUMN VERTICAL SPECIMEN STRIP
-           ========================================================= -->
-      <section class="band" id="exploring">
-        <div class="frame">
-          <div class="chapter-header-row">
-            <span class="chapter-num-ghost" aria-hidden="true">04</span>
-            <div class="chapter-titles">
-              <span class="mono-tag">CHAPTER 04 // CURRENTLY EXPLORING</span>
-              <h2 class="chapter-h2">Active <span class="gradient-text">Learning Interests</span></h2>
-            </div>
-            <p class="chapter-summary">
-              Areas of technology, computational thinking, and software concepts that I am actively investigating. These
-              represent ongoing learning interests and academic curiosity as a first-year student, not established
-              professional skills.
-            </p>
-          </div>
-
-          <div class="specimen-strip">
-            <article class="specimen-col">
-              <span class="specimen-num">01</span>
-              <span class="specimen-kind">Learning Interest</span>
-              <h3>Artificial Intelligence</h3>
-              <p>Investigating the foundational concepts of artificial intelligence, how computational agents reason, and
-                observing their real-world applications across industries.</p>
-              <span class="specimen-foot">Active Exploration</span>
-            </article>
-
-            <article class="specimen-col">
-              <span class="specimen-num">02</span>
-              <span class="specimen-kind">Learning Interest</span>
-              <h3>Machine Learning</h3>
-              <p>Learning how algorithms discover patterns in datasets, the intuition behind training models, and how
-                basic data-driven predictions are formulated.</p>
-              <span class="specimen-foot">Active Exploration</span>
-            </article>
-
-            <article class="specimen-col">
-              <span class="specimen-num">03</span>
-              <span class="specimen-kind">Core Habit</span>
-              <h3>Problem-Solving</h3>
-              <p>Practicing systematic, logical approaches to dissect complex problems, formulate step-by-step
-                algorithms, and consider edge cases.</p>
-              <span class="specimen-foot">Active Exploration</span>
-            </article>
-
-            <article class="specimen-col">
-              <span class="specimen-num">04</span>
-              <span class="specimen-kind">Academic Coursework</span>
-              <h3>Programming Concepts</h3>
-              <p>Deepening understanding of variables, conditional control flow, functions, loops, memory concepts, and
-                foundational software engineering practices.</p>
-              <span class="specimen-foot">Active Exploration</span>
-            </article>
-
-            <article class="specimen-col">
-              <span class="specimen-num">05</span>
-              <span class="specimen-kind">Hands-on Practice</span>
-              <h3>Web Development</h3>
-              <p>Experimenting with basic HTML structure, modern CSS styling, and discovering how clean, accessible user
-                interfaces communicate with web technologies.</p>
-              <span class="specimen-foot">Active Exploration</span>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- =========================================================
-           05 // PROJECTS — FLAGSHIP FULL-WIDTH STAGE + 3-COLUMN TRIPTYCH
-           ========================================================= -->
-      <section class="band band-tinted" id="projects">
-        <div class="frame">
-          <div class="chapter-header-row">
-            <span class="chapter-num-ghost" aria-hidden="true">05</span>
-            <div class="chapter-titles">
-              <span class="mono-tag">CHAPTER 05 // SELECTED WORK</span>
-              <h2 class="chapter-h2">Featured <span class="gradient-text">Projects</span></h2>
-            </div>
-            <p class="chapter-summary">
-              Concrete implementations showcasing algorithmic logic, machine learning experimentation, and collaborative
-              software engineering.
-            </p>
-          </div>
-
-          <!-- Flagship Full-Width Case Study: NeuroCanvas -->
-          <article class="flagship-project">
-            <div class="flagship-visual stage-dark">
-              <div class="stage-bar">
-                <span>01 &bull; AI &amp; NEURAL EXPLORATION</span>
-                <span>neuro_simulator.py</span>
-              </div>
-              <svg class="neural-svg" viewBox="0 0 460 220" aria-label="Perceptron Computation Graph">
-                <g stroke="rgba(200,165,255,0.34)" stroke-width="1.5">
-                  <line x1="80" y1="65" x2="230" y2="50" />
-                  <line x1="80" y1="65" x2="230" y2="110" />
-                  <line x1="80" y1="65" x2="230" y2="170" />
-                  <line x1="80" y1="155" x2="230" y2="50" />
-                  <line x1="80" y1="155" x2="230" y2="110" />
-                  <line x1="80" y1="155" x2="230" y2="170" />
-                  <line x1="230" y1="50" x2="380" y2="110" />
-                  <line x1="230" y1="110" x2="380" y2="110" />
-                  <line x1="230" y1="170" x2="380" y2="110" />
-                </g>
-                <g font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle">
-                  <circle cx="80" cy="65" r="21" fill="#171020" stroke="#C8A5FF" stroke-width="2" />
-                  <text x="80" y="70" fill="#F8F3FF">x&#8321;</text>
-                  <circle cx="80" cy="155" r="21" fill="#171020" stroke="#C8A5FF" stroke-width="2" />
-                  <text x="80" y="160" fill="#F8F3FF">x&#8322;</text>
-                  <circle cx="230" cy="50" r="21" fill="#10091B" stroke="#A56BFF" stroke-width="2" />
-                  <text x="230" y="55" fill="#F8F3FF">h&#8321;</text>
-                  <circle cx="230" cy="110" r="21" fill="#10091B" stroke="#C8A5FF" stroke-width="2.5" />
-                  <text x="230" y="115" fill="#F8F3FF">h&#8322;</text>
-                  <circle cx="230" cy="170" r="21" fill="#10091B" stroke="#A56BFF" stroke-width="2" />
-                  <text x="230" y="175" fill="#F8F3FF">h&#8323;</text>
-                  <circle cx="380" cy="110" r="25" fill="#21123a" stroke="#C8A5FF" stroke-width="2.5" />
-                  <text x="380" y="115" fill="#F8F3FF" font-weight="700">y&#770;</text>
-                </g>
-              </svg>
-              <div class="stage-bar">
-                <span>&Sigma; w&#7522;x&#7522; &rarr; &sigma;(z)</span>
-                <span class="emerald-txt">Forward Propagation &bull; 0.04 Loss</span>
-              </div>
-            </div>
-
-            <div class="flagship-copy">
-              <span class="mono-tag">FLAGSHIP CASE STUDY &bull; PROJECT 01</span>
-              <h3>NeuroCanvas: Introductory Neural Logic &amp; Perceptron Simulator</h3>
-              <p>
-                An introductory educational simulation engine modeling artificial neurons, activation functions
-                (Sigmoid, ReLU), and feed-forward computation in Python. Built to explore foundational machine learning
-                concepts from first principles.
-              </p>
-              <ul class="project-bullets">
-                <li>Visualizes feed-forward computation step-by-step.</li>
-                <li>Explores how artificial neurons process inputs and adjust weights.</li>
-              </ul>
-              <div class="minimal-tag-row">
-                <span>Python</span><span>Neural Networks</span><span>Logic &amp; Math</span><span>Visualization</span>
-              </div>
-              <div class="project-action-links">
-                <a href="https://github.com/ajaygurjar7227" target="_blank" rel="noopener noreferrer"
-                  class="btn-solid btn-compact">GitHub Repository &nearr;</a>
-                <a href="#contact" class="btn-hairline btn-compact">Discuss Code</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 3-Column Architectural Triptych for Projects 02, 03 & 04 -->
-          <div class="project-triptych">
-
-            <!-- Project 02 -->
-            <article class="triptych-col">
-              <div class="triptych-stage stage-dark">
-                <div class="stage-bar">
-                  <span>02 &bull; WEB DEV</span>
-                  <span>game_explore.html</span>
-                </div>
-                <div class="mini-bars">
-                  <span style="height: 45%"></span>
-                  <span style="height: 70%"></span>
-                  <span class="peak" style="height: 92%"></span>
-                  <span style="height: 60%"></span>
-                  <span style="height: 78%"></span>
-                </div>
-                <div class="stage-bar">
-                  <span>HTML5 &amp; CSS3 Grid</span>
-                  <span class="emerald-txt">Interactive</span>
-                </div>
-              </div>
-              <div class="triptych-body">
-                <h3>Interactive Web Mini-Game &amp; Frontend Explorer</h3>
-                <p>
-                  A beginner-level browser game created with HTML and modern CSS while exploring website development and
-                  layout structure. Features responsive UI elements, custom styling, and foundational interactive
-                  mechanics.
-                </p>
-                <ul class="project-bullets">
-                  <li>Practical application of HTML document structure and CSS styles.</li>
-                  <li>Explored user interaction, buttons, and responsive grid layouts.</li>
-                </ul>
-                <div class="minimal-tag-row">
-                  <span>HTML5</span><span>CSS3</span><span>Web Development</span><span>Interactive UI</span>
-                </div>
-                <div class="triptych-foot">
-                  <a href="https://github.com/ajaygurjar7227" target="_blank" rel="noopener noreferrer"
-                    class="inline-link-cta">GitHub Repository &nearr;</a>
-                  <a href="#contact" class="inline-link-muted">Explore Project</a>
-                </div>
-              </div>
-            </article>
-
-            <!-- Project 03 -->
-            <article class="triptych-col">
-              <div class="triptych-stage stage-dark">
-                <div class="stage-bar">
-                  <span>03 &bull; CS LOGIC</span>
-                  <span>logic_solver.py</span>
-                </div>
-                <pre class="mini-code"><code><span class="kwd">def</span> <span class="fn">check_prime</span>(n):
-  <span class="kwd">if</span> n &lt;= 1: <span class="kwd">return</span> <span class="kwd">False</span>
-  <span class="kwd">for</span> i <span class="kwd">in</span> <span class="fn">range</span>(2, <span class="fn">int</span>(n**.5)+1):
-    <span class="kwd">if</span> n % i == 0: <span class="kwd">return</span> <span class="kwd">False</span>
-  <span class="kwd">return</span> <span class="kwd">True</span></code></pre>
-                <div class="stage-bar">
-                  <span>Python 3.x Functions</span>
-                  <span class="emerald-txt">Verified</span>
-                </div>
-              </div>
-              <div class="triptych-body">
-                <h3>Python Problem-Solving &amp; Programming Logic</h3>
-                <p>
-                  A dedicated repository of introductory programming exercises and computational logic challenges
-                  written in Python. Covers variables, conditional statements, loops, functions, and structured
-                  problem-solving from first-year coursework.
-                </p>
-                <ul class="project-bullets">
-                  <li>Structured solutions for conditionals, iterative loops, and modular functions.</li>
-                  <li>Practicing systematic problem decomposition and test cases.</li>
-                </ul>
-                <div class="minimal-tag-row">
-                  <span>Python</span><span>Problem-Solving</span><span>CS Fundamentals</span><span>Logic</span>
-                </div>
-                <div class="triptych-foot">
-                  <a href="https://github.com/ajaygurjar7227" target="_blank" rel="noopener noreferrer"
-                    class="inline-link-cta">GitHub Repository &nearr;</a>
-                  <a href="#skills" class="inline-link-muted">View Skills</a>
-                </div>
-              </div>
-            </article>
-
-            <!-- Project 04 -->
-            <article class="triptych-col">
-              <div class="triptych-stage stage-dark">
-                <div class="stage-bar">
-                  <span>04 &bull; TEAM SPRINT</span>
-                  <span>scratch_team_game.sb3</span>
-                </div>
-                <div class="mini-pipeline">
-                  <span>INIT</span> &rarr; <span class="active-node">COLLISION LOOP</span> &rarr; <span>SCORE</span>
-                </div>
-                <div class="stage-bar">
-                  <span>60 FPS Locked</span>
-                  <span class="emerald-txt">Zero Crashes</span>
-                </div>
-              </div>
-              <div class="triptych-body">
-                <h3>Multi-Level Arcade Game &amp; Physics Loop</h3>
-                <p>
-                  Co-developed and coordinated game mechanics for an interactive multi-level 2D game in a distributed
-                  team in Pune. Designed state machines for score persistence, decoupled collision loop logic, and led
-                  team sprint coordination to unblock asset dependencies.
-                </p>
-                <ul class="project-bullets">
-                  <li>Stable 60 FPS performance with zero fatal crashes on demo day.</li>
-                  <li>Hands-on leadership in sprint planning and peer problem-solving.</li>
-                </ul>
-                <div class="minimal-tag-row">
-                  <span>Scratch 3.0</span><span>Game Mechanics</span><span>State Machines</span><span>Team Leadership</span>
-                </div>
-                <div class="triptych-foot">
-                  <a href="https://github.com/ajaygurjar7227" target="_blank" rel="noopener noreferrer"
-                    class="inline-link-cta">GitHub Repository &nearr;</a>
-                  <a href="#contact" class="inline-link-muted">Learn More</a>
-                </div>
-              </div>
-            </article>
-
-          </div>
-        </div>
-      </section>
-
-      <!-- =========================================================
-           06 // OPEN SOURCE CONTRIBUTIONS — STICKY CONTROL + PR LEDGER
-           ========================================================= -->
-      <section class="band" id="contributions">
-        <div class="frame">
-          <div class="chapter-header-row">
-            <span class="chapter-num-ghost" aria-hidden="true">06</span>
-            <div class="chapter-titles">
-              <span class="mono-tag">CHAPTER 06 // DEVELOPER JOURNAL</span>
-              <h2 class="chapter-h2">Open Source <span class="gradient-text">Contributions</span></h2>
-            </div>
-            <p class="chapter-summary">
-              Contributing to real-world projects through documentation, algorithms, problem-solving, and code quality.
-            </p>
-          </div>
-
-          <div class="pr-archive-split">
-            <!-- Left Sticky Repository Control Panel -->
-            <aside class="pr-sticky-sidebar">
-              <div class="repo-meta-card">
-                <span class="mono-tag">TARGET REPOSITORY</span>
-                <p class="repo-slug">S-AI-Projects / algo</p>
-                <div class="repo-facts">
-                  <div><span>Pull Requests</span><strong>10 Verified (#101–#110)</strong></div>
-                  <div><span>Scope</span><strong>Algorithms, DS &amp; Languages</strong></div>
-                </div>
-              </div>
-
-              <div class="pr-filter-stack" role="group" aria-label="Filter developer journal">
-                <span class="mono-tag">FILTER JOURNAL</span>
-                <button type="button" class="stack-filter-btn contrib-filter-btn active"
-                  data-contrib-filter="all">All Contributions (10)</button>
-                <button type="button" class="stack-filter-btn contrib-filter-btn"
-                  data-contrib-filter="algo">Algorithms &amp; DS (7)</button>
-                <button type="button" class="stack-filter-btn contrib-filter-btn"
-                  data-contrib-filter="lang">Languages &amp; Web (4)</button>
-              </div>
-            </aside>
-
-            <!-- Right Precision PR Table Rows -->
-            <div class="pr-ledger-feed">
-              <article class="pr-row journal-entry" data-contrib-type="lang">
-                <div class="pr-id-col">
-                  <span class="pr-task">R61-T021</span>
-                  <span class="pr-num">PR #101</span>
-                </div>
-                <div class="pr-main-col">
-                  <div class="pr-title-wrap">
-                    <h3>C# 9 Interface Example</h3>
-                    <span class="pr-lang-badge">C# 9.0</span>
-                  </div>
-                  <p>Comprehensive implementation demonstrating modern C# 9 interface features, default interface methods,
-                    static abstract members, and contract-driven architecture with clean documentation.</p>
-                </div>
-                <a href="https://github.com/S-AI-Projects/algo/pull/101" target="_blank" rel="noopener noreferrer"
-                  class="pr-cta-link">View Pull Request &nearr;</a>
-              </article>
-
-              <article class="pr-row journal-entry" data-contrib-type="lang">
-                <div class="pr-id-col">
-                  <span class="pr-task">R61-T022</span>
-                  <span class="pr-num">PR #102</span>
-                </div>
-                <div class="pr-main-col">
-                  <div class="pr-title-wrap">
-                    <h3>C++ STL</h3>
-                    <span class="pr-lang-badge">C++ STL</span>
-                  </div>
-                  <p>Structured reference implementations demonstrating sequential and associative C++ STL containers
-                    (vector, map, set) and built-in algorithmic utilities for optimized memory access.</p>
-                </div>
-                <a href="https://github.com/S-AI-Projects/algo/pull/102" target="_blank" rel="noopener noreferrer"
-                  class="pr-cta-link">View Pull Request &nearr;</a>
-              </article>
-
-              <article class="pr-row journal-entry" data-contrib-type="lang">
-                <div class="pr-id-col">
-                  <span class="pr-task">R61-T023</span>
-                  <span class="pr-num">PR #103</span>
-                </div>
-                <div class="pr-main-col">
-                  <div class="pr-title-wrap">
-                    <h3>PHP GET vs POST</h3>
-                    <span class="pr-lang-badge">PHP / Web</span>
-                  </div>
-                  <p>In-depth technical comparison and practical code examples analyzing GET and POST methods,
-                    idempotency, security considerations, payload serialization, and server-side validation.</p>
-                </div>
-                <a href="https://github.com/S-AI-Projects/algo/pull/103" target="_blank" rel="noopener noreferrer"
-                  class="pr-cta-link">View Pull Request &nearr;</a>
-              </article>
-
-              <article class="pr-row journal-entry" data-contrib-type="algo">
-                <div class="pr-id-col">
-                  <span class="pr-task">R61-T024</span>
-                  <span class="pr-num">PR #104</span>
-                </div>
-                <div class="pr-main-col">
-                  <div class="pr-title-wrap">
-                    <h3>Painters Partition Algorithm</h3>
-                    <span class="pr-lang-badge">Binary Search</span>
-                  </div>
-                  <p>Optimal binary search on answer implementation determining the minimum allocation time required to
-                    paint contiguous boards among parallel workers under workload constraints.</p>
-                </div>
-                <a href="https://github.com/S-AI-Projects/algo/pull/104" target="_blank" rel="noopener noreferrer"
-                  class="pr-cta-link">View Pull Request &nearr;</a>
-              </article>
-
-              <article class="pr-row journal-entry" data-contrib-type="algo">
-                <div class="pr-id-col">
-                  <span class="pr-task">R61-T025</span>
-                  <span class="pr-num">PR #105</span>
-                </div>
-                <div class="pr-main-col">
-                  <div class="pr-title-wrap">
-                    <h3>Kadane's Algorithm</h3>
-                    <span class="pr-lang-badge">Dynamic Programming</span>
-                  </div>
-                  <p>High-efficiency linear-time O(N) dynamic programming implementation computing maximum subarray sums
-                    with robust edge-case handling for entirely negative integer arrays.</p>
-                </div>
-                <a href="https://github.com/S-AI-Projects/algo/pull/105" target="_blank" rel="noopener noreferrer"
-                  class="pr-cta-link">View Pull Request &nearr;</a>
-              </article>
-
-              <article class="pr-row journal-entry" data-contrib-type="algo">
-                <div class="pr-id-col">
-                  <span class="pr-task">R61-T026</span>
-                  <span class="pr-num">PR #106</span>
-                </div>
-                <div class="pr-main-col">
-                  <div class="pr-title-wrap">
-                    <h3>Fenwick Tree</h3>
-                    <span class="pr-lang-badge">Binary Indexed Tree</span>
-                  </div>
-                  <p>Logarithmic time O(log N) prefix sum queries and point updates utilizing two's complement least
-                    significant bit operations for memory-efficient dynamic frequency querying.</p>
-                </div>
-                <a href="https://github.com/S-AI-Projects/algo/pull/106" target="_blank" rel="noopener noreferrer"
-                  class="pr-cta-link">View Pull Request &nearr;</a>
-              </article>
-
-              <article class="pr-row journal-entry" data-contrib-type="algo">
-                <div class="pr-id-col">
-                  <span class="pr-task">R61-T027</span>
-                  <span class="pr-num">PR #107</span>
-                </div>
-                <div class="pr-main-col">
-                  <div class="pr-title-wrap">
-                    <h3>Wiggle Sort</h3>
-                    <span class="pr-lang-badge">In-place Greedy</span>
-                  </div>
-                  <p>Single-pass O(N) linear-time in-place permutation algorithm converting unsorted sequences into
-                    wave-shaped patterns without requiring auxiliary buffer allocation.</p>
-                </div>
-                <a href="https://github.com/S-AI-Projects/algo/pull/107" target="_blank" rel="noopener noreferrer"
-                  class="pr-cta-link">View Pull Request &nearr;</a>
-              </article>
-
-              <article class="pr-row journal-entry" data-contrib-type="algo">
-                <div class="pr-id-col">
-                  <span class="pr-task">R61-T028</span>
-                  <span class="pr-num">PR #108</span>
-                </div>
-                <div class="pr-main-col">
-                  <div class="pr-title-wrap">
-                    <h3>Maximum Number of Balloons</h3>
-                    <span class="pr-lang-badge">Hash Map / Strings</span>
-                  </div>
-                  <p>Character frequency counting algorithm determining maximum complete instances of the word "balloon"
-                    assembleable from an input string with constraint handling.</p>
-                </div>
-                <a href="https://github.com/S-AI-Projects/algo/pull/108" target="_blank" rel="noopener noreferrer"
-                  class="pr-cta-link">View Pull Request &nearr;</a>
-              </article>
-
-              <article class="pr-row journal-entry" data-contrib-type="algo">
-                <div class="pr-id-col">
-                  <span class="pr-task">R61-T029</span>
-                  <span class="pr-num">PR #109</span>
-                </div>
-                <div class="pr-main-col">
-                  <div class="pr-title-wrap">
-                    <h3>Reservoir Sampling</h3>
-                    <span class="pr-lang-badge">Randomized Algorithm</span>
-                  </div>
-                  <p>Implementation of Algorithm R for streaming reservoir sampling, mathematically ensuring uniform k/N
-                    probability distribution across unbounded incoming data streams.</p>
-                </div>
-                <a href="https://github.com/S-AI-Projects/algo/pull/109" target="_blank" rel="noopener noreferrer"
-                  class="pr-cta-link">View Pull Request &nearr;</a>
-              </article>
-
-              <article class="pr-row journal-entry" data-contrib-type="algo lang">
-                <div class="pr-id-col">
-                  <span class="pr-task">R61-T030</span>
-                  <span class="pr-num">PR #110</span>
-                </div>
-                <div class="pr-main-col">
-                  <div class="pr-title-wrap">
-                    <h3>Depth First Search (DFS) in Java</h3>
-                    <span class="pr-lang-badge">Java / Graph Theory</span>
-                  </div>
-                  <p>Object-oriented Java implementation of Depth-First Search supporting directed/undirected graphs,
-                    recursive traversal, cycle detection, and vertex state management.</p>
-                </div>
-                <a href="https://github.com/S-AI-Projects/algo/pull/110" target="_blank" rel="noopener noreferrer"
-                  class="pr-cta-link">View Pull Request &nearr;</a>
-              </article>
+            <div class="exp-actions">
+              <a href="#projects" class="btn-primary magnetic-btn">Explore Work &rarr;</a>
+              <a href="#contact" class="exp-text-link">Contact</a>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- =========================================================
-           07 // CONTACT — MONUMENTAL CLOSING & UNDERLINE COMPOSER
-           ========================================================= -->
-      <section class="band band-tinted" id="contact">
-        <div class="frame">
-          <div class="contact-monument-head">
-            <span class="mono-tag">CHAPTER 07 // GET IN TOUCH</span>
-            <h2 class="contact-giant-title">Let&rsquo;s build intelligent solutions <span
-                class="gradient-text">together</span>.</h2>
-            <p class="contact-lead">
-              Open to discussing AI/ML research, collaborative student projects, hackathons, and technical queries.
+    <!-- =========================================================
+         01 // ABOUT — ASYMMETRICAL EDITORIAL LAYOUT
+         ========================================================= -->
+    <section class="section section-tinted section-reveal" id="about">
+      <div class="container">
+        <div class="section-intro">
+          <span class="mono-kicker">01 &middot; About</span>
+          <h2 class="section-title">Thoughtful Foundations, <span class="violet-text">Long-Term Vision.</span></h2>
+        </div>
+
+        <div id="about-mount"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         02 // EDUCATION — DIGITAL ARCHITECTURE TIMELINE
+         ========================================================= -->
+    <section class="section section-reveal" id="education">
+      <div class="container">
+        <div class="section-intro">
+          <span class="mono-kicker">02 &middot; Education</span>
+          <h2 class="section-title">Digital Architecture <span class="violet-text">&amp; Trajectory.</span></h2>
+          <p class="section-lead">
+            Newton School of Technology (NST), ADYPU &middot; B.Tech in Computer Science &amp; Engineering (AI &amp; ML).
+          </p>
+        </div>
+
+        <div id="education-mount"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         03 // SKILLS — INTERACTIVE KNOWLEDGE INTERFACE
+         ========================================================= -->
+    <section class="section section-tinted section-reveal" id="skills">
+      <div class="container">
+        <div class="section-intro">
+          <span class="mono-kicker">03 &middot; Skills</span>
+          <h2 class="section-title">Interactive Knowledge <span class="violet-text">Interface.</span></h2>
+          <p class="section-lead">
+            Honest representation of my current first-year stage—with Python as my primary programming focus and AI/ML
+            as introductory exploration.
+          </p>
+        </div>
+
+        <div id="skills-mount"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         04 // EXPLORING — FUTURE LEARNING JOURNEY
+         ========================================================= -->
+    <section class="section section-reveal" id="exploring">
+      <div class="container">
+        <div class="section-intro">
+          <span class="mono-kicker">04 &middot; Exploring</span>
+          <h2 class="section-title">Future Learning <span class="violet-text">Journey.</span></h2>
+          <p class="section-lead">
+            Ongoing areas of study and curiosity—clearly framed as active learning rather than completed expertise.
+          </p>
+        </div>
+
+        <div id="exploring-mount"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         05 // PROJECTS — CREATIVE LARGE SHOWCASES
+         ========================================================= -->
+    <section class="section section-tinted section-reveal" id="projects">
+      <div class="container">
+        <div class="section-intro">
+          <span class="mono-kicker">05 &middot; Projects</span>
+          <h2 class="section-title">Creative <span class="violet-text">Showcases.</span></h2>
+          <p class="section-lead">
+            Actual builds created during my learning journey—select any showcase to inspect full details and links.
+          </p>
+        </div>
+
+        <div id="projects-mount"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         06 // CONTRIBUTIONS — OPEN SOURCE EXPERIENCE
+         ========================================================= -->
+    <section class="section section-reveal" id="contributions">
+      <div class="container">
+        <div class="section-intro">
+          <span class="mono-kicker">06 &middot; Open Source</span>
+          <h2 class="section-title">Repository <span class="violet-text">Contributions.</span></h2>
+          <p class="section-lead">
+            Verified algorithmic and language contributions submitted to <strong>S-AI-Projects/algo</strong> via
+            GitHub.
+          </p>
+        </div>
+
+        <div id="contributions-mount"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         07 // CONTACT — CINEMATIC FINISH
+         ========================================================= -->
+    <section class="section section-tinted section-reveal contact-section" id="contact">
+      <div class="contact-horizon" aria-hidden="true"></div>
+      <div class="container">
+        <div class="contact-cinematic">
+          <div class="contact-lead-col">
+            <span class="mono-kicker">07 &middot; Contact</span>
+            <h2 class="contact-display">Let&rsquo;s Connect.</h2>
+            <p class="section-lead">
+              Always open to learning, exploring technology, and connecting with people who share an interest in
+              computer science and AI.
             </p>
 
-            <a href="mailto:ajaygurjar7227@gmail.com" class="giant-email-band" title="Send an email to Ajay Gurjar">
-              <span class="email-k">DIRECT EMAIL &mdash; CLICK TO WRITE</span>
-              <span class="email-v">ajaygurjar7227@gmail.com &nearr;</span>
-            </a>
-          </div>
+            <div class="contact-channels">
+              <a href="mailto:ajaygurjar7227@gmail.com" class="channel-row">
+                <span class="channel-name">Email</span>
+                <span class="channel-link">ajaygurjar7227@gmail.com &nearr;</span>
+              </a>
 
-          <div class="contact-split-grid">
-            <!-- Left: Ruled Metadata Index -->
-            <div class="contact-directory">
               <a href="https://www.linkedin.com/in/ajay-gurjar-a28b0031b/" target="_blank" rel="noopener noreferrer"
-                class="dir-row dir-link" title="Connect with me on LinkedIn">
-                <span class="dir-k">LINKEDIN</span>
-                <span class="dir-v">Connect with me on LinkedIn &bull; ajay-gurjar-a28b0031b &nearr;</span>
+                class="channel-row">
+                <span class="channel-name">LinkedIn</span>
+                <span class="channel-link">linkedin.com/in/ajay-gurjar-a28b0031b &nearr;</span>
               </a>
-              <a href="https://github.com/ajaygurjar7227" target="_blank" rel="noopener noreferrer"
-                class="dir-row dir-link">
-                <span class="dir-k">GITHUB</span>
-                <span class="dir-v">github.com/ajaygurjar7227 &nearr;</span>
+
+              <a href="https://github.com/ajaygurjar7227" target="_blank" rel="noopener noreferrer" class="channel-row">
+                <span class="channel-name">GitHub</span>
+                <span class="channel-link">github.com/ajaygurjar7227 &nearr;</span>
               </a>
-              <a href="mailto:ajaygurjar7227@gmail.com" class="dir-row dir-link">
-                <span class="dir-k">EMAIL ADDRESS</span>
-                <span class="dir-v">Feel free to reach out via ajaygurjar7227@gmail.com &nearr;</span>
-              </a>
-              <div class="dir-row">
-                <span class="dir-k">LOCATION</span>
-                <span class="dir-v">Pune, Maharashtra &bull; Originally from Dausa, Rajasthan</span>
-              </div>
-              <div class="dir-row">
-                <span class="dir-k">ACADEMICS</span>
-                <span class="dir-v">Newton School of Technology (NST), ADYPU &bull; CSE (AI &amp; ML), Class of
-                  2030</span>
-              </div>
-              <div class="dir-row">
-                <span class="dir-k">RESUME STATUS</span>
-                <span class="dir-v">Official resume will be published as first-year AI/ML coursework and capstones
-                  conclude. Available upon request.</span>
-              </div>
             </div>
+          </div>
 
-            <!-- Right: Architectural Underline Composer (No heavy container box) -->
-            <div class="underline-composer">
-              <span class="mono-tag">DIRECT MESSAGE COMPOSER</span>
-              <form id="contact-form" class="arch-form" novalidate>
-                <div class="arch-dual">
-                  <div class="form-input-group">
-                    <label for="contact-name">Your Name <span class="req">*</span></label>
-                    <input type="text" id="contact-name" name="name" class="line-input" placeholder="e.g. John Doe"
-                      required>
-                    <span class="field-error" id="name-error">Please provide your name</span>
+          <div class="composer-disclosure">
+            <button type="button" class="disclosure-btn" id="toggle-composer-btn" aria-expanded="false">
+              <span>Write a direct message</span>
+              <span class="disclosure-plus">+</span>
+            </button>
+
+            <div class="composer-panel" id="composer-panel" hidden>
+              <form id="nexus-contact-form" class="nexus-form" novalidate>
+                <div class="form-split">
+                  <div class="input-field">
+                    <label for="c-name">Name <span class="req">*</span></label>
+                    <input type="text" id="c-name" name="name" placeholder="Your name" required>
+                    <span class="err-txt">Please provide your name</span>
                   </div>
 
-                  <div class="form-input-group">
-                    <label for="contact-email">Your Email <span class="req">*</span></label>
-                    <input type="email" id="contact-email" name="email" class="line-input"
-                      placeholder="e.g. john@example.com" required>
-                    <span class="field-error" id="email-error">Please enter a valid email</span>
+                  <div class="input-field">
+                    <label for="c-email">Email <span class="req">*</span></label>
+                    <input type="email" id="c-email" name="email" placeholder="you@example.com" required>
+                    <span class="err-txt">Please enter a valid email</span>
                   </div>
                 </div>
 
-                <div class="form-input-group">
-                  <label for="contact-subject">Subject</label>
-                  <input type="text" id="contact-subject" name="subject" class="line-input"
-                    placeholder="e.g. AI Project Collaboration / Hackathon / Inquiry">
+                <div class="input-field">
+                  <label for="c-subject">Subject</label>
+                  <input type="text" id="c-subject" name="subject" placeholder="Topic (optional)">
                 </div>
 
-                <div class="form-input-group">
-                  <label for="contact-message">Message <span class="req">*</span></label>
-                  <textarea id="contact-message" name="message" class="line-textarea" rows="4"
-                    placeholder="Share your thoughts, ideas, or questions..." required></textarea>
-                  <span class="field-error" id="message-error">Please enter your message</span>
+                <div class="input-field">
+                  <label for="c-message">Message <span class="req">*</span></label>
+                  <textarea id="c-message" name="message" rows="4" placeholder="Write your message..."
+                    required></textarea>
+                  <span class="err-txt">Please enter a message</span>
                 </div>
 
-                <button type="submit" class="btn-solid btn-full" id="contact-submit-btn">
-                  <span class="btn-text-content">Compose Email Draft</span>
-                  <span class="btn-spinner" style="display: none;">
-                    <svg class="spin-svg" width="16" height="16" viewBox="0 0 50 50">
-                      <circle class="spin-circle" cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle>
-                    </svg>
-                  </span>
-                  <span class="btn-arrow-icon" aria-hidden="true">&nearr;</span>
-                </button>
+                <button type="submit" class="btn-primary magnetic-btn">Open Email Draft</button>
               </form>
 
-              <div class="composer-feedback" id="form-feedback-success" style="display: none;">
-                <strong>Email Client Opened:</strong> Your message has been prepared for
-                <code>ajaygurjar7227@gmail.com</code> in your default mail client. Click send there to deliver.
-              </div>
+              <p class="composer-status" id="c-success-notice" hidden>
+                Email client opened with a draft addressed to <code>ajaygurjar7227@gmail.com</code>.
+              </p>
             </div>
           </div>
         </div>
-      </section>
-
-    </main>
-
-    <!-- COLOPHON FOOTER -->
-    <footer class="colophon-footer">
-      <div class="frame footer-row">
-        <div>
-          <p class="footer-brandline"><strong>AJAY GURJAR</strong> &mdash; Aspiring AI/ML Engineer &amp; CS Student
-            (NST, ADYPU Pune)</p>
-          <p class="footer-copy">&copy; <span id="footer-year">2026</span> Ajay Gurjar &bull; Deep Space Purple
-            Architectural Edition.</p>
-        </div>
-
-        <nav class="footer-jump" aria-label="Footer Quick Navigation">
-          <a href="#home">Index</a>
-          <a href="#about">About</a>
-          <a href="#education">Education</a>
-          <a href="#skills">Skills</a>
-          <a href="#exploring">Exploring</a>
-          <a href="#projects">Projects</a>
-          <a href="#contributions">PR Journal</a>
-          <a href="#contact">Contact</a>
-          <a href="#home" class="back-top-pill" aria-label="Back to top">&uarr; Top</a>
-        </nav>
       </div>
-    </footer>
-  </div>
+    </section>
+  </main>
 
-  <!-- Toast Wrapper -->
-  <div class="toast-wrapper" id="toast-wrapper"></div>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Ajay Gurjar &middot; NEXUS 2.0 &middot; Newton School of Technology, ADYPU</span>
+      <div class="footer-right">
+        <span>&copy; <span id="nexus-year">2026</span></span>
+        <a href="#home" class="footer-top">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
 
-  <!-- JavaScript -->
-  <script src="js/main.js?v=5"></script>
+  <script src="data.js?v=7"></script>
+  <script src="app.js?v=7"></script>
 </body>
 
 </html>
